@@ -99,13 +99,13 @@ Detalhes, testes e limitações de cada uma em [DECISOES.md](../docs/DECISOES.md
 | A26 | E famílias nunca vistas, com 131 famílias? | A média por família cai de 91% para 75% no melhor modelo | `treino_ampliado.py` |
 | A27 | Treinado no passado, funciona no futuro? | Perde pouco no geral, mas detecta só 19 a 55% das famílias novas | `treino_ampliado.py` |
 | A28 | Ajustar só o limiar reduz o alarme falso? | No Random Forest com campos, sim (28% → 10%); nos modelos de bytes custa muita detecção | `limiar_externo.py` |
-| A29 | Quanto o desempenho melhora com mais dados de treino? | *Em andamento* | `curva_aprendizado.py` |
+| A29 | Quantos dados de treino bastam? | O maior ganho vem até 5 mil arquivos; de 15 mil para 34 mil, no máximo 4 pontos nas outras fontes | `curva_aprendizado.py` |
 | A30 | Treinar com mais dados protege contra o ataque de A18? | Não | `adulteracao_ampliado.py` |
 | A31 | O RanDS corrige a fraqueza em 64 bits? | Não em dados de outra fonte | `recortes_e_combinacao.py` |
 | A32 | Juntar o Random Forest com campos e a CNN ajuda? | Não: a média fica abaixo do Random Forest sozinho | `recortes_e_combinacao.py` |
 | — | Resultados reunidos | Tabelas e figuras | `resultados_TCC_ransomwares.ipynb` |
 
-Ordem de execução: A4, A5 e A6 antes de A7; A9 antes de A10; A5, A6 e A9 antes de A11; A6 antes de A12; A5 e A9 antes de A14; A14 antes de A15 e A16; A11 antes de A17; A21 gera também a A22; A21 antes de A24 a A28; `resultados_TCC_ransomwares.ipynb` por
+Ordem de execução: A4, A5 e A6 antes de A7; A9 antes de A10; A5, A6 e A9 antes de A11; A6 antes de A12; A5 e A9 antes de A14; A14 antes de A15 e A16; A11 antes de A17; A21 gera também a A22; A21 antes de A24 a A28; A24 antes de A29 a A32; `resultados_TCC_ransomwares.ipynb` por
 último, no ambiente `base` (matplotlib e seaborn). Os demais são independentes.
 
 ## Experimento principal (2026-11-07, 5 seeds, teste, acurácia balanceada)

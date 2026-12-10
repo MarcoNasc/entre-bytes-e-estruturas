@@ -43,6 +43,10 @@ continuam bem mais difíceis.
 
 *Círculo vazio: treino só com o dataset original. Círculo cheio: com o RanDS também.*
 
+O ganho de acrescentar arquivos diminui rápido: de 15 mil para 34 mil, é de no máximo 4 pontos em fontes fora do treino.
+
+![Acurácia conforme o tamanho do treino](docs/figuras/curva_aprendizado.png)
+
 ### 5. Dá para enganar o modelo?
 
 Sim. O Windows ignora vários campos do cabeçalho; copiando-os de um programa legítimo, a detecção da GRU cai de 94% para 17%.

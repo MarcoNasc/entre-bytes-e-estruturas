@@ -2244,6 +2244,56 @@ de uso reduziu os falsos positivos sem grande perda de detecção."
 
 **Reproduzir:** `python analises/limiar_externo.py` (depois dos comandos de A21).
 
+### A29. Quantos dados de treino bastam? (curva de aprendizado)
+
+**Motivação.** A24 comparou só dois tamanhos de treino. Falta saber se o desempenho ainda subiria com mais arquivos.
+
+**Como foi testado.** `experimento/analises/curva_aprendizado.py`. Subconjuntos de 1.000, 5.000 e 15.000 arquivos do treino de A24,
+com a mesma proporção de cada base e classe; o menor está contido no maior. O ponto de 33.922 são os modelos de A24.
+Validação de A24 inteira, seeds 42 a 44. Saídas em `results/analises/curva_aprendizado/`.
+
+**Acurácia balanceada nas outras fontes (MarauderMap e Goodware Dataset, fora do treino)**
+
+| Modelo | 1.000 | 5.000 | 15.000 | 33.922 |
+|---|---|---|---|---|
+| Random Forest, campos | 0,772 | 0,866 | 0,884 | 0,897 |
+| Random Forest, campos sem origem | 0,824 | 0,860 | 0,875 | 0,884 |
+| CNN Xception | 0,810 | 0,841 | 0,855 | 0,872 |
+| GRU | 0,729 | 0,808 | 0,820 | 0,861 |
+| Convoluções + LSTM | 0,681 | 0,849 | 0,844 | 0,855 |
+| RNN | 0,636 | 0,791 | 0,813 | 0,842 |
+| CNN pequena | 0,786 | 0,824 | 0,843 | 0,840 |
+| Random Forest, bytes | 0,696 | 0,782 | 0,821 | 0,838 |
+
+**Acurácia balanceada no conjunto de 2024 (fora do treino)**
+
+| Modelo | 1.000 | 5.000 | 15.000 | 33.922 |
+|---|---|---|---|---|
+| Random Forest, campos | 0,844 | 0,888 | 0,917 | 0,922 |
+| Random Forest, campos sem origem | 0,794 | 0,836 | 0,869 | 0,886 |
+| CNN Xception | 0,768 | 0,831 | 0,883 | 0,884 |
+| GRU | 0,643 | 0,789 | 0,831 | 0,889 |
+| Convoluções + LSTM | 0,660 | 0,820 | 0,884 | 0,888 |
+| RNN | 0,570 | 0,764 | 0,837 | 0,851 |
+| CNN pequena | 0,657 | 0,777 | 0,821 | 0,809 |
+| Random Forest, bytes | 0,632 | 0,635 | 0,729 | 0,810 |
+
+**Leitura.**
+
+1. **O maior ganho vem no começo.** Nas outras fontes, passar de 1.000 para 5.000 arquivos rende de 3 a 17 pontos.
+2. **Depois o ganho fica pequeno.** De 15.000 para 33.922 (mais que o dobro), nas outras fontes ele é de no máximo 4
+   pontos. No conjunto de 2024, a GRU (6 pontos) e o Random Forest com bytes (8) ainda subiam.
+3. **O Random Forest com campos precisa de menos dados.** Com 5.000 arquivos (0,866 nas outras fontes), supera todos os
+   modelos que leem bytes treinados com 33.922, menos a Xception (0,872).
+
+**Para o texto.** "O benefício de ampliar o treino diminuiu rapidamente: nas fontes mantidas fora do treino, mais que dobrar
+o número de arquivos, de 15 mil para 34 mil, acrescentou no máximo 4 pontos de acurácia balanceada."
+
+**Limitações.** São 3 seeds, sem teste estatístico: diferenças de 1 ou 2 pontos podem ser ruído. A curva vale para mais
+arquivos das mesmas coletas (original e RanDS); não diz o que aconteceria com dados de fontes novas no treino.
+
+**Reproduzir:** `python analises/curva_aprendizado.py` (depois de `treino_ampliado.py`).
+
 ### A30. Treinar com mais dados torna o modelo mais difícil de enganar?
 
 **Motivação.** Em A18, copiar para o ransomware campos de programas legítimos derrubou a detecção. A pergunta é se o treino
@@ -2344,6 +2394,7 @@ execute o notebook. Ainda não foram exportadas. Os títulos ficam para a legend
 
 | Figura | O que mostra | O que a legenda deve informar |
 |---|---|---|
+| `curva_aprendizado` | Acurácia balanceada conforme o tamanho do treino, em dois testes fora dele | Média de 3 divisões; escala logarítmica no eixo do tamanho |
 | `matriz_confusao` | Acertos e erros por classe | Teste interno, limiar 0,5; média de 20 divisões, com 169 goodwares e 109 ransomwares em cada |
 | `curva_roc` | ROC no teste interno e no conjunto de 2024 | Média vertical das 20 curvas; a AUC é a média das 20 |
 | `curvas_loss` | Treino e validação por época | Linha: mediana das divisões; faixa: percentis 10 a 90; só épocas em que ao menos metade delas ainda treinava |
