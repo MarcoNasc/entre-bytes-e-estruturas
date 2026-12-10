@@ -1,0 +1,149 @@
+familia,amostras_unicas,amostras_exe,usar,conferencia,fonte,observacao
+STOP,3033,3033,sim,pagina aberta,https://malpedia.caad.fkie.fraunhofer.de/details/win.stop,Djvu e alias desta familia
+LockBit,2162,2157,sim,pagina aberta,https://www.cisa.gov/news-events/cybersecurity-advisories/aa23-075a,
+GandCrab,2011,1964,sim,pagina aberta,https://malpedia.caad.fkie.fraunhofer.de/details/win.gandcrab,
+Zeppelin,1692,1692,sim,pagina aberta,https://malpedia.caad.fkie.fraunhofer.de/details/win.zeppelin,
+Reveton,821,23,sim,pagina aberta,https://malpedia.caad.fkie.fraunhofer.de/details/win.reveton,
+Prometheus,660,660,sim,pagina aberta,https://unit42.paloaltonetworks.com/prometheus-ransomware/,"e ransomware, mas a fonte cita so 30 vitimas; quantidade de amostras parece alta, conferir rotulo"
+Blocker,595,594,nao,duvidosa,http://threats.kaspersky.com/en/threat/Trojan-Ransom.Win32.Blocker.jxbh/,provavel rotulo generico da Kaspersky
+Cerber,252,250,sim,pagina aberta,https://malpedia.caad.fkie.fraunhofer.de/details/win.cerber,
+LockScreen,126,124,nao,duvidosa,https://raw.githubusercontent.com/malicialab/avclass/master/avclass/data/default.taxonomy,"no AVClass e comportamento, nao familia"
+Locky,124,116,sim,pagina aberta,https://malpedia.caad.fkie.fraunhofer.de/details/win.locky,
+PornoAsset,123,118,sim,pagina aberta,https://threats.kaspersky.com/en/threat/trojan-ransom.win32.pornoasset/,fonte fraca
+Xorist,114,113,sim,pagina aberta,https://malpedia.caad.fkie.fraunhofer.de/details/win.xorist,
+Conti,93,69,sim,pagina aberta,https://malpedia.caad.fkie.fraunhofer.de/details/win.conti,
+Sodinokibi,89,65,sim,pagina aberta,https://attack.mitre.org/software/S0496/,mesmo que REvil
+VirLock,81,81,sim,pagina aberta,https://malpedia.caad.fkie.fraunhofer.de/details/win.virlock,tambem infecta arquivos: amostras podem ser programas legitimos infectados
+TeslaCrypt,79,79,sim,pagina aberta,https://malpedia.caad.fkie.fraunhofer.de/details/win.teslacrypt,
+Babuk,76,76,sim,pagina aberta,https://malpedia.caad.fkie.fraunhofer.de/details/win.babuk,
+Crusis,75,75,sim,pagina aberta,https://malpedia.caad.fkie.fraunhofer.de/details/win.dharma,
+Phobos,72,72,sim,pagina aberta,https://malpedia.caad.fkie.fraunhofer.de/details/win.phobos,
+CryptoJoker,68,68,sim,pagina aberta,https://www.bleepingcomputer.com/news/security/the-cryptojoker-ransomware-is-nothing-to-laugh-about/,
+HydraCrypt,62,62,sim,pagina aberta,https://www.emsisoft.com/en/blog/?p=21612,
+Mallox,61,61,sim,pagina aberta,https://unit42.paloaltonetworks.com/mallox-ransomware/,
+Hive,56,56,sim,pagina aberta,https://malpedia.caad.fkie.fraunhofer.de/details/win.hive,
+HiddenTear,53,52,sim,pagina aberta,https://malpedia.caad.fkie.fraunhofer.de/details/win.hiddentear,
+TorrentLocker,52,50,sim,pagina aberta,https://malpedia.caad.fkie.fraunhofer.de/details/win.torrentlocker,
+GlobeImposter,51,51,sim,pagina aberta,https://malpedia.caad.fkie.fraunhofer.de/details/win.globeimposter,
+Urausy,44,44,sim,pagina aberta,https://blog.avast.com/2013/07/24/urausy-lockscreen-your-computer-will-remain-locked-for-3-days-11-hours-and-20-minutes,
+Genasom,44,44,sim,pagina aberta,https://trendmicro.com/vinfo/us/threat-encyclopedia/malware/ransom_genasom.thbafh,rotulo generico de ransomware
+Spora,43,43,sim,pagina aberta,https://www.malwarebytes.com/blog/news/2017/03/spora-ransomware,
+Blind,41,37,sim,pagina aberta,https://www.malwarebytes.com/blog/news/2017/12/napoleon-ransomware,
+PornoBlocker,38,38,sim,pagina aberta,https://www.sonicwall.com/blog/pornoblocker-trojan-ransomware-jan-27-2011,fonte fraca
+Qilin,36,36,sim,pagina aberta,https://www.cisecurity.org/insights/blog/qilin-top-ransomware-threat-to-sltts-in-q2-2025,
+Avaddon,36,34,sim,pagina aberta,https://malpedia.caad.fkie.fraunhofer.de/details/win.avaddon,
+DarkyLock,36,36,sim,pagina aberta,https://www.ransomlook.io/group/darkylock,fonte e um agregador
+Adhubllka,35,35,sim,pagina aberta,https://malpedia.caad.fkie.fraunhofer.de/details/win.adhubllka,
+Makop,34,34,sim,pagina aberta,https://malpedia.caad.fkie.fraunhofer.de/details/win.makop,
+Egregor,33,0,sim,pagina aberta,https://malpedia.caad.fkie.fraunhofer.de/details/win.egregor,
+Cactus,32,32,sim,pagina aberta,https://malpedia.caad.fkie.fraunhofer.de/details/win.cactus,
+Petya,31,30,sim,pagina aberta,https://www.cisa.gov/news-events/alerts/2017/06/27/multiple-petya-ransomware-infections-reported,a variante NotPetya e considerada wiper
+XData,29,29,sim,pagina aberta,https://malpedia.caad.fkie.fraunhofer.de/details/win.xdata,
+Magni,29,2,sim,pagina aberta,https://trendmicro.com/vinfo/tr/threat-encyclopedia/malware/ransom_magni.r002c0wjo17,
+CryPren,29,29,sim,pagina aberta,https://www.trendmicro.com/vinfo/us/threat-encyclopedia/malware/Ransom.Win32.CRYPREN.C,fonte fraca
+CryptoDef,27,27,sim,pagina aberta,https://threats.kaspersky.com/en/threat/Trojan-Ransom.Win32.Cryptodef.cbs/,
+Birele,27,26,nao,duvidosa,https://trendmicro.com/vinfo/us/threat-encyclopedia/malware/troj_birele.aa,outra fonte classifica como ladrao de senhas
+Weelsof,25,25,sim,pagina aberta,https://trendmicro.com/vinfo/fi/threat-encyclopedia/malware/html_ransom.jnp,
+Akira,25,25,sim,pagina aberta,https://www.cisa.gov/news-events/cybersecurity-advisories/aa24-109a,
+Cryak,24,24,sim,pagina aberta,https://threats.kaspersky.com/en/threat/trojan-ransom.win32.Cryakl/,
+WannaCry,23,21,sim,pagina aberta,https://malpedia.caad.fkie.fraunhofer.de/details/win.wannacryptor,
+CMLocker,23,23,sim,pagina aberta,https://www.bleepingcomputer.com/news/security/the-week-in-ransomware-october-21st-2022-stop-the-presses/,mencao breve
+LockFile,22,22,sim,pagina aberta,https://malpedia.caad.fkie.fraunhofer.de/details/win.lockfile,
+Rhysida,22,21,sim,pagina aberta,https://www.cisa.gov/news-events/cybersecurity-advisories/aa23-319a,
+Shade,22,22,sim,pagina aberta,https://malpedia.caad.fkie.fraunhofer.de/details/win.troldesh,mesma familia que Troldesh
+DeathRansom,21,20,sim,pagina aberta,https://malpedia.caad.fkie.fraunhofer.de/details/win.deathransom,
+BlackCat,21,19,sim,pagina aberta,https://malpedia.caad.fkie.fraunhofer.de/details/win.blackcat,
+CryptoLocker,21,21,sim,pagina aberta,https://www.cisa.gov/news-events/alerts/2013/11/05/cryptolocker-ransomware-infections,
+Hermes,21,21,sim,pagina aberta,https://malpedia.caad.fkie.fraunhofer.de/details/win.hermes,
+CryptoWall,20,20,sim,pagina aberta,https://malpedia.caad.fkie.fraunhofer.de/details/win.cryptowall,mesma familia que Crowti
+CryptConsole,19,19,sim,pagina aberta,https://www.bleepingcomputer.com/forums/t/638344/cryptconsole-uncrypteoutlookcom-support-topic-how-decrypt-fileshta/,fonte e topico de forum
+Djvu,18,18,sim,pagina aberta,https://malpedia.caad.fkie.fraunhofer.de/details/win.stop,alias de STOP
+MBRLock,17,17,sim,pagina aberta,https://malpedia.caad.fkie.fraunhofer.de/details/win.mbrlock,
+CrypMod,17,15,sim,pagina aberta,https://trendmicro.com/vinfo/us/threat-encyclopedia/malware/ransom_crypmod.h,rotulo generico de ransomware
+Knight,17,17,sim,pagina aberta,https://www.acronis.com/en-us/cyber-protection-center/posts/knight-an-analysis-of-cyclops-ransomware-successor/,
+BigHead,16,16,sim,pagina aberta,https://www.trendmicro.com/en_us/research/23/g/tailing-big-head-ransomware-variants-tactics-and-impact.html,
+Ryuk,16,14,sim,pagina aberta,https://malpedia.caad.fkie.fraunhofer.de/details/win.ryuk,
+BlackMatter,15,15,sim,pagina aberta,https://malpedia.caad.fkie.fraunhofer.de/details/win.blackmatter,
+Basta,15,10,sim,pagina aberta,https://malpedia.caad.fkie.fraunhofer.de/details/win.blackbasta,
+Jigsaw,15,15,sim,pagina aberta,https://malpedia.caad.fkie.fraunhofer.de/details/win.jigsaw,
+Nemty,14,14,sim,pagina aberta,https://malpedia.caad.fkie.fraunhofer.de/details/win.nemty,
+Thanos,14,14,sim,pagina aberta,https://malpedia.caad.fkie.fraunhofer.de/details/win.hakbit,
+Troldesh,13,13,sim,pagina aberta,https://malpedia.caad.fkie.fraunhofer.de/details/win.troldesh,mesma familia que Shade
+Koxic,12,12,sim,pagina aberta,https://cyble.com/blog/koxic-ransomware-deep-diveanalysis/,
+Venus,12,12,sim,pagina aberta,https://www.bleepingcomputer.com/news/security/venus-ransomware-targets-publicly-exposed-remote-desktop-services,
+AxLocker,12,12,sim,pagina aberta,https://cyble.com/blog/axlocker-octocrypt-and-alice-leading-a-new-wave-of-ransomware-campaigns/,
+Mimic,12,12,sim,pagina aberta,https://trendmicro.com/vinfo/gb/threat-encyclopedia/malware/ransom.win32.mimic.smztjj-a,
+Samas,12,12,sim,pagina aberta,https://malpedia.caad.fkie.fraunhofer.de/details/win.samsam,
+GPCode,12,12,sim,pagina aberta,https://securelist.com/blackmailer-the-story-of-gpcode/36089,
+INCRansom,11,11,sim,pagina aberta,https://attack.mitre.org/software/S1139,
+Albabat,11,11,sim,pagina aberta,https://www.trendmicro.com/en_ph/research/25/c/albabat-ransomware-group.html,
+Clop,11,11,sim,pagina aberta,https://malpedia.caad.fkie.fraunhofer.de/details/win.clop,
+Pandora,11,11,sim,pagina aberta,https://cyble.com/blog/deep-dive-analysis-pandora-ransomware,
+Snatch,11,11,sim,pagina aberta,https://malpedia.caad.fkie.fraunhofer.de/details/win.snatch,
+HakBit,10,10,sim,pagina aberta,https://www.recordedfuture.com/research/thanos-ransomware-builder,
+WinLock,10,7,sim,pagina aberta,https://www.malwarebytes.com/blog/threats/ransomware,tambem usado como rotulo generico de bloqueador
+CTBlocker,10,10,sim,pagina aberta,https://www.eset.com/blog/en/business-topics/threat-landscape/ctb-locker-multilingual-malware-demands-ransome,
+MountLocker,10,5,sim,pagina aberta,https://malpedia.caad.fkie.fraunhofer.de/details/win.mount_locker,
+FunkSec,10,10,sim,pagina aberta,https://research.checkpoint.com/2025/funksec-alleged-top-ransomware-group-powered-by-ai/,
+Crowti,9,9,sim,pagina aberta,https://www.microsoft.com/en-us/wdsi/threats/malware-encyclopedia-description?Name=Ransom:Win32/Crowti,mesma familia que CryptoWall
+PadCrypt,9,9,sim,pagina aberta,https://malpedia.caad.fkie.fraunhofer.de/details/win.padcrypt,
+HelloKitty,9,9,sim,pagina aberta,https://malpedia.caad.fkie.fraunhofer.de/details/win.hellokitty,
+Rakhni,9,9,sim,pagina aberta,https://support.kaspersky.com/10556,
+GarrantDecrypt,8,8,sim,pagina aberta,https://www.sonicwall.com/blog/garrantdecrypt-ransomware-operator-charges-5000-for-decryption-price-negotiable,
+Ouroboros,7,7,sim,pagina aberta,https://www.bitdefender.com/en-us/blog/labs/ouroboros-ransomware-decryption-tool,
+Sage,7,7,sim,pagina aberta,https://www.cert.pl/en/news/single/sage-2-0-analysis/,
+Scarab,7,7,sim,pagina aberta,https://www.malwarebytes.com/blog/news/2018/01/scarab-ransomware-new-variant-changes-tactics,
+BlackSuit,7,7,sim,pagina aberta,https://malpedia.caad.fkie.fraunhofer.de/details/win.blacksuit,
+Crysis,7,7,sim,pagina aberta,https://malpedia.caad.fkie.fraunhofer.de/details/win.dharma,mesma familia que Dharma
+Hunters,7,7,sim,pagina aberta,https://www.group-ib.com/blog/hunters-international/,
+CriLock,7,7,sim,pagina aberta,https://learn.microsoft.com/en-us/archive/blogs/test/backup-the-best-defense-against-crilocked-files,
+Trigona,7,7,sim,pagina aberta,https://malpedia.caad.fkie.fraunhofer.de/details/win.trigona,
+Redeemer,6,6,sim,pagina aberta,https://cyble.com/blog/redeemer-ransomware-back-action/,
+Rapid,6,6,sim,pagina aberta,https://malpedia.caad.fkie.fraunhofer.de/details/win.rapid_ransom,
+RansomLock,6,5,sim,pagina aberta,https://www.computerworld.com/article/2714386/ransomware-scammers-push-panic-button-with-bogus-claims.html,rotulo generico de bloqueador
+RanHassan,6,6,sim,pagina aberta,https://www.bitdefender.com/en-us/blog/labs/ranhassan-ransomware-decryptor-now-available,
+Wasted,6,6,sim,pagina aberta,https://malpedia.caad.fkie.fraunhofer.de/details/win.wastedlocker,
+LolKek,6,6,sim,pagina aberta,https://www.checkmal.com/video/read/3362/,fornecedor menor
+Play,6,6,sim,pagina aberta,https://malpedia.caad.fkie.fraunhofer.de/details/win.play,
+Paradise,6,6,sim,pagina aberta,https://malpedia.caad.fkie.fraunhofer.de/details/win.paradise,
+DarkSide,6,5,sim,pagina aberta,https://malpedia.caad.fkie.fraunhofer.de/details/win.darkside,
+Dharma,6,6,sim,pagina aberta,https://malpedia.caad.fkie.fraunhofer.de/details/win.dharma,mesma familia que Crysis
+NoCry,6,6,sim,pagina aberta,https://www.watchguard.com/node/101576,citado de passagem
+Gendarmerie,6,6,sim,pagina aberta,https://www.checkmal.com/video/read/1943/,fornecedor menor
+Lyposit,6,6,sim,pagina aberta,https://malware.dontneedcoffee.com/2012/11/inside-view-of-lyposit-aka-for-its.html,fonte fraca
+Satan,5,5,sim,pagina aberta,https://malpedia.caad.fkie.fraunhofer.de/details/win.satan,
+CashCrypt,5,5,nao,duvidosa,https://www.pcrisk.com/removal-guides/30631-cash-ransomware,so ha fonte fraca
+CyberVolk,5,5,sim,pagina aberta,https://www.rapid7.com/blog/post/2024/10/03/ransomware-groups-demystified-cybervolk-ransomware/,
+Tobfy,5,5,sim,pagina aberta,https://trendmicro.com/vinfo/es/threat-encyclopedia/malware/ransom_tobfy.sm,
+DopplePaymer,5,5,sim,pagina aberta,https://malpedia.caad.fkie.fraunhofer.de/details/win.doppelpaymer,
+HelloXD,5,5,sim,pagina aberta,https://unit42.paloaltonetworks.com/helloxd-ransomware/,
+Quantum,5,0,sim,pagina aberta,https://thedfirreport.com/2022/04/25/quantum-ransomware/,
+Zerber,5,5,sim,pagina aberta,https://www.kaspersky.com/blog/cerber-multipurpose-malware/,nome da Kaspersky para Cerber
+Pay2Key,5,5,sim,pagina aberta,https://malpedia.caad.fkie.fraunhofer.de/details/win.pay2key,
+Mole,5,5,sim,pagina aberta,https://www.cert.pl/en/news/single/mole-ransomware-analysis-and-decryptor/,
+Matrix,5,5,sim,pagina aberta,https://malpedia.caad.fkie.fraunhofer.de/details/win.matrix_ransom,
+SamSam,4,4,sim,pagina aberta,https://www.cisa.gov/ncas/alerts/AA18-337A,
+MoneyMessage,4,4,sim,pagina aberta,https://malpedia.caad.fkie.fraunhofer.de/details/win.moneymessage,
+BlackKingdom,4,4,sim,pagina aberta,https://malpedia.caad.fkie.fraunhofer.de/details/win.blackkingdom_ransomware,
+Chimera,4,4,sim,pagina aberta,https://www.malwarebytes.com/blog/news/2015/12/inside-chimera-ransomware-the-first-doxingware-in-wild,fonte fraca
+CryFile,4,4,sim,pagina aberta,https://support.kaspersky.com/10556?cid=noransom,fonte fraca
+Vohuk,4,4,sim,pagina aberta,https://www.securityweek.com/users-warned-new-aerst-scarecrow-and-vohuk-ransomware-families,
+DirCrypt,4,4,sim,pagina aberta,https://blog.checkpoint.com/security/hacking-the-hacker,
+OctoCrypt,4,4,sim,pagina aberta,https://cyble.com/blog/axlocker-octocrypt-and-alice-leading-a-new-wave-of-ransomware-campaigns/,
+LockCrypt,4,4,sim,pagina aberta,https://www.malwarebytes.com/blog/news/2018/04/lockcrypt-ransomware,fonte fraca
+Teerac,4,4,sim,pagina aberta,https://malpedia.caad.fkie.fraunhofer.de/details/win.torrentlocker,
+Surtr,4,4,sim,pagina aberta,https://www.huntress.com/threat-library/ransomware/surtr,fonte fraca
+Lynx,4,4,sim,pagina aberta,https://malpedia.caad.fkie.fraunhofer.de/details/win.lynx,
+NetWalker,3,3,sim,pagina aberta,https://attack.mitre.org/software/S0457/,
+Buran,3,3,sim,pagina aberta,https://securityaffairs.com/93724/cyber-crime/ransomware-as-a-service-buran.html,
+Cuba,3,3,sim,pagina aberta,https://malpedia.caad.fkie.fraunhofer.de/details/win.cuba,
+Royal,3,2,sim,pagina aberta,https://malpedia.caad.fkie.fraunhofer.de/details/win.royal_ransom,
+Maze,3,2,sim,pagina aberta,https://malpedia.caad.fkie.fraunhofer.de/details/win.maze,
+Onyx,2,2,sim,pagina aberta,https://www.bleepingcomputer.com/news/security/beware-onyx-ransomware-destroys-files-instead-of-encrypting-them/,destroi arquivos grandes em vez de cifrar
+Ragnar,2,2,sim,pagina aberta,https://attack.mitre.org/software/S0481/,
+Defray,2,2,sim,pagina aberta,https://malpedia.caad.fkie.fraunhofer.de/details/win.defray,
+CryptXXX,1,1,sim,pagina aberta,https://isc.sans.edu/diary.html?storyid=20981,
+Lorenz,1,1,sim,pagina aberta,https://malpedia.caad.fkie.fraunhofer.de/details/win.lorenz,
+DearCry,1,1,sim,pagina aberta,https://malpedia.caad.fkie.fraunhofer.de/details/win.dearcry,
+Sekhmet,1,0,sim,pagina aberta,https://malpedia.caad.fkie.fraunhofer.de/details/win.sekhmet,
+LooCipher,1,1,sim,pagina aberta,https://malpedia.caad.fkie.fraunhofer.de/details/win.loocipher,

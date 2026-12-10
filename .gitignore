@@ -1,0 +1,37 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# Dados do experimento (grandes; o CSV pode ser baixado de novo no Mendeley Data)
+experimento/data/raw/*.zip
+experimento/data/raw/pe_header_dataset/Executable Files/
+experimento/data/interim/
+experimento/data/processed/
+
+# Saídas geradas pelo experimento
+experimento/results/
+experimento/models/
+
+# Relatórios de terceiros (PDFs grandes, não versionar)
+referencias/**/*.pdf
+
+# LaTeX (arquivos auxiliares de compilação)
+*.aux
+*.log
+*.out
+*.toc
+*.lot
+*.lof
+*.synctex.gz
+*.fdb_latexmk
+*.fls
+
+# Temporários do Google Drive (podem conter cópia do ZIP com ransomware)
+.tmp.driveupload/
+.tmp.drivedownload/
+
+# Dataset de 2024: contém ransomware real
+Ransomware Combined Structural Feature Dataset*.zip
