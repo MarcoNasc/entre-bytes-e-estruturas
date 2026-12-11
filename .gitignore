@@ -35,3 +35,6 @@ referencias/**/*.pdf
 
 # Dataset de 2024: contém ransomware real
 Ransomware Combined Structural Feature Dataset*.zip
+
+# Monografia e pacotes do Overleaf (ficam só no repositório privado)
+overleaf/
