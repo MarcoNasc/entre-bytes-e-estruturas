@@ -1,0 +1,95 @@
+Conjunto novo: 518 linhas, c�pias removidas {'do_original': 1, 'internas': 123}, ficam 394 (124 goodwares, 270 ransomwares)
+Parte 1, TOST (pontos = x100):
+ analise    protocolo             a             b  mean_difference  ci90_low  ci90_high  menor_margem  margem  p_tost_holm
+     A6 mesma_coleta           GRU           RNN           0.0035   -0.0160     0.0230        0.0230    0.02       0.2401
+     A6 mesma_coleta RANDOM_FOREST           RNN           0.0104   -0.0090     0.0298        0.0298    0.02       0.2401
+     A6 mesma_coleta RANDOM_FOREST           GRU           0.0069   -0.0103     0.0241        0.0241    0.02       0.2401
+     A6     familias           GRU           RNN           0.0259   -0.0498     0.1015        0.1015    0.05       0.8857
+     A6     familias RANDOM_FOREST           RNN          -0.0258   -0.1170     0.0653        0.1170    0.05       0.8857
+     A6     familias RANDOM_FOREST           GRU          -0.0517   -0.1425     0.0391        0.1425    0.05       0.8857
+    A33 mesma_coleta       HIST_GB RANDOM_FOREST           0.0129    0.0017     0.0241        0.0241    0.02       0.5716
+    A33 mesma_coleta       HIST_GB           GRU           0.0177    0.0026     0.0327        0.0327    0.02       0.7507
+    A33 mesma_coleta       XGBOOST RANDOM_FOREST           0.0123    0.0034     0.0213        0.0213    0.02       0.3867
+    A33 mesma_coleta       XGBOOST           GRU           0.0171    0.0016     0.0326        0.0326    0.02       0.7507
+    A33 mesma_coleta         KNN_1 RANDOM_FOREST           0.0082   -0.0019     0.0184        0.0184    0.02       0.2084
+    A33 mesma_coleta         KNN_1           GRU           0.0130   -0.0019     0.0280        0.0280    0.02       0.6454
+    A33 mesma_coleta         KNN_5 RANDOM_FOREST          -0.0079   -0.0210     0.0052        0.0210    0.02       0.3791
+    A33 mesma_coleta         KNN_5           GRU          -0.0031   -0.0150     0.0087        0.0150    0.02       0.0943
+    A33     familias       HIST_GB RANDOM_FOREST           0.0396   -0.0471     0.1262        0.1262    0.05       1.0000
+    A33     familias       HIST_GB           GRU          -0.0122   -0.0930     0.0687        0.0930    0.05       1.0000
+    A33     familias       XGBOOST RANDOM_FOREST           0.0387   -0.0362     0.1136        0.1136    0.05       1.0000
+    A33     familias       XGBOOST           GRU          -0.0130   -0.0993     0.0732        0.0993    0.05       1.0000
+    A33     familias         KNN_1 RANDOM_FOREST           0.0312   -0.0292     0.0917        0.0917    0.05       1.0000
+    A33     familias         KNN_1           GRU          -0.0205   -0.1160     0.0750        0.1160    0.05       1.0000
+    A33     familias         KNN_5 RANDOM_FOREST           0.0463   -0.0273     0.1198        0.1198    0.05       1.0000
+    A33     familias         KNN_5           GRU          -0.0054   -0.0931     0.0822        0.0931    0.05       1.0000
+    A35 mesma_coleta    XGB_CAMPOS        CAMPOS          -0.0016   -0.0070     0.0039        0.0070    0.02       0.0000
+    A35 mesma_coleta    HGB_CAMPOS        CAMPOS          -0.0011   -0.0080     0.0057        0.0080    0.02       0.0002
+    A35 mesma_coleta LOGREG_CAMPOS        CAMPOS          -0.0484   -0.0591    -0.0377        0.0591    0.02       0.9999
+    A35 mesma_coleta   KNN1_CAMPOS        CAMPOS          -0.0013   -0.0073     0.0047        0.0073    0.02       0.0001
+    A35 mesma_coleta   KNN5_CAMPOS        CAMPOS          -0.0076   -0.0142    -0.0011        0.0142    0.02       0.0041
+
+Parte 2, bootstrap:
+      conjunto analise             a             b  diferenca  ic95_low_um_nivel  ic95_high_um_nivel  ic95_low_dois_niveis  ic95_high_dois_niveis  p_holm_um_nivel  p_holm_dois_niveis  menor_margem  muda
+         2024      A6           GRU           RNN     0.0329            -0.0057              0.0718               -0.0171                 0.0814           0.1400              0.2480        0.0737 False
+         2024      A6 RANDOM_FOREST           RNN     0.0686             0.0125              0.1210                0.0105                 0.1282           0.0540              0.0990        0.1181 False
+         2024      A6 RANDOM_FOREST           GRU     0.0357            -0.0040              0.0707               -0.0098                 0.0787           0.1400              0.2480        0.0719 False
+         2024     A34       HIST_GB RANDOM_FOREST     0.0211            -0.0060              0.0574               -0.0078                 0.0591           0.4590              0.5960        0.0514 False
+         2024     A34       HIST_GB           GRU     0.0569             0.0318              0.0850                0.0234                 0.0962           0.0055              0.0100        0.0882 False
+         2024     A34       XGBOOST RANDOM_FOREST     0.0223            -0.0016              0.0581               -0.0040                 0.0578           0.3900              0.5530        0.0514 False
+         2024     A34       XGBOOST           GRU     0.0581             0.0354              0.0815                0.0256                 0.0924           0.0055              0.0055        0.0873 False
+         2024     A34         KNN_1 RANDOM_FOREST     0.0106            -0.0266              0.0516               -0.0274                 0.0512           1.0000              1.0000        0.0446 False
+         2024     A34         KNN_1           GRU     0.0464             0.0008              0.0924               -0.0050                 0.0996           0.2820              0.5530        0.0901 False
+         2024     A34         KNN_5 RANDOM_FOREST    -0.0051            -0.0399              0.0333               -0.0417                 0.0337           1.0000              1.0000        0.0368 False
+         2024     A34         KNN_5           GRU     0.0306             0.0020              0.0598               -0.0026                 0.0665           0.2660              0.5530        0.0604 False
+         2024     A34    XGB_CAMPOS        CAMPOS    -0.0357            -0.0655             -0.0085               -0.0672                -0.0073           0.0240              0.1120        0.0619  True
+         2024     A34    XGB_CAMPOS       XGBOOST     0.0204            -0.0051              0.0470               -0.0069                 0.0505           0.4400              0.5960        0.0461 False
+         2024     A34        CAMPOS       XGBOOST     0.0562             0.0268              0.0897                0.0252                 0.0908           0.0090              0.0100        0.0847 False
+         2024     A35    XGB_CAMPOS        CAMPOS    -0.0357            -0.0655             -0.0085               -0.0672                -0.0073           0.0150              0.0560        0.0619  True
+         2024     A35    HGB_CAMPOS        CAMPOS    -0.0519            -0.1248             -0.0041               -0.1271                -0.0030           0.0690              0.0930        0.1111 False
+         2024     A35 LOGREG_CAMPOS        CAMPOS    -0.0782            -0.1647             -0.0146               -0.1649                -0.0120           0.0400              0.0550        0.1481  True
+         2024     A35   KNN1_CAMPOS        CAMPOS    -0.0117            -0.0401              0.0167               -0.0415                 0.0175           0.5460              0.6360        0.0371 False
+         2024     A35   KNN5_CAMPOS        CAMPOS    -0.0148            -0.0414              0.0109               -0.0430                 0.0127           0.5460              0.6360        0.0379 False
+        rands      A6           GRU           RNN    -0.0312            -0.0462              0.0015               -0.0545                 0.0059           0.1180              0.1660        0.0512 False
+        rands      A6 RANDOM_FOREST           RNN    -0.0849            -0.1638             -0.0070               -0.1631                -0.0065           0.0870              0.0930        0.1486 False
+        rands      A6 RANDOM_FOREST           GRU    -0.0538            -0.1292              0.0083               -0.1321                 0.0125           0.1180              0.1660        0.1184 False
+        rands     A34       HIST_GB RANDOM_FOREST     0.0571             0.0228              0.0763                0.0207                 0.0800           0.0090              0.0090        0.0766 False
+        rands     A34       HIST_GB           GRU     0.0034            -0.0645              0.0505               -0.0702                 0.0574           1.0000              1.0000        0.0584 False
+        rands     A34       XGBOOST RANDOM_FOREST     0.0540             0.0330              0.0649                0.0298                 0.0691           0.0055              0.0055        0.0660 False
+        rands     A34       XGBOOST           GRU     0.0002            -0.0679              0.0524               -0.0726                 0.0571           1.0000              1.0000        0.0610 False
+        rands     A34         KNN_1 RANDOM_FOREST     0.0245            -0.0245              0.0880               -0.0249                 0.0885           1.0000              1.0000        0.0787 False
+        rands     A34         KNN_1           GRU    -0.0292            -0.0506             -0.0048               -0.0603                 0.0037           0.1680              0.5530        0.0560 False
+        rands     A34         KNN_5 RANDOM_FOREST     0.0260            -0.0177              0.0808               -0.0174                 0.0818           1.0000              1.0000        0.0720 False
+        rands     A34         KNN_5           GRU    -0.0278            -0.0554              0.0051               -0.0660                 0.0115           0.5460              0.8760        0.0605 False
+        rands     A34    XGB_CAMPOS        CAMPOS     0.0133            -0.0279              0.0334               -0.0295                 0.0350           1.0000              1.0000        0.0320 False
+        rands     A34    XGB_CAMPOS       XGBOOST     0.1278             0.0447              0.1785                0.0427                 0.1800           0.0480              0.0320        0.1715 False
+        rands     A34        CAMPOS       XGBOOST     0.1144             0.0582              0.1731                0.0583                 0.1740           0.0055              0.0055        0.1645 False
+        rands     A35    XGB_CAMPOS        CAMPOS     0.0133            -0.0279              0.0334               -0.0295                 0.0350           0.4250              0.4430        0.0320 False
+        rands     A35    HGB_CAMPOS        CAMPOS    -0.0764            -0.1245             -0.0537               -0.1264                -0.0403           0.0025              0.0025        0.1164 False
+        rands     A35 LOGREG_CAMPOS        CAMPOS    -0.0598            -0.0771             -0.0446               -0.0814                -0.0424           0.0025              0.0025        0.0770 False
+        rands     A35   KNN1_CAMPOS        CAMPOS    -0.0519            -0.0665             -0.0413               -0.0688                -0.0375           0.0025              0.0025        0.0657 False
+        rands     A35   KNN5_CAMPOS        CAMPOS    -0.0795            -0.0901             -0.0719               -0.0925                -0.0695           0.0025              0.0025        0.0895 False
+outras_fontes      A6           GRU           RNN     0.0679             0.0600              0.0757                0.0388                 0.0955           0.0015              0.0015        0.0908 False
+outras_fontes      A6 RANDOM_FOREST           RNN     0.1152             0.0974              0.1320                0.0886                 0.1455           0.0015              0.0015        0.1399 False
+outras_fontes      A6 RANDOM_FOREST           GRU     0.0473             0.0328              0.0617                0.0207                 0.0749           0.0015              0.0015        0.0708 False
+outras_fontes     A34       HIST_GB RANDOM_FOREST     0.0071            -0.0020              0.0163               -0.0046                 0.0194           0.3810              0.7350        0.0174 False
+outras_fontes     A34       HIST_GB           GRU     0.0544             0.0426              0.0662                0.0295                 0.0803           0.0055              0.0055        0.0762 False
+outras_fontes     A34       XGBOOST RANDOM_FOREST     0.0010            -0.0085              0.0108               -0.0120                 0.0145           0.8780              1.0000        0.0128 False
+outras_fontes     A34       XGBOOST           GRU     0.0483             0.0366              0.0605                0.0208                 0.0773           0.0055              0.0055        0.0728 False
+outras_fontes     A34         KNN_1 RANDOM_FOREST     0.0117             0.0005              0.0227               -0.0004                 0.0240           0.1680              0.2440        0.0222 False
+outras_fontes     A34         KNN_1           GRU     0.0590             0.0457              0.0722                0.0331                 0.0867           0.0055              0.0055        0.0819 False
+outras_fontes     A34         KNN_5 RANDOM_FOREST     0.0171             0.0065              0.0271                0.0052                 0.0281           0.0055              0.0300        0.0264 False
+outras_fontes     A34         KNN_5           GRU     0.0644             0.0511              0.0770                0.0370                 0.0925           0.0055              0.0055        0.0873 False
+outras_fontes     A34    XGB_CAMPOS        CAMPOS    -0.0571            -0.0663             -0.0483               -0.0711                -0.0432           0.0055              0.0055        0.0691 False
+outras_fontes     A34    XGB_CAMPOS       XGBOOST    -0.0056            -0.0199              0.0094               -0.0248                 0.0131           0.8780              1.0000        0.0220 False
+outras_fontes     A34        CAMPOS       XGBOOST     0.0515             0.0387              0.0648                0.0353                 0.0663           0.0055              0.0055        0.0637 False
+outras_fontes     A35    XGB_CAMPOS        CAMPOS    -0.0571            -0.0663             -0.0483               -0.0711                -0.0432           0.0025              0.0025        0.0691 False
+outras_fontes     A35    HGB_CAMPOS        CAMPOS    -0.0556            -0.0642             -0.0474               -0.0672                -0.0452           0.0025              0.0025        0.0655 False
+outras_fontes     A35 LOGREG_CAMPOS        CAMPOS    -0.2409            -0.2608             -0.2206               -0.2629                -0.2181           0.0025              0.0025        0.2596 False
+outras_fontes     A35   KNN1_CAMPOS        CAMPOS    -0.0801            -0.0948             -0.0660               -0.1008                -0.0588           0.0025              0.0025        0.0975 False
+outras_fontes     A35   KNN5_CAMPOS        CAMPOS    -0.1034            -0.1201             -0.0874               -0.1239                -0.0822           0.0025              0.0025        0.1204 False
+
+Largura do IC de dois n�veis / um n�vel: mediana 1.19 (de 1.00 a 3.60)
+Conclus�es que mudam: 3 de 57
+
+Sa�das em results\analises\equivalencia

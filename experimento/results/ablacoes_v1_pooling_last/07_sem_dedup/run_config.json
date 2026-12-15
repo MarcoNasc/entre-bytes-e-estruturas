@@ -1,0 +1,49 @@
+{
+  "args": {
+    "data_path": "data\\raw\\pe_header_dataset\\Ransomware_headers.csv",
+    "output_dir": "results/ablacoes/07_sem_dedup",
+    "no_dedup": true,
+    "val_size": 0.15,
+    "test_size": 0.15,
+    "seeds": [
+      42,
+      43,
+      44,
+      45,
+      46
+    ],
+    "models": [
+      "rnn",
+      "lstm",
+      "gru"
+    ],
+    "no_baselines": false,
+    "representation": "embedding",
+    "embedding_dim": 8,
+    "seq_bytes": 1024,
+    "chunk_size": 16,
+    "pooling": "last",
+    "hidden_size": 64,
+    "num_layers": 1,
+    "dropout": 0.0,
+    "epochs": 100,
+    "patience": 15,
+    "batch_size": 32,
+    "learning_rate": 0.001,
+    "weight_decay": 0.0,
+    "max_grad_norm": 1.0,
+    "threshold": "fixed",
+    "cpu": false,
+    "quiet": true
+  },
+  "data": {
+    "samples_raw": 2157,
+    "goodware_raw": 1134,
+    "ransomware_raw": 1023,
+    "sequence_length": 1024,
+    "samples": 2157,
+    "goodware": 1134,
+    "ransomware": 1023
+  },
+  "device": "cuda"
+}

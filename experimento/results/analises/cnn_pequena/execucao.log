@@ -1,0 +1,260 @@
+Conjunto novo: 518 linhas, cópias removidas {'do_original': 1, 'internas': 123}, ficam 394 (124 goodwares, 270 ransomwares)
+principal_tcc 42 cnn_pequena: 49 épocas, 17 s
+principal_tcc 43 cnn_pequena: 46 épocas, 14 s
+principal_tcc 44 cnn_pequena: 39 épocas, 12 s
+principal_tcc 45 cnn_pequena: 35 épocas, 11 s
+principal_tcc 46 cnn_pequena: 38 épocas, 12 s
+principal_tcc 47 cnn_pequena: 39 épocas, 12 s
+principal_tcc 48 cnn_pequena: 34 épocas, 10 s
+principal_tcc 49 cnn_pequena: 37 épocas, 10 s
+principal_tcc 50 cnn_pequena: 38 épocas, 10 s
+principal_tcc 51 cnn_pequena: 55 épocas, 15 s
+principal_tcc 52 cnn_pequena: 56 épocas, 15 s
+principal_tcc 53 cnn_pequena: 37 épocas, 10 s
+principal_tcc 54 cnn_pequena: 38 épocas, 11 s
+principal_tcc 55 cnn_pequena: 38 épocas, 11 s
+principal_tcc 56 cnn_pequena: 32 épocas, 9 s
+principal_tcc 57 cnn_pequena: 44 épocas, 12 s
+principal_tcc 58 cnn_pequena: 54 épocas, 15 s
+principal_tcc 59 cnn_pequena: 52 épocas, 14 s
+principal_tcc 60 cnn_pequena: 43 épocas, 12 s
+principal_tcc 61 cnn_pequena: 25 épocas, 7 s
+principal_artigo 42 cnn_pequena: 19 épocas, 5 s
+principal_artigo 43 cnn_pequena: 22 épocas, 5 s
+principal_artigo 44 cnn_pequena: 26 épocas, 6 s
+principal_artigo 45 cnn_pequena: 24 épocas, 6 s
+principal_artigo 46 cnn_pequena: 24 épocas, 5 s
+principal_artigo 47 cnn_pequena: 22 épocas, 5 s
+principal_artigo 48 cnn_pequena: 19 épocas, 4 s
+principal_artigo 49 cnn_pequena: 21 épocas, 5 s
+principal_artigo 50 cnn_pequena: 22 épocas, 5 s
+principal_artigo 51 cnn_pequena: 21 épocas, 5 s
+principal_artigo 52 cnn_pequena: 23 épocas, 5 s
+principal_artigo 53 cnn_pequena: 23 épocas, 5 s
+principal_artigo 54 cnn_pequena: 21 épocas, 5 s
+principal_artigo 55 cnn_pequena: 21 épocas, 5 s
+principal_artigo 56 cnn_pequena: 20 épocas, 5 s
+principal_artigo 57 cnn_pequena: 22 épocas, 5 s
+principal_artigo 58 cnn_pequena: 22 épocas, 5 s
+principal_artigo 59 cnn_pequena: 20 épocas, 5 s
+principal_artigo 60 cnn_pequena: 21 épocas, 5 s
+principal_artigo 61 cnn_pequena: 20 épocas, 5 s
+familia_tcc 42-0 cnn_pequena: 49 épocas, 12 s
+familia_tcc 42-1 cnn_pequena: 29 épocas, 7 s
+familia_tcc 42-2 cnn_pequena: 36 épocas, 9 s
+familia_tcc 42-3 cnn_pequena: 33 épocas, 8 s
+familia_tcc 42-4 cnn_pequena: 32 épocas, 8 s
+familia_tcc 43-0 cnn_pequena: 80 épocas, 20 s
+familia_tcc 43-1 cnn_pequena: 41 épocas, 10 s
+familia_tcc 43-2 cnn_pequena: 27 épocas, 7 s
+familia_tcc 43-3 cnn_pequena: 28 épocas, 7 s
+familia_tcc 43-4 cnn_pequena: 36 épocas, 9 s
+familia_tcc 44-0 cnn_pequena: 38 épocas, 10 s
+familia_tcc 44-1 cnn_pequena: 25 épocas, 7 s
+familia_tcc 44-2 cnn_pequena: 40 épocas, 10 s
+familia_tcc 44-3 cnn_pequena: 30 épocas, 8 s
+familia_tcc 44-4 cnn_pequena: 34 épocas, 8 s
+familia_tcc 45-0 cnn_pequena: 39 épocas, 10 s
+familia_tcc 45-1 cnn_pequena: 31 épocas, 8 s
+familia_tcc 45-2 cnn_pequena: 34 épocas, 9 s
+familia_tcc 45-3 cnn_pequena: 31 épocas, 8 s
+familia_tcc 45-4 cnn_pequena: 37 épocas, 9 s
+familia_tcc 46-0 cnn_pequena: 36 épocas, 9 s
+familia_tcc 46-1 cnn_pequena: 27 épocas, 7 s
+familia_tcc 46-2 cnn_pequena: 21 épocas, 5 s
+familia_tcc 46-3 cnn_pequena: 49 épocas, 13 s
+familia_tcc 46-4 cnn_pequena: 38 épocas, 10 s
+cv_com_dup 42-0 cnn_pequena: 20 épocas, 7 s
+cv_com_dup 42-1 cnn_pequena: 20 épocas, 7 s
+cv_com_dup 42-2 cnn_pequena: 22 épocas, 8 s
+cv_com_dup 42-3 cnn_pequena: 20 épocas, 7 s
+cv_com_dup 42-4 cnn_pequena: 20 épocas, 7 s
+cv_com_dup 42-5 cnn_pequena: 20 épocas, 7 s
+cv_com_dup 42-6 cnn_pequena: 20 épocas, 7 s
+cv_com_dup 42-7 cnn_pequena: 23 épocas, 8 s
+cv_com_dup 42-8 cnn_pequena: 21 épocas, 7 s
+cv_com_dup 42-9 cnn_pequena: 22 épocas, 7 s
+cv_com_dup 43-0 cnn_pequena: 22 épocas, 8 s
+cv_com_dup 43-1 cnn_pequena: 20 épocas, 7 s
+cv_com_dup 43-2 cnn_pequena: 22 épocas, 7 s
+cv_com_dup 43-3 cnn_pequena: 22 épocas, 8 s
+cv_com_dup 43-4 cnn_pequena: 22 épocas, 8 s
+cv_com_dup 43-5 cnn_pequena: 22 épocas, 8 s
+cv_com_dup 43-6 cnn_pequena: 22 épocas, 8 s
+cv_com_dup 43-7 cnn_pequena: 21 épocas, 7 s
+cv_com_dup 43-8 cnn_pequena: 21 épocas, 7 s
+cv_com_dup 43-9 cnn_pequena: 21 épocas, 7 s
+cv_com_dup 44-0 cnn_pequena: 24 épocas, 8 s
+cv_com_dup 44-1 cnn_pequena: 20 épocas, 7 s
+cv_com_dup 44-2 cnn_pequena: 24 épocas, 9 s
+cv_com_dup 44-3 cnn_pequena: 24 épocas, 8 s
+cv_com_dup 44-4 cnn_pequena: 20 épocas, 7 s
+cv_com_dup 44-5 cnn_pequena: 23 épocas, 8 s
+cv_com_dup 44-6 cnn_pequena: 24 épocas, 9 s
+cv_com_dup 44-7 cnn_pequena: 23 épocas, 8 s
+cv_com_dup 44-8 cnn_pequena: 21 épocas, 8 s
+cv_com_dup 44-9 cnn_pequena: 21 épocas, 8 s
+cv_sem_dup 42-0 cnn_pequena: 23 épocas, 7 s
+cv_sem_dup 42-1 cnn_pequena: 22 épocas, 6 s
+cv_sem_dup 42-2 cnn_pequena: 20 épocas, 6 s
+cv_sem_dup 42-3 cnn_pequena: 25 épocas, 8 s
+cv_sem_dup 42-4 cnn_pequena: 20 épocas, 6 s
+cv_sem_dup 42-5 cnn_pequena: 19 épocas, 6 s
+cv_sem_dup 42-6 cnn_pequena: 21 épocas, 6 s
+cv_sem_dup 42-7 cnn_pequena: 22 épocas, 6 s
+cv_sem_dup 42-8 cnn_pequena: 20 épocas, 6 s
+cv_sem_dup 42-9 cnn_pequena: 22 épocas, 7 s
+cv_sem_dup 43-0 cnn_pequena: 23 épocas, 7 s
+cv_sem_dup 43-1 cnn_pequena: 23 épocas, 7 s
+cv_sem_dup 43-2 cnn_pequena: 22 épocas, 7 s
+cv_sem_dup 43-3 cnn_pequena: 22 épocas, 7 s
+cv_sem_dup 43-4 cnn_pequena: 21 épocas, 7 s
+cv_sem_dup 43-5 cnn_pequena: 23 épocas, 7 s
+cv_sem_dup 43-6 cnn_pequena: 22 épocas, 6 s
+cv_sem_dup 43-7 cnn_pequena: 23 épocas, 7 s
+cv_sem_dup 43-8 cnn_pequena: 23 épocas, 7 s
+cv_sem_dup 43-9 cnn_pequena: 23 épocas, 7 s
+cv_sem_dup 44-0 cnn_pequena: 22 épocas, 7 s
+cv_sem_dup 44-1 cnn_pequena: 22 épocas, 7 s
+cv_sem_dup 44-2 cnn_pequena: 24 épocas, 8 s
+cv_sem_dup 44-3 cnn_pequena: 21 épocas, 7 s
+cv_sem_dup 44-4 cnn_pequena: 23 épocas, 7 s
+cv_sem_dup 44-5 cnn_pequena: 24 épocas, 8 s
+cv_sem_dup 44-6 cnn_pequena: 25 épocas, 8 s
+cv_sem_dup 44-7 cnn_pequena: 22 épocas, 7 s
+cv_sem_dup 44-8 cnn_pequena: 23 épocas, 7 s
+cv_sem_dup 44-9 cnn_pequena: 30 épocas, 9 s
+Conjunto novo: 518 linhas, cópias removidas {'do_original': 1, 'internas': 123}, ficam 394 (124 goodwares, 270 ransomwares)
+
+== resumo
+        scenario     set             model accuracy        precision        recall            f1        balanced_accuracy           auc       
+                                               mean    std      mean    std   mean    std   mean    std              mean    std   mean    std
+      cv_com_dup interno       CNN_PEQUENA   0.9709 0.0168    0.9651 0.0331 0.9756 0.0225 0.9697 0.0168            0.9712 0.0162 0.9970 0.0024
+      cv_com_dup interno               GRU   0.9662 0.0133    0.9612 0.0186 0.9681 0.0197 0.9644 0.0141            0.9663 0.0134 0.9867 0.0096
+      cv_com_dup interno              LSTM   0.9641 0.0140    0.9559 0.0187 0.9694 0.0171 0.9625 0.0145            0.9644 0.0140 0.9844 0.0099
+      cv_com_dup interno     RANDOM_FOREST   0.9661 0.0152    0.9569 0.0236 0.9729 0.0160 0.9647 0.0156            0.9665 0.0150 0.9960 0.0035
+      cv_com_dup interno               RNN   0.9560 0.0177    0.9462 0.0382 0.9645 0.0326 0.9542 0.0174            0.9563 0.0172 0.9811 0.0092
+      cv_com_dup interno          XCEPTION   0.9810 0.0107    0.9736 0.0167 0.9870 0.0107 0.9801 0.0111            0.9813 0.0105 0.9982 0.0020
+      cv_com_dup interno XCEPTION_KERAS_BN   0.9801 0.0093    0.9732 0.0145 0.9853 0.0106 0.9791 0.0097            0.9803 0.0092 0.9984 0.0013
+      cv_sem_dup interno       CNN_PEQUENA   0.9573 0.0310    0.9401 0.0575 0.9576 0.0539 0.9464 0.0353            0.9574 0.0299 0.9959 0.0026
+      cv_sem_dup interno               GRU   0.9548 0.0189    0.9379 0.0287 0.9473 0.0295 0.9423 0.0241            0.9534 0.0201 0.9793 0.0141
+      cv_sem_dup interno              LSTM   0.9506 0.0155    0.9398 0.0289 0.9344 0.0330 0.9365 0.0199            0.9477 0.0171 0.9760 0.0150
+      cv_sem_dup interno     RANDOM_FOREST   0.9569 0.0155    0.9365 0.0294 0.9552 0.0202 0.9455 0.0194            0.9566 0.0153 0.9935 0.0039
+      cv_sem_dup interno               RNN   0.9461 0.0227    0.9208 0.0531 0.9488 0.0544 0.9322 0.0288            0.9466 0.0237 0.9762 0.0123
+      cv_sem_dup interno          XCEPTION   0.9771 0.0117    0.9640 0.0206 0.9783 0.0185 0.9709 0.0148            0.9773 0.0121 0.9973 0.0023
+     familia_tcc interno       CNN_PEQUENA   0.9142 0.0361    0.9148 0.0329 0.8641 0.1016 0.8849 0.0543            0.9057 0.0467 0.9737 0.0155
+     familia_tcc interno               GRU   0.8778 0.0502    0.8752 0.0573 0.8007 0.1315 0.8306 0.0868            0.8635 0.0650 0.9342 0.0422
+     familia_tcc interno              LSTM   0.8383 0.0590    0.8175 0.0936 0.7736 0.1431 0.7839 0.0903            0.8267 0.0674 0.8923 0.0718
+     familia_tcc interno     RANDOM_FOREST   0.8448 0.0726    0.9172 0.0369 0.6587 0.1835 0.7548 0.1386            0.8118 0.0921 0.9611 0.0230
+     familia_tcc interno               RNN   0.8485 0.0661    0.8192 0.0829 0.7890 0.1451 0.7974 0.0970            0.8376 0.0773 0.8947 0.0793
+     familia_tcc interno          XCEPTION   0.9191 0.0389    0.9298 0.0363 0.8620 0.1129 0.8894 0.0625            0.9092 0.0507 0.9807 0.0142
+principal_artigo externo       CNN_PEQUENA   0.8718 0.0540    0.9191 0.0339 0.8952 0.0979 0.9028 0.0503            0.8581 0.0416 0.9455 0.0168
+principal_artigo externo               GRU   0.8061 0.0638    0.9037 0.0365 0.8039 0.0945 0.8478 0.0580            0.8074 0.0548 0.8835 0.0482
+principal_artigo externo              LSTM   0.7890 0.0651    0.9048 0.0386 0.7761 0.1025 0.8310 0.0653            0.7965 0.0540 0.8455 0.0470
+principal_artigo externo     RANDOM_FOREST   0.8789 0.0156    0.9211 0.0209 0.9011 0.0098 0.9108 0.0105            0.8659 0.0246 0.9352 0.0134
+principal_artigo externo               RNN   0.7900 0.0585    0.9082 0.0510 0.7813 0.1287 0.8312 0.0592            0.7951 0.0461 0.8914 0.0345
+principal_artigo externo          XCEPTION   0.9217 0.0123    0.9463 0.0168 0.9396 0.0245 0.9426 0.0095            0.9111 0.0147 0.9756 0.0065
+principal_artigo interno       CNN_PEQUENA   0.9576 0.0185    0.9352 0.0429 0.9615 0.0339 0.9470 0.0213            0.9582 0.0170 0.9947 0.0022
+principal_artigo interno               GRU   0.9419 0.0141    0.9124 0.0293 0.9436 0.0229 0.9273 0.0170            0.9422 0.0137 0.9740 0.0104
+principal_artigo interno              LSTM   0.9374 0.0183    0.9113 0.0421 0.9339 0.0269 0.9216 0.0213            0.9368 0.0164 0.9676 0.0120
+principal_artigo interno     RANDOM_FOREST   0.9511 0.0119    0.9270 0.0244 0.9509 0.0237 0.9385 0.0148            0.9511 0.0124 0.9920 0.0032
+principal_artigo interno               RNN   0.9272 0.0314    0.9141 0.0636 0.9078 0.0607 0.9077 0.0346            0.9237 0.0293 0.9683 0.0147
+principal_artigo interno          XCEPTION   0.9707 0.0087    0.9517 0.0181 0.9752 0.0215 0.9631 0.0111            0.9715 0.0098 0.9963 0.0027
+   principal_tcc externo       CNN_PEQUENA   0.8717 0.0230    0.9344 0.0277 0.8756 0.0364 0.9032 0.0185            0.8694 0.0279 0.9439 0.0207
+   principal_tcc externo               GRU   0.8350 0.0511    0.9108 0.0366 0.8433 0.0749 0.8737 0.0449            0.8301 0.0484 0.9147 0.0321
+   principal_tcc externo              LSTM   0.7859 0.0611    0.8792 0.0527 0.8006 0.0821 0.8352 0.0523            0.7773 0.0661 0.8638 0.0668
+   principal_tcc externo     RANDOM_FOREST   0.8789 0.0156    0.9211 0.0209 0.9011 0.0098 0.9108 0.0105            0.8659 0.0246 0.9352 0.0134
+   principal_tcc externo               RNN   0.8137 0.0479    0.8845 0.0364 0.8417 0.0902 0.8588 0.0446            0.7972 0.0417 0.8821 0.0414
+   principal_tcc externo          XCEPTION   0.9109 0.0276    0.9460 0.0203 0.9230 0.0331 0.9340 0.0212            0.9038 0.0291 0.9654 0.0204
+   principal_tcc interno       CNN_PEQUENA   0.9619 0.0119    0.9530 0.0255 0.9505 0.0194 0.9514 0.0148            0.9598 0.0117 0.9947 0.0026
+   principal_tcc interno               GRU   0.9478 0.0135    0.9294 0.0244 0.9390 0.0270 0.9338 0.0172            0.9463 0.0147 0.9833 0.0068
+   principal_tcc interno              LSTM   0.9362 0.0176    0.9178 0.0297 0.9206 0.0345 0.9187 0.0225            0.9334 0.0193 0.9726 0.0172
+   principal_tcc interno     RANDOM_FOREST   0.9511 0.0119    0.9270 0.0244 0.9509 0.0237 0.9385 0.0148            0.9511 0.0124 0.9920 0.0032
+   principal_tcc interno               RNN   0.9408 0.0230    0.9138 0.0424 0.9399 0.0295 0.9260 0.0276            0.9407 0.0220 0.9716 0.0137
+   principal_tcc interno          XCEPTION   0.9674 0.0116    0.9529 0.0170 0.9651 0.0286 0.9586 0.0153            0.9670 0.0139 0.9949 0.0037
+
+== testes
+        scenario            metric           a        b  rounds  mean_difference  std_difference  ci_low  ci_high  p_corrected  p_uncorrected_t  p_wilcoxon  rounds_a_better  p_holm  significant
+   principal_tcc balanced_accuracy CNN_PEQUENA XCEPTION      20          -0.0072          0.0180 -0.0265   0.0122       0.4464           0.0898      0.0792                5  0.8927        False
+   principal_tcc balanced_accuracy CNN_PEQUENA      RNN      20           0.0192          0.0224 -0.0050   0.0433       0.1129           0.0012      0.0023               15  0.4515        False
+   principal_tcc balanced_accuracy CNN_PEQUENA      GRU      20           0.0136          0.0172 -0.0049   0.0320       0.1405           0.0022      0.0032               14  0.4515        False
+   principal_tcc               auc CNN_PEQUENA XCEPTION      20          -0.0003          0.0037 -0.0042   0.0037       0.8908           0.7526      0.8695                8  0.8927        False
+   principal_tcc               auc CNN_PEQUENA      RNN      20           0.0231          0.0139  0.0081   0.0381       0.0044           0.0000      0.0000               20  0.0267         True
+   principal_tcc               auc CNN_PEQUENA      GRU      20           0.0113          0.0069  0.0039   0.0187       0.0047           0.0000      0.0000               19  0.0267         True
+principal_artigo balanced_accuracy CNN_PEQUENA XCEPTION      20          -0.0132          0.0192 -0.0339   0.0074       0.1953           0.0061      0.0030                3  0.3976        False
+principal_artigo balanced_accuracy CNN_PEQUENA      RNN      20           0.0345          0.0348 -0.0030   0.0720       0.0690           0.0003      0.0005               17  0.2761        False
+principal_artigo balanced_accuracy CNN_PEQUENA      GRU      20           0.0160          0.0199 -0.0053   0.0374       0.1325           0.0019      0.0020               18  0.3976        False
+principal_artigo               auc CNN_PEQUENA XCEPTION      20          -0.0016          0.0030 -0.0048   0.0016       0.3163           0.0287      0.0266                6  0.3976        False
+principal_artigo               auc CNN_PEQUENA      RNN      20           0.0265          0.0149  0.0104   0.0425       0.0027           0.0000      0.0000               20  0.0134         True
+principal_artigo               auc CNN_PEQUENA      GRU      20           0.0208          0.0106  0.0094   0.0322       0.0011           0.0000      0.0000               20  0.0069         True
+     familia_tcc balanced_accuracy CNN_PEQUENA XCEPTION      25          -0.0036          0.0352 -0.0480   0.0408       0.8700           0.6179      0.7510               13  0.8700        False
+     familia_tcc balanced_accuracy CNN_PEQUENA      RNN      25           0.0681          0.0723 -0.0230   0.1592       0.1362           0.0001      0.0000               21  0.6011        False
+     familia_tcc balanced_accuracy CNN_PEQUENA      GRU      25           0.0422          0.0727 -0.0495   0.1339       0.3517           0.0078      0.0056               19  0.7034        False
+     familia_tcc               auc CNN_PEQUENA XCEPTION      25          -0.0070          0.0083 -0.0175   0.0034       0.1774           0.0003      0.0003                3  0.6011        False
+     familia_tcc               auc CNN_PEQUENA      RNN      25           0.0790          0.0756 -0.0164   0.1744       0.1002           0.0000      0.0000               25  0.6011        False
+     familia_tcc               auc CNN_PEQUENA      GRU      25           0.0395          0.0390 -0.0097   0.0888       0.1106           0.0000      0.0000               23  0.6011        False
+      cv_com_dup balanced_accuracy CNN_PEQUENA XCEPTION      30          -0.0101          0.0145 -0.0214   0.0012       0.0768           0.0007      0.0004                5  0.2304        False
+      cv_com_dup balanced_accuracy CNN_PEQUENA      RNN      30           0.0148          0.0194 -0.0002   0.0299       0.0536           0.0002      0.0005               23  0.2146        False
+      cv_com_dup balanced_accuracy CNN_PEQUENA      GRU      30           0.0049          0.0155 -0.0072   0.0170       0.4131           0.0945      0.1872               18  0.4634        False
+      cv_com_dup               auc CNN_PEQUENA XCEPTION      30          -0.0011          0.0025 -0.0031   0.0008       0.2317           0.0166      0.0098               10  0.4634        False
+      cv_com_dup               auc CNN_PEQUENA      RNN      30           0.0160          0.0089  0.0091   0.0229       0.0001           0.0000      0.0000               30  0.0003         True
+      cv_com_dup               auc CNN_PEQUENA      GRU      30           0.0103          0.0092  0.0031   0.0174       0.0063           0.0000      0.0000               28  0.0315         True
+      cv_sem_dup balanced_accuracy CNN_PEQUENA XCEPTION      30          -0.0200          0.0295 -0.0429   0.0030       0.0854           0.0009      0.0001                5  0.2561        False
+      cv_sem_dup balanced_accuracy CNN_PEQUENA      RNN      30           0.0108          0.0343 -0.0159   0.0375       0.4149           0.0958      0.0699               20  0.8298        False
+      cv_sem_dup balanced_accuracy CNN_PEQUENA      GRU      30           0.0039          0.0284 -0.0181   0.0260       0.7174           0.4530      0.1403               21  0.8298        False
+      cv_sem_dup               auc CNN_PEQUENA XCEPTION      30          -0.0013          0.0016 -0.0026  -0.0001       0.0309           0.0001      0.0002                5  0.1235        False
+      cv_sem_dup               auc CNN_PEQUENA      RNN      30           0.0198          0.0112  0.0111   0.0285       0.0001           0.0000      0.0000               30  0.0004         True
+      cv_sem_dup               auc CNN_PEQUENA      GRU      30           0.0167          0.0134  0.0063   0.0271       0.0027           0.0000      0.0000               28  0.0136         True
+
+== parametros
+      model  parameters
+        RNN       14529
+        GRU       39361
+CNN_PEQUENA       35377
+   XCEPTION    20809001
+
+== treino
+        scenario       model  epochs_run  seconds
+      cv_com_dup CNN_PEQUENA     21.5667   7.6004
+      cv_com_dup    XCEPTION     19.2667 169.9079
+      cv_sem_dup CNN_PEQUENA     22.5000   6.8484
+      cv_sem_dup    XCEPTION     18.2333 140.2627
+     familia_tcc CNN_PEQUENA     36.0400   9.0666
+     familia_tcc    XCEPTION     21.6000 125.6034
+principal_artigo CNN_PEQUENA     21.6500   5.0681
+principal_artigo    XCEPTION     17.7500 103.3781
+   principal_tcc CNN_PEQUENA     41.4500  11.9206
+   principal_tcc    XCEPTION     24.2500 153.5490
+
+== bootstrap_2024
+           metric                   item  ci_low  ci_high         scenario
+balanced_accuracy            CNN_PEQUENA  0.8062   0.9225    principal_tcc
+balanced_accuracy                    GRU  0.7854   0.8683    principal_tcc
+balanced_accuracy                    RNN  0.7586   0.8360    principal_tcc
+balanced_accuracy               XCEPTION  0.8553   0.9449    principal_tcc
+balanced_accuracy CNN_PEQUENA - XCEPTION -0.0572  -0.0155    principal_tcc
+balanced_accuracy      CNN_PEQUENA - RNN  0.0150   0.1250    principal_tcc
+balanced_accuracy      CNN_PEQUENA - GRU  0.0059   0.0709    principal_tcc
+              auc            CNN_PEQUENA  0.8995   0.9766    principal_tcc
+              auc                    GRU  0.8697   0.9497    principal_tcc
+              auc                    RNN  0.8397   0.9173    principal_tcc
+              auc               XCEPTION  0.9317   0.9892    principal_tcc
+              auc CNN_PEQUENA - XCEPTION -0.0378  -0.0091    principal_tcc
+              auc      CNN_PEQUENA - RNN  0.0305   0.0938    principal_tcc
+              auc      CNN_PEQUENA - GRU  0.0112   0.0513    principal_tcc
+balanced_accuracy            CNN_PEQUENA  0.8089   0.9016 principal_artigo
+balanced_accuracy                    GRU  0.7671   0.8435 principal_artigo
+balanced_accuracy                    RNN  0.7560   0.8343 principal_artigo
+balanced_accuracy               XCEPTION  0.8693   0.9473 principal_artigo
+balanced_accuracy CNN_PEQUENA - XCEPTION -0.0699  -0.0372 principal_artigo
+balanced_accuracy      CNN_PEQUENA - RNN  0.0167   0.1097 principal_artigo
+balanced_accuracy      CNN_PEQUENA - GRU  0.0279   0.0765 principal_artigo
+              auc            CNN_PEQUENA  0.9010   0.9775 principal_artigo
+              auc                    GRU  0.8375   0.9222 principal_artigo
+              auc                    RNN  0.8504   0.9240 principal_artigo
+              auc               XCEPTION  0.9486   0.9939 principal_artigo
+              auc CNN_PEQUENA - XCEPTION -0.0503  -0.0142 principal_artigo
+              auc      CNN_PEQUENA - RNN  0.0258   0.0814 principal_artigo
+              auc      CNN_PEQUENA - GRU  0.0426   0.0882 principal_artigo
+
+Saídas em results\analises\cnn_pequena

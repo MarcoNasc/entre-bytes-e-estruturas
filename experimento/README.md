@@ -4,13 +4,14 @@ Classificação binária (goodware × ransomware) a partir dos 1.024 primeiros b
 tratando a sequência de bytes como entrada de uma rede recorrente (RNN, LSTM, GRU), com modelos
 convencionais como referência.
 
-**Todas as decisões metodológicas, com justificativa e ablações, estão em [DECISOES.md](../docs/DECISOES.md).**
+**Todas as decisões metodológicas, com justificativa e ablações, estão em [DECISOES.md](DECISOES.md).**
 
 ## Como rodar
 
-Ambiente conda `torch` (PyTorch com CUDA). Dependências em `requirements.txt`.
+Ambiente conda `torch` (PyTorch com CUDA). Dependências em `requirements.txt`. As versões exatas, a GPU e o SHA-256 dos dados estão em `ambiente/`, gerados por `python registrar_ambiente.py`.
 
 ```bash
+conda env create -f ambiente/conda_torch.yml   # recria o ambiente (pacotes do Windows; em outro sistema, use requirements.txt)
 conda activate torch
 python main.py                      # configuração proposta, 5 seeds, com baselines
 python main.py --seeds 42 --quiet   # uma seed, sem imprimir cada época
@@ -47,7 +48,8 @@ Os caminhos padrão são resolvidos a partir desta pasta:
 ```
 experimento/
 ├── main.py            orquestra: dados, seeds, baselines, RNN/LSTM/GRU, resumo
-├── analises/          scripts e notebooks das análises A1 a A32 (índice abaixo)
+├── DECISOES.md        decisões, justificativas, ablações e melhorias propostas
+├── analises/          scripts e notebooks das análises A1 a A50 (índice abaixo)
 ├── src/
 │   ├── dataset.py     leitura do CSV, deduplicação, divisão estratificada 70/15/15
 │   ├── models.py      redes recorrentes, híbridos com convoluções e Transformer (embedding, blocos, pooling)
@@ -58,7 +60,7 @@ experimento/
 │   ├── pe_fields.py   leitura dos campos do cabeçalho PE (A11, A12)
 │   └── save_results.py
 ├── data/              ver data/README.md
-└── results/           saídas geradas (fora do Git)
+└── results/           saídas geradas: no Git só os resumos (ver results/README.md)
     ├── ablacoes/                    rodada final de ablações
     ├── analises/                    saídas de cada análise, uma pasta por script
     └── ablacoes_v1_pooling_last/    primeira rodada (base com último estado)
@@ -66,7 +68,7 @@ experimento/
 
 ## Índice das análises
 
-Detalhes, testes e limitações de cada uma em [DECISOES.md](../docs/DECISOES.md), seção "Análises de robustez".
+Detalhes, testes e limitações de cada uma em [DECISOES.md](DECISOES.md), seção "Análises de robustez".
 
 | Análise | Pergunta | Resposta curta | Script em `analises/` |
 |---|---|---|---|
@@ -103,10 +105,44 @@ Detalhes, testes e limitações de cada uma em [DECISOES.md](../docs/DECISOES.md
 | A30 | Treinar com mais dados protege contra o ataque de A18? | Não | `adulteracao_ampliado.py` |
 | A31 | O RanDS corrige a fraqueza em 64 bits? | Não em dados de outra fonte | `recortes_e_combinacao.py` |
 | A32 | Juntar o Random Forest com campos e a CNN ajuda? | Não: a média fica abaixo do Random Forest sozinho | `recortes_e_combinacao.py` |
-| — | Resultados reunidos | Tabelas e figuras | `resultados_TCC_ransomwares.ipynb` |
+| A33 | Boosting ou vizinho mais próximo superam o Random Forest? | Maiores médias sobre bytes, sem significância; o 1-NN chega a 0,959 | `modelos_classicos.py` |
+| A34 | O boosting resiste à incerteza do teste, aos campos e ao ataque? | Supera a GRU fora da coleta, mas não o Random Forest em 2024; com campos não supera o Random Forest; também cai sob ataque | `boosting_robustez.py` |
+| A35 | Outros algoritmos ganham com os campos interpretados? | Nenhum supera o Random Forest com campos; o boosting se apoia mais nos campos de origem, o que explica parte da diferença | `algoritmos_campos.py` |
+| A36 | O que os números valem com ransomware raro? | Com 0,1% de ransomware, de 83 a 574 alarmes falsos por detecção; com 0,1% de falsos positivos, o melhor modelo detecta 27% (mesma fonte) e 9,5% (outra) | `prevalencia.py` |
+| A37 | Os modelos são equivalentes? O bootstrap muda se as seeds também variarem? | Equivalência só dentro de 2,3 a 3,0 pontos (mesma coleta) e 10 a 14 (famílias); 3 de 57 conclusões mudam, todas em 2024 | `equivalencia.py` |
+| A38 | Com o mesmo orçamento de ajuste, o boosting alcança o Random Forest? | Não: com campos, continua 3,7 a 4,9 pontos abaixo no MarauderMap + Goodware; o ajuste não muda o Random Forest | `boosting_regularizado.py` |
+| A39 | Alinhar os bytes pela assinatura PE aproxima os bytes dos campos? | Sim: +13 a +18 pontos no RanDS e +2 a +3 na mesma coleta; a maior parte da distância para os campos fecha | `alinhamento_pe.py` |
+| A40 | Uma MLP sobre os campos alcança o Random Forest? | Sim, exceto no MarauderMap + Goodware (−17,9, viés de origem); supera a GRU sobre bytes por 3 a 11 pontos | `mlp_campos.py` |
+| A41 | Um atacante que conhece a defesa da A23 ainda escapa? | Sim: copiando versões e tamanhos, o Random Forest com campos defendido cai para 69% de detecção | `ataque_adaptado.py` |
+| A42 | Os bytes alinhados complementam os 41 campos? | Em parte: ajudam no MarauderMap + Goodware e pioram em 2024; nenhuma representação vence em todos os conjuntos | `campos_e_alinhado.py` |
+| A43 | As redes recorrentes também ganham com os bytes alinhados? | Ganham, sobretudo no MarauderMap + Goodware (+2,8 a +8,8), mas bem menos que as árvores; a GRU alinhada fica de 3 a 12 pontos abaixo do Random Forest com campos | `recorrentes_alinhadas.py` |
+| A44 | Uma rede recorrente sobre os campos acrescenta algo além da MLP? | Não: não difere da ordem embaralhada nem da MLP na mesma coleta; em 2024 a ordem real fica 3,5 pontos abaixo da embaralhada | `recorrentes_campos.py` |
+| A45 | O que muda nos modelos que faltavam quando o treino inclui o RanDS? | O ganho em outras fontes é quase geral e maior nas redes; em 2024 é misto (o Random Forest com bytes perde 7 pontos) | `treino_ampliado_faltantes.py` |
+| A46 | A vantagem da CNN vem da imagem, da convolução ou do formato dos dados? | Não vem da imagem (CNN 1D = 2D); o alinhamento ajuda a CNN menos que as árvores; permutar as posições derruba as redes e não o Random Forest | `cnn_formato.py` |
+| A47 | Os resultados com campos, alinhamento e CNN valem com famílias nunca vistas? | Na direção, sim; com 25 rodadas e Holm só a vantagem dos campos no TabICL é significativa (+14,8) | `familias_restantes.py` |
+| A48 | O ganho do alinhamento vem dos bytes que ele descarta? | Não: zerar só esses bytes, sem alinhar, muda de -0,4 a 0,0 ponto | `alinhamento_descarte.py` |
+| A49 | Quanto depende de o modelo já conhecer a origem dos legítimos? | Muito: com famílias e linkers novos, o Random Forest com campos cai de 0,962 para 0,641 e os modelos sobre bytes ficam perto do acaso | `origem_legitimos.py` |
+| A50 | A dependência da origem se repete no RanDS, que tem 89 linkers? | Não pelo critério fixado: 0,2 ponto a mais no Random Forest com bytes e 6,0 a menos no com campos, sem significância; os falsos positivos sobem, bem menos que na A49; no modelo com campos, variedade de linkers pesa mais que quantidade | `origem_rands.py` |
+| — | Resultados reunidos | Resumo, tabelas e figuras | `resultados_TCC_ransomwares.ipynb` |
 
-Ordem de execução: A4, A5 e A6 antes de A7; A9 antes de A10; A5, A6 e A9 antes de A11; A6 antes de A12; A5 e A9 antes de A14; A14 antes de A15 e A16; A11 antes de A17; A21 gera também a A22; A21 antes de A24 a A28; A24 antes de A29 a A32; `resultados_TCC_ransomwares.ipynb` por
-último, no ambiente `base` (matplotlib e seaborn). Os demais são independentes.
+## Ordem de execução
+
+Algumas análises reaproveitam previsões ou resultados de outras. Rodando por etapas, cada uma encontra o que precisa;
+dentro de uma etapa, a ordem não importa. Os scripts rodam a partir de `experimento/`, no ambiente `torch`
+(`python analises/<script>.py`); o notebook de resultados roda no ambiente `base` (matplotlib e seaborn).
+
+**Antes de tudo, os dados.** O que usa o conjunto de 2024 precisa de `extrair_teste_2024.py`, e o que usa o RanDS, o
+MarauderMap ou o Goodware Dataset precisa de `extrair_testes_externos.py`. Os dois leem os ZIPs em memória, sem gravar
+executáveis (ver [data/README.md](data/README.md)).
+
+| Etapa | Análises | Dependem de |
+|---|---|---|
+| 1 | A1 a A6, A8, A9, A13, A18 a A20, A21 (gera também a A22), A23, A33, A40, A41 | só dos dados |
+| 2 | A7 · A10 · A11 · A12 · A14 · A24 a A28 · A50 | A4 a A6 · A9 · A5, A6 e A9 · A6 · A5 e A9 · A21 · A21 |
+| 3 | A15 e A16 · A17 · A29 a A32 · A45 · A34 · A47 | A14 · A11 · A24 · A24 · A9, A21 e A33 · A11 e A33 |
+| 4 | A35 · A36 · A39 · A49 | A34 · A21 e A34 · A34 · A34 |
+| 5 | A37 e A38 · A42 e A43 · A44 · A46 · A48 | A33 a A35 · A39 · A21, A35 e A40 · A21, A34, A35 e A39 · A34 e A39 |
+| 6 | `resultados_TCC_ransomwares.ipynb` | todas |
 
 ## Experimento principal (2026-11-07, 5 seeds, teste, acurácia balanceada)
 
@@ -119,4 +155,4 @@ Ordem de execução: A4, A5 e A6 antes de A7; A9 antes de A10; A5, A6 e A9 antes
 | LSTM | 0,939 ± 0,013 | 0,978 ± 0,008 |
 | GRU | 0,947 ± 0,016 | 0,983 ± 0,006 |
 
-A configuração original dava ≈ 0,63 de acurácia balanceada. Detalhes e ablações em [DECISOES.md](../docs/DECISOES.md).
+A configuração original dava ≈ 0,63 de acurácia balanceada. Detalhes e ablações em [DECISOES.md](DECISOES.md).

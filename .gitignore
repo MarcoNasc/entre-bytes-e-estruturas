@@ -11,8 +11,13 @@ experimento/data/raw/pe_header_dataset/Executable Files/
 experimento/data/interim/
 experimento/data/processed/
 
-# Saídas geradas pelo experimento
-experimento/results/
+# Saídas geradas pelo experimento: só os resumos (métricas, configurações e logs) vão para o Git;
+# as previsões por amostra e os resultados parciais ficam de fora
+experimento/results/**/*.npy
+experimento/results/**/*.npz
+experimento/results/**/*.gz
+experimento/results/**/parciais/
+experimento/results/**/previsoes.csv
 experimento/models/
 
 # Relatórios de terceiros (PDFs grandes, não versionar)
@@ -38,3 +43,6 @@ Ransomware Combined Structural Feature Dataset*.zip
 
 # Monografia e pacotes do Overleaf (ficam só no repositório privado)
 overleaf/
+
+# Logs de execução dos resultados (a regra *.log acima é para o LaTeX)
+!experimento/results/**/*.log

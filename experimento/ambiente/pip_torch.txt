@@ -1,0 +1,67 @@
+annotated-types==0.8.0
+anyio==4.16.0
+certifi==2026.11.20
+charset-normalizer==3.5.3
+click==8.5.1
+cloudpickle==3.1.3
+colorama==0.4.6
+contourpy==1.4.0
+cycler==0.12.1
+einops==0.8.2
+filelock==3.29.6
+fonttools==4.69.1
+fsspec==2026.6.0
+h11==0.16.0
+hf-xet==1.8.2
+httpcore2==2.18.1
+httpx2==2.18.1
+huggingface_hub==2.7.0
+idna==3.22
+Jinja2==3.1.6
+joblib @ file:///C:/Users/task_176786740206630/croot/joblib_1767868144069/work
+kiwisolver==1.5.1
+lightgbm==4.7.0
+MarkupSafe==3.0.3
+matplotlib==3.11.2
+mkl-service==2.7.2
+mkl_fft @ file:///C:/Users/task_177730051549119/croot/mkl_fft_1777300588604/work
+mkl_random @ file:///C:/Users/task_178236954984006/croot/mkl_random_1782369657583/work
+mpmath==1.3.0
+narwhals @ file:///C:/miniconda3/conda-bld/narwhals_1760003513175/work
+networkx==3.6.1
+numpy @ file:///C:/Users/task_178236963057879/croot/numpy_and_numpy_base_1782369742994/work/dist/numpy-2.5.0-cp312-cp312-win_amd64.whl#sha256=5f85df7b41e1d79d16ec86c5421cf4c28efe7ac95ca82be3dc5f891ade7d2e7f
+packaging==26.0
+pandas @ file:///C:/Users/task_178007177038114/croot/pandas_1780071914394/work
+pillow==12.3.0
+psutil==7.2.2
+pydantic==2.14.4
+pydantic-settings==2.16.4
+pydantic_core==2.50.5
+pydot==4.0.1
+pyparsing==3.3.3
+python-dateutil @ file:///C:/b/abs_3au_koqnbs/croot/python-dateutil_1716495777160/work
+python-dotenv==1.2.4
+PyYAML==6.0.4
+requests==2.34.2
+safetensors==0.8.0
+scikit-learn @ file:///C:/Users/task_178153015921701/croot/scikit-learn_1781530284599/work
+scipy @ file:///C:/Users/task_178236962878106/croot/scipy_1782369744304/work/dist/scipy-1.18.0-cp312-cp312-win_amd64.whl#sha256=d13f800670380a821a05207746c1958c9246587158ebc2f6e414e7d108e117fb
+setuptools==81.0.0
+six @ file:///C:/b/abs_149wuyuo1o/croot/six_1744271521515/work
+skrub==0.10.1
+sympy==1.14.0
+tabicl==2.2.1
+tabpfn==10.3.0
+threadpoolctl @ file:///C:/miniconda3/conda-bld/threadpoolctl_1764361791480/work
+tokenizers==0.23.3
+torch==2.14.1+cu130
+torchaudio==2.11.0+cu130
+torchvision==0.29.1+cu130
+tqdm==4.70.1
+truststore==0.10.5
+typing-inspection==0.4.5
+typing_extensions==4.16.0
+tzdata @ file:///home/task_177806041933677/croot/python-tzdata_1778060738968/work
+urllib3==2.8.0
+wheel==0.47.0
+xgboost==3.4.1

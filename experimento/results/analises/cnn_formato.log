@@ -1,0 +1,90 @@
+dispositivo: cuda
+par�metros: {'2d': 35377, '1d': 35377}
+Conjunto novo: 518 linhas, c�pias removidas {'do_original': 1, 'internas': 123}, ficam 394 (124 goodwares, 270 ransomwares)
+seed 42: 94 s
+seed 43: 98 s
+seed 44: 87 s
+seed 45: 100 s
+seed 46: 221 s
+seed 47: 111 s
+seed 48: 134 s
+seed 49: 91 s
+seed 50: 88 s
+seed 51: 108 s
+seed 52: 91 s
+seed 53: 73 s
+seed 54: 107 s
+seed 55: 107 s
+seed 56: 97 s
+seed 57: 127 s
+seed 58: 110 s
+seed 59: 130 s
+seed 60: 99 s
+seed 61: 84 s
+
+Acur�cia balanceada m�dia:
+                 mesma_coleta   2024  rands  outras_fontes
+CNN2D_BYTES            0.960  0.868  0.743          0.816
+CNN1D_BYTES            0.964  0.872  0.792          0.835
+CNN2D_ALINHADO         0.974  0.895  0.771          0.842
+CNN1D_ALINHADO         0.968  0.874  0.792          0.838
+CNN2D_PERM             0.927  0.800  0.640          0.787
+CNN1D_PERM             0.931  0.782  0.638          0.779
+GRU_PERM               0.923  0.772  0.634          0.699
+RF_PERM                0.951  0.867  0.663          0.812
+RF_ALINHADO            0.976  0.905  0.798          0.875
+RF_BYTES               0.951  0.866  0.663          0.813
+GRU                    0.946  0.830  0.717          0.766
+
+Compara��es:
+      conjunto                            comparacao  diferenca  ic95_low  ic95_high      p  p_holm
+ mesma_coleta                    T1 CNN 1D - CNN 2D     0.0042   -0.0070     0.0153 0.4441  1.0000
+ mesma_coleta                       T1 CNN 1D - GRU     0.0180    0.0004     0.0356 0.0452  0.3162
+ mesma_coleta       T2 ganho do alinhamento, CNN 2D     0.0134    0.0034     0.0235 0.0115  0.0922
+ mesma_coleta       T2 ganho do alinhamento, CNN 1D     0.0038   -0.0066     0.0142 0.4554  1.0000
+ mesma_coleta T2 ganho CNN 2D - ganho Random Forest    -0.0110   -0.0264     0.0043 0.1483  0.7411
+ mesma_coleta T2 ganho CNN 1D - ganho Random Forest    -0.0206   -0.0340    -0.0073 0.0043  0.0383
+ mesma_coleta                 T3 permuta��o, CNN 2D    -0.0334   -0.0474    -0.0194 0.0001  0.0009
+ mesma_coleta                 T3 permuta��o, CNN 1D    -0.0334   -0.0519    -0.0148 0.0013  0.0130
+ mesma_coleta                    T3 permuta��o, GRU    -0.0236   -0.0543     0.0071 0.1235  0.7411
+ mesma_coleta          T3 permuta��o, Random Forest    -0.0001   -0.0036     0.0035 0.9763  1.0000
+ mesma_coleta T3 perda CNN 2D - perda Random Forest    -0.0334   -0.0482    -0.0185 0.0002  0.0017
+ mesma_coleta    T3 perda GRU - perda Random Forest    -0.0236   -0.0542     0.0071 0.1238  0.7411
+         2024                    T1 CNN 1D - CNN 2D     0.0045   -0.0180     0.0317 0.6850  1.0000
+         2024                       T1 CNN 1D - GRU     0.0423    0.0038     0.0855 0.0320  0.2340
+         2024       T2 ganho do alinhamento, CNN 2D     0.0269   -0.0122     0.0712 0.2020  1.0000
+         2024       T2 ganho do alinhamento, CNN 1D     0.0015   -0.0129     0.0183 0.8410  1.0000
+         2024 T2 ganho CNN 2D - ganho Random Forest    -0.0122   -0.0653     0.0425 0.6050  1.0000
+         2024 T2 ganho CNN 1D - ganho Random Forest    -0.0375   -0.0838     0.0005 0.0550  0.3300
+         2024                 T3 permuta��o, CNN 2D    -0.0676   -0.1068    -0.0307 0.0005  0.0060
+         2024                 T3 permuta��o, CNN 1D    -0.0906   -0.1401    -0.0457 0.0005  0.0060
+         2024                    T3 permuta��o, GRU    -0.0577   -0.1196    -0.0058 0.0290  0.2340
+         2024          T3 permuta��o, Random Forest     0.0011   -0.0069     0.0082 0.7110  1.0000
+         2024 T3 perda CNN 2D - perda Random Forest    -0.0686   -0.1061    -0.0335 0.0005  0.0060
+         2024    T3 perda GRU - perda Random Forest    -0.0588   -0.1202    -0.0073 0.0260  0.2340
+        rands                    T1 CNN 1D - CNN 2D     0.0493    0.0185     0.0800 0.0005  0.0060
+        rands                       T1 CNN 1D - GRU     0.0750    0.0267     0.1069 0.0030  0.0150
+        rands       T2 ganho do alinhamento, CNN 2D     0.0288    0.0097     0.0519 0.0010  0.0060
+        rands       T2 ganho do alinhamento, CNN 1D     0.0002   -0.0090     0.0097 0.8500  1.0000
+        rands T2 ganho CNN 2D - ganho Random Forest    -0.1065   -0.1632    -0.0560 0.0005  0.0060
+        rands T2 ganho CNN 1D - ganho Random Forest    -0.1350   -0.2100    -0.0678 0.0005  0.0060
+        rands                 T3 permuta��o, CNN 2D    -0.1028   -0.1327    -0.0545 0.0005  0.0060
+        rands                 T3 permuta��o, CNN 1D    -0.1544   -0.2014    -0.0808 0.0005  0.0060
+        rands                    T3 permuta��o, GRU    -0.0833   -0.1404    -0.0250 0.0050  0.0200
+        rands          T3 permuta��o, Random Forest     0.0000   -0.0032     0.0032 0.9560  1.0000
+        rands T3 perda CNN 2D - perda Random Forest    -0.1028   -0.1331    -0.0545 0.0005  0.0060
+        rands    T3 perda GRU - perda Random Forest    -0.0833   -0.1408    -0.0240 0.0050  0.0200
+outras_fontes                    T1 CNN 1D - CNN 2D     0.0188    0.0065     0.0313 0.0010  0.0060
+outras_fontes                       T1 CNN 1D - GRU     0.0688    0.0455     0.0966 0.0005  0.0060
+outras_fontes       T2 ganho do alinhamento, CNN 2D     0.0261    0.0133     0.0390 0.0005  0.0060
+outras_fontes       T2 ganho do alinhamento, CNN 1D     0.0032   -0.0061     0.0121 0.5030  0.5030
+outras_fontes T2 ganho CNN 2D - ganho Random Forest    -0.0360   -0.0543    -0.0179 0.0005  0.0060
+outras_fontes T2 ganho CNN 1D - ganho Random Forest    -0.0589   -0.0746    -0.0439 0.0005  0.0060
+outras_fontes                 T3 permuta��o, CNN 2D    -0.0291   -0.0431    -0.0149 0.0005  0.0060
+outras_fontes                 T3 permuta��o, CNN 1D    -0.0554   -0.0732    -0.0384 0.0005  0.0060
+outras_fontes                    T3 permuta��o, GRU    -0.0667   -0.0962    -0.0354 0.0005  0.0060
+outras_fontes          T3 permuta��o, Random Forest    -0.0017   -0.0046     0.0011 0.2270  0.4540
+outras_fontes T3 perda CNN 2D - perda Random Forest    -0.0274   -0.0417    -0.0123 0.0005  0.0060
+outras_fontes    T3 perda GRU - perda Random Forest    -0.0651   -0.0955    -0.0333 0.0005  0.0060
+
+Sa�das em results\analises\cnn_formato

@@ -1,0 +1,98 @@
+Conjunto novo: 518 linhas, cópias removidas {'do_original': 1, 'internas': 123}, ficam 394 (124 goodwares, 270 ransomwares)
+seed 42 concluída
+seed 43 concluída
+seed 44 concluída
+seed 45 concluída
+seed 46 concluída
+seed 47 concluída
+seed 48 concluída
+seed 49 concluída
+seed 50 concluída
+seed 51 concluída
+seed 52 concluída
+seed 53 concluída
+seed 54 concluída
+seed 55 concluída
+seed 56 concluída
+seed 57 concluída
+seed 58 concluída
+seed 59 concluída
+seed 60 concluída
+seed 61 concluída
+                      balanced_accuracy        recall        specificity           auc        recall_fpr_5       
+                                   mean    std   mean    std        mean    std   mean    std         mean    std
+model         set                                                                                                
+BIGRU         externo             0.855  0.029  0.833  0.056       0.877  0.052  0.943  0.020        0.735  0.073
+              interno             0.944  0.016  0.931  0.032       0.957  0.024  0.989  0.006        0.944  0.037
+BILSTM        externo             0.824  0.056  0.808  0.089       0.839  0.091  0.902  0.034        0.609  0.100
+              interno             0.941  0.017  0.920  0.025       0.963  0.017  0.987  0.006        0.938  0.034
+GRU           externo             0.830  0.048  0.843  0.075       0.817  0.085  0.915  0.032        0.646  0.106
+              interno             0.946  0.015  0.939  0.027       0.954  0.017  0.983  0.007        0.943  0.037
+IRNN          externo             0.685  0.060  0.704  0.086       0.665  0.092  0.749  0.088        0.327  0.213
+              interno             0.895  0.034  0.888  0.055       0.901  0.057  0.952  0.027        0.782  0.118
+LOGREG        externo             0.805  0.028  0.813  0.029       0.798  0.044  0.891  0.018        0.539  0.066
+              interno             0.927  0.012  0.911  0.022       0.943  0.020  0.974  0.008        0.888  0.046
+LSTM          externo             0.777  0.066  0.801  0.082       0.754  0.122  0.864  0.067        0.602  0.177
+              interno             0.933  0.019  0.921  0.034       0.946  0.021  0.973  0.017        0.902  0.067
+RANDOM_FOREST externo             0.866  0.025  0.901  0.010       0.831  0.051  0.935  0.013        0.664  0.071
+              interno             0.951  0.012  0.951  0.024       0.951  0.018  0.992  0.003        0.954  0.041
+RNN           externo             0.797  0.042  0.842  0.090       0.753  0.105  0.882  0.041        0.521  0.100
+              interno             0.941  0.022  0.940  0.030       0.941  0.033  0.972  0.014        0.870  0.120
+TRANSFORMER   externo             0.794  0.062  0.782  0.129       0.806  0.092  0.875  0.057        0.510  0.189
+              interno             0.929  0.026  0.916  0.043       0.943  0.024  0.973  0.014        0.910  0.059 
+
+Recall por família nova:
+ model        amostras  BIGRU  BILSTM   GRU  IRNN  LOGREG  LSTM  RANDOM_FOREST   RNN  TRANSFORMER
+family_name                                                                                     
+avoslocker          9   0.81    0.79  0.84  0.53    0.84  0.75           0.95  0.95         0.84
+bianlian            9   1.00    1.00  1.00  0.99    1.00  0.99           1.00  0.89         0.85
+blackbasta         29   0.62    0.58  0.67  0.39    0.57  0.58           0.71  0.68         0.72
+blackbyte          13   0.58    0.75  0.82  0.81    0.88  0.91           0.97  0.60         0.40
+blackcat           30   0.97    0.95  0.96  0.95    1.00  0.95           1.00  0.82         0.78
+bluesky             6   0.94    0.92  0.92  0.97    0.53  0.95           1.00  0.96         0.85
+clop               38   0.75    0.65  0.73  0.47    0.51  0.65           0.84  0.86         0.72
+hive               49   0.95    0.96  0.90  0.93    0.97  0.93           1.00  0.82         0.77
+holyghost           4   0.95    0.95  0.94  0.88    1.00  0.90           1.00  0.95         0.95
+karma              11   0.70    0.59  0.61  0.65    0.97  0.57           1.00  0.89         0.89
+lorenz             16   0.82    0.81  0.88  0.53    0.60  0.78           0.53  0.96         0.88
+maui                2   0.88    0.75  0.85  0.75    0.95  0.80           1.00  1.00         0.75
+nightsky            8   0.82    0.85  0.96  0.91    1.00  0.81           1.00  0.60         0.54
+playcrypt          43   0.90    0.87  0.93  0.65    0.89  0.84           0.95  0.99         0.96
+quantum             3   0.45    0.35  0.37  0.30    0.63  0.32           0.33  0.77         0.47
+
+Por arquitetura (True = 64 bits):
+ model                     BIGRU  BILSTM    GRU   IRNN  LOGREG   LSTM  RANDOM_FOREST    RNN  TRANSFORMER
+               is_64_bit                                                                               
+recall         False      0.833   0.780  0.834  0.631   0.758  0.768          0.885  0.879        0.829
+               True       0.833   0.875  0.865  0.875   0.939  0.876          0.938  0.754        0.673
+especificidade False      0.871   0.835  0.804  0.644   0.788  0.738          0.821  0.750        0.792
+               True       0.929   0.879  0.938  0.862   0.900  0.900          0.925  0.779        0.946
+
+Intervalos de 95% no conjunto externo:
+            metric                item  ci_low  ci_high
+balanced_accuracy               BIGRU   0.807    0.896
+balanced_accuracy              BILSTM   0.767    0.872
+balanced_accuracy                 GRU   0.785    0.868
+balanced_accuracy                IRNN   0.607    0.760
+balanced_accuracy              LOGREG   0.728    0.870
+balanced_accuracy                LSTM   0.723    0.827
+balanced_accuracy       RANDOM_FOREST   0.812    0.912
+balanced_accuracy                 RNN   0.759    0.836
+balanced_accuracy         TRANSFORMER   0.753    0.836
+balanced_accuracy           GRU - RNN  -0.008    0.074
+balanced_accuracy RANDOM_FOREST - RNN   0.009    0.124
+balanced_accuracy RANDOM_FOREST - GRU  -0.007    0.072
+              auc               BIGRU   0.908    0.970
+              auc              BILSTM   0.845    0.947
+              auc                 GRU   0.870    0.950
+              auc                IRNN   0.662    0.830
+              auc              LOGREG   0.816    0.950
+              auc                LSTM   0.803    0.916
+              auc       RANDOM_FOREST   0.891    0.972
+              auc                 RNN   0.840    0.917
+              auc         TRANSFORMER   0.840    0.910
+              auc           GRU - RNN   0.007    0.060
+              auc RANDOM_FOREST - RNN   0.010    0.095
+              auc RANDOM_FOREST - GRU  -0.013    0.051
+
+Saídas em results\analises\teste_externo_2024

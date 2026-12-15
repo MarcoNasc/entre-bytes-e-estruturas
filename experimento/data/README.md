@@ -41,7 +41,7 @@ data/
 ## Conjunto de teste de 2024
 
 *Ransomware Combined Structural Feature Dataset*, mesmo grupo de pesquisa,
-DOI [10.17632/yzhcvn7sj5.3](https://doi.org/10.17632/yzhcvn7sj5.3). Só o conjunto de teste é usado (A9 em `../../docs/DECISOES.md`).
+DOI [10.17632/yzhcvn7sj5.3](https://doi.org/10.17632/yzhcvn7sj5.3). Só o conjunto de teste é usado (A9 em `../DECISOES.md`).
 `analises/extrair_teste_2024.py` lê o ZIP em memória e grava em `processed/`:
 
 - `teste_2024_headers.csv`: os 1.024 primeiros bytes das 518 amostras

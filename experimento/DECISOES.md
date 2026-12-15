@@ -288,36 +288,44 @@ cada decisão. A única decisão revista a partir delas (D4) foi tomada pela los
 | `src/baselines.py` | Novo: classe majoritária, regressão logística, Random Forest (D6) |
 | `src/save_results.py` | Métricas por seed, resumo média ± desvio, `run_config.json` |
 | `main.py` | Laço por seeds, novos argumentos, comando para reproduzir o original |
-| `experimento/analises/atalho_64bits.py` | Novo (2026-11-08): teste do atalho de arquitetura (A1) |
-| `experimento/analises/exploracao_dados.ipynb` | Novo (2026-11-08): exploração completa dos dados; origem de P10 e P11 |
-| `experimento/analises/vies_origem.py` | Novo (2026-11-08): teste do viés de origem dos goodwares (A2) |
-| `experimento/analises/vieses_redes.py` | Novo (2026-12-02): A1 e A2 repetidos com RNN, LSTM e GRU (A3) |
-| `experimento/analises/teste_estatistico.py` | Novo (2026-12-02): teste pareado das ablações da RNN com 20 seeds (A4) |
-| `experimento/analises/divisao_por_familia.py` | Novo (2026-12-03): validação cruzada com famílias inteiras fora do treino (A5) |
-| `experimento/analises/comparacao_modelos.py` | Novo (2026-12-03): teste pareado entre RNN, GRU e Random Forest (A6) |
-| `experimento/analises/novas_arquiteturas.py` | Novo (2026-12-03): IRNN, BiLSTM, BiGRU e Transformer (A7) |
-| `experimento/analises/ajuste_hiperparametros.py` | Novo (2026-12-03): busca de hiperparâmetros para Transformer, IRNN, GRU e RNN (A8) |
-| `experimento/analises/extrair_teste_2024.py` | Novo (2026-12-03): extrai os cabeçalhos do conjunto de 2024 sem gravar executáveis em disco (A9) |
-| `experimento/analises/exploracao_teste_2024.ipynb` | Novo (2026-12-03): exploração do conjunto de 2024 comparada com a do original (A9) |
-| `experimento/analises/teste_externo_2024.py` | Novo (2026-12-03): treino no original e teste no conjunto de 2024 (A9) |
-| `experimento/analises/zeros_finais.py` | Novo (2026-12-03): janela de 704 bytes contra 1.024 (A10) |
+| `analises/atalho_64bits.py` | Novo (2026-11-08): teste do atalho de arquitetura (A1) |
+| `analises/exploracao_dados.ipynb` | Novo (2026-11-08): exploração completa dos dados; origem de P10 e P11 |
+| `analises/vies_origem.py` | Novo (2026-11-08): teste do viés de origem dos goodwares (A2) |
+| `analises/vieses_redes.py` | Novo (2026-12-02): A1 e A2 repetidos com RNN, LSTM e GRU (A3) |
+| `analises/teste_estatistico.py` | Novo (2026-12-02): teste pareado das ablações da RNN com 20 seeds (A4) |
+| `analises/divisao_por_familia.py` | Novo (2026-12-03): validação cruzada com famílias inteiras fora do treino (A5) |
+| `analises/comparacao_modelos.py` | Novo (2026-12-03): teste pareado entre RNN, GRU e Random Forest (A6) |
+| `analises/novas_arquiteturas.py` | Novo (2026-12-03): IRNN, BiLSTM, BiGRU e Transformer (A7) |
+| `analises/ajuste_hiperparametros.py` | Novo (2026-12-03): busca de hiperparâmetros para Transformer, IRNN, GRU e RNN (A8) |
+| `analises/extrair_teste_2024.py` | Novo (2026-12-03): extrai os cabeçalhos do conjunto de 2024 sem gravar executáveis em disco (A9) |
+| `analises/exploracao_teste_2024.ipynb` | Novo (2026-12-03): exploração do conjunto de 2024 comparada com a do original (A9) |
+| `analises/teste_externo_2024.py` | Novo (2026-12-03): treino no original e teste no conjunto de 2024 (A9) |
+| `analises/zeros_finais.py` | Novo (2026-12-03): janela de 704 bytes contra 1.024 (A10) |
 | `src/pe_fields.py` | Novo (2026-12-04): leitura dos campos do cabeçalho PE e mapa de cada posição (A11, A12) |
-| `experimento/analises/campos_decodificados.py` | Novo (2026-12-04): Random Forest com 41 campos interpretados (A11) |
-| `experimento/analises/importancia_bytes.py` | Novo (2026-12-04): importância por byte, bloco e campo (A12) |
-| `experimento/analises/capacidade_embedding.py` | Novo (2026-12-04): *embedding* contra número de parâmetros (A13) |
+| `analises/campos_decodificados.py` | Novo (2026-12-04): Random Forest com 41 campos interpretados (A11) |
+| `analises/importancia_bytes.py` | Novo (2026-12-04): importância por byte, bloco e campo (A12) |
+| `analises/capacidade_embedding.py` | Novo (2026-12-04): *embedding* contra número de parâmetros (A13) |
 | `src/cnn.py` | Novo (2026-12-04): Xception ColSeq, reimplementada a partir do artigo de 2023 (A14); CNN pequena (A16) |
-| `experimento/analises/comparacao_cnn.py` | Novo (2026-12-04): CNN contra as redes recorrentes, com dois critérios de parada e com e sem duplicatas (A14) |
-| `experimento/analises/combinacoes_cnn_rnn.py` | Novo (2026-12-05): média das previsões da CNN com cada rede recorrente e híbridos com convoluções (A15) |
-| `experimento/analises/cnn_pequena.py` | Novo (2026-12-05): CNN de 35 mil parâmetros contra a Xception e as redes recorrentes (A16) |
-| `experimento/analises/features_arquivo_2024.py` | Novo (2026-12-05): Random Forest com entropia, DLLs e opcodes do arquivo inteiro (A17) |
-| `experimento/analises/modelos_robustez.py` | Novo (2026-12-10): treino dos quatro modelos de A18 a A20 |
-| `experimento/analises/adulteracao_cabecalho.py` | Novo (2026-12-10): adulteração de campos do cabeçalho (A18) |
-| `experimento/analises/falsos_positivos.py` | Novo (2026-12-10): limiares com poucos falsos positivos e calibração (A19) |
-| `experimento/analises/quase_duplicatas.py` | Novo (2026-12-10): divisão sem quase-duplicatas (A20) |
-| `experimento/analises/defesa_adulteracao.py` | Novo (2026-12-10): treino sem os campos editáveis (A23) |
-| `experimento/analises/resultados_TCC_ransomwares.ipynb` | Novo (2026-12-04): apresentação dos resultados, com as tabelas e as figuras da monografia (P5) |
+| `analises/comparacao_cnn.py` | Novo (2026-12-04): CNN contra as redes recorrentes, com dois critérios de parada e com e sem duplicatas (A14) |
+| `analises/combinacoes_cnn_rnn.py` | Novo (2026-12-05): média das previsões da CNN com cada rede recorrente e híbridos com convoluções (A15) |
+| `analises/cnn_pequena.py` | Novo (2026-12-05): CNN de 35 mil parâmetros contra a Xception e as redes recorrentes (A16) |
+| `analises/features_arquivo_2024.py` | Novo (2026-12-05): Random Forest com entropia, DLLs e opcodes do arquivo inteiro (A17) |
+| `analises/modelos_robustez.py` | Novo (2026-12-10): treino dos quatro modelos de A18 a A20 |
+| `analises/adulteracao_cabecalho.py` | Novo (2026-12-10): adulteração de campos do cabeçalho (A18) |
+| `analises/falsos_positivos.py` | Novo (2026-12-10): limiares com poucos falsos positivos e calibração (A19) |
+| `analises/quase_duplicatas.py` | Novo (2026-12-10): divisão sem quase-duplicatas (A20) |
+| `analises/defesa_adulteracao.py` | Novo (2026-12-10): treino sem os campos editáveis (A23) |
+| `src/models.py` | Acrescentado (2026-12-12): `FieldSequenceClassifier`, rede recorrente sobre os 41 campos, um por passo (A44) |
+| `analises/recorrentes_campos.py` | Novo (2026-12-12): RNN e GRU sobre os campos, com a ordem real e embaralhada (A44) |
+| `analises/treino_ampliado_faltantes.py` | Novo (2026-12-12): 22 modelos que faltavam no treino ampliado com o RanDS (A45) |
+| `analises/cnn_formato.py` e `src/cnn.py` | Novo (2026-12-12): CNN 1D e 2D, bytes alinhados e permutados; `GridCNN` em `src/cnn.py` (A46) |
+| `analises/familias_restantes.py` | Novo (2026-12-12): protocolo de famílias nunca vistas para os 35 modelos que só tinham a mesma coleta (A47) |
+| `analises/resultados_TCC_ransomwares.ipynb` | Novo (2026-12-04): apresentação dos resultados, com as tabelas e as figuras da monografia (P5) |
 
 ---
+
+> **Nomenclatura (10/12/2026).** Na monografia, "teste interno" passou a se chamar **teste na mesma coleta**
+> (amostras separadas por sorteio do próprio dataset, nunca vistas no treino). Este arquivo mantém o termo antigo.
 
 ## Análises de robustez
 
@@ -339,7 +347,7 @@ Um modelo poderia aprender o atalho "64 bits → benigno" (*shortcut learning*).
 funciona neste dataset, mas falharia contra ransomware de 64 bits. A pergunta é **quanto dos
 0,947 de acurácia balanceada do Random Forest vem desse atalho**.
 
-**Como foi testado.** `experimento/analises/atalho_64bits.py` usa a mesma leitura, a mesma deduplicação,
+**Como foi testado.** `analises/atalho_64bits.py` usa a mesma leitura, a mesma deduplicação,
 a mesma divisão estratificada e as mesmas cinco seeds do experimento principal. A arquitetura
 é lida do campo `Magic` do cabeçalho opcional (0x10b = 32 bits, 0x20b = 64 bits), localizado a
 partir de `e_lfanew` (byte 60). Saídas em `results/analises/atalho_64bits/`.
@@ -412,7 +420,7 @@ o desempenho em grupos pouco representados é o que mais importa para uma ameaç
 
 ### A2. O Random Forest acerta por reconhecer os componentes do Windows? (P10)
 
-**Motivação.** A exploração dos dados (`experimento/analises/exploracao_dados.ipynb`, seção 8.2) mostrou que
+**Motivação.** A exploração dos dados (`analises/exploracao_dados.ipynb`, seção 8.2) mostrou que
 cerca de 60% dos goodwares são componentes do próprio Windows, com uma "marca de fábrica" (o linker
 14.13) que nenhum ransomware tem. O viés de 64 bits (A1) é parte disso. Duas definições da marca:
 
@@ -423,7 +431,7 @@ cerca de 60% dos goodwares são componentes do próprio Windows, com uma "marca 
 | Control Flow Guard | 696 | 7 |
 | Qualquer uma das três (**ampla**) | 714 | 38 |
 
-**Como foi testado.** `experimento/analises/vies_origem.py`, com a mesma leitura, deduplicação, divisão e seeds
+**Como foi testado.** `analises/vies_origem.py`, com a mesma leitura, deduplicação, divisão e seeds
 de A1 e do experimento principal. Saídas em `results/analises/vies_origem/`.
 
 | Teste | O que faz | Pergunta que responde |
@@ -488,7 +496,7 @@ classes muda (mais ransomware que goodware), por isso a análise usa acurácia b
 **Motivação.** A1 e A2 testaram só a regressão logística e o Random Forest. As redes leem o cabeçalho em
 sequência e poderiam usar a arquitetura e a origem de outro jeito.
 
-**Como foi testado.** `experimento/analises/vieses_redes.py` treina RNN, LSTM e GRU na configuração proposta, com as
+**Como foi testado.** `analises/vieses_redes.py` treina RNN, LSTM e GRU na configuração proposta, com as
 mesmas divisões e seeds de A1 e A2, em seis cenários de treino (90 treinos). O filtro de cada cenário vale
 também para a **validação**, usada no early stopping. Saídas em `results/analises/vieses_redes/`. O controle
 reproduz `01_proposta`: 0,929 (RNN), 0,939 (LSTM) e 0,947 (GRU).
@@ -561,7 +569,7 @@ rede, sem busca de hiperparâmetros por cenário. O cenário de fonte nova é pr
 **Motivação.** Nas ablações com 5 seeds, tirar os blocos custou 11,2 pontos à RNN e tirar o *embedding*,
 8,4. Faltava saber se esses ganhos, e a diferença entre eles, são maiores que a variação entre seeds.
 
-**Como foi testado.** `experimento/analises/teste_estatistico.py` treina só a RNN, em 5 configurações × 20 seeds (42–61).
+**Como foi testado.** `analises/teste_estatistico.py` treina só a RNN, em 5 configurações × 20 seeds (42–61).
 Em cada seed a divisão dos dados é a mesma para todas as configurações, então o teste usa a **diferença por
 seed**. Métrica, seeds, comparações e teste foram fixados no script antes da rodada de 20 seeds. Saídas em
 `results/analises/teste_estatistico/`. As seeds 42–46 reproduzem exatamente as ablações originais.
@@ -611,7 +619,7 @@ não separa esse efeito (para o *embedding*, ver A13). Vale só para a RNN: a co
 **Motivação.** Na divisão aleatória, variantes quase idênticas da mesma família caem no treino e no teste. O
 modelo pode acertar por já conhecer a família, e não por reconhecer ransomware em geral.
 
-**Como foi testado.** `experimento/analises/divisao_por_familia.py` compara dois protocolos de validação cruzada de
+**Como foi testado.** `analises/divisao_por_familia.py` compara dois protocolos de validação cruzada de
 5 partes, repetidos 5 vezes com sorteios diferentes (seeds 42–46):
 
 - **Por família:** cada uma das 25 famílias fica inteira em uma parte. O teste e a validação só têm famílias
@@ -701,7 +709,7 @@ salva cada repetição em `parciais/` e retoma de onde parou; para recomeçar do
 **Motivação.** O Random Forest tem as maiores médias na divisão principal, e a GRU tem a maior acurácia
 balanceada com famílias nunca vistas (A5). Faltava saber se essas diferenças superam a variação entre divisões.
 
-**Como foi testado.** `experimento/analises/comparacao_modelos.py` usa o mesmo teste da A4: t pareado com a correção de Nadeau
+**Como foi testado.** `analises/comparacao_modelos.py` usa o mesmo teste da A4: t pareado com a correção de Nadeau
 e Bengio (2003), bilateral, nível de significância de 0,05. Comparações, métricas e ajuste foram fixados no
 script antes de calcular o teste. Saídas em `results/analises/comparacao_modelos/`.
 
@@ -793,7 +801,7 @@ atenção, cada uma com uma pergunta:
 
 Ler nos dois sentidos é legítimo aqui porque a análise é estática: o cabeçalho inteiro está disponível.
 
-**Como foi testado.** `experimento/analises/novas_arquiteturas.py`, com a configuração proposta e sem ajuste de
+**Como foi testado.** `analises/novas_arquiteturas.py`, com a configuração proposta e sem ajuste de
 hiperparâmetros. Comparações, métricas e teste foram fixados antes da rodada completa. O teste é o mesmo de A4 e
 A6 (t pareado de Nadeau e Bengio, com Holm em cada protocolo). RNN, LSTM, GRU e Random Forest vêm das saídas
 de A4, A5 e A6, com as mesmas divisões. Saídas em `results/analises/novas_arquiteturas/`.
@@ -893,7 +901,7 @@ ambiente `torch`).
 **Motivação.** Em A7, todos os modelos usaram a configuração escolhida para RNN, LSTM e GRU. O Transformer e a IRNN
 podiam estar em desvantagem por isso.
 
-**Como foi testado.** `experimento/analises/ajuste_hiperparametros.py` busca hiperparâmetros para os dois **e também para a RNN e a
+**Como foi testado.** `analises/ajuste_hiperparametros.py` busca hiperparâmetros para os dois **e também para a RNN e a
 GRU**, com o mesmo número de tentativas. Comparar modelos ajustados com modelos sem ajuste favoreceria quem recebeu
 mais tentativas. Busca, critério e comparações foram fixados no script antes da rodada completa. Saídas em
 `results/analises/ajuste_hiperparametros/`.
@@ -997,15 +1005,15 @@ parte, com famílias que não estão no original. Ele permite medir o que aconte
 
 **Como foi testado.**
 
-- `experimento/analises/extrair_teste_2024.py` lê os 1.024 primeiros bytes dos executáveis direto do ZIP, em memória. Controle: as
+- `analises/extrair_teste_2024.py` lê os 1.024 primeiros bytes dos executáveis direto do ZIP, em memória. Controle: as
   2.157 amostras de treino extraídas assim são idênticas, byte a byte, às do CSV original.
 - Das 518 amostras de teste, saíram 123 cópias internas e 1 goodware igual a um do treino. Ficaram **394: 124
   goodwares e 270 ransomwares de 15 famílias novas**.
-- `experimento/analises/teste_externo_2024.py` treina só com o conjunto original (seeds 42–61, configuração proposta, limiar 0,5)
+- `analises/teste_externo_2024.py` treina só com o conjunto original (seeds 42–61, configuração proposta, limiar 0,5)
   e avalia no teste interno e no novo. Nada foi ajustado com o conjunto novo.
 - Intervalos de 95% no conjunto novo por *bootstrap*, com as famílias de ransomware como unidade. Não há correção
   por múltiplas comparações.
-- Exploração dos dados em `experimento/analises/exploracao_teste_2024.ipynb`. Saídas em `results/analises/teste_externo_2024/`.
+- Exploração dos dados em `analises/exploracao_teste_2024.ipynb`. Saídas em `results/analises/teste_externo_2024/`.
 
 **Desempenho** (média de 20 seeds; queda em pontos)
 
@@ -1063,7 +1071,7 @@ desempenho. O Random Forest teve a maior acurácia balanceada média (0,866) e a
 **Motivação.** Boa parte da janela de 1.024 bytes é preenchimento com zeros, principalmente no fim. Com a média dos
 passos (D4), esses blocos entram no resumo da sequência. A pergunta é se retirar o fim da janela melhora as redes.
 
-**Como foi testado.** `experimento/analises/zeros_finais.py` repete A9 só com os 704 primeiros bytes (44 passos em vez de 64), com
+**Como foi testado.** `analises/zeros_finais.py` repete A9 só com os 704 primeiros bytes (44 passos em vez de 64), com
 as mesmas amostras, divisões e seeds (42–61). RNN, LSTM e GRU na configuração proposta; Random Forest e regressão
 logística só como descrição. Teste pareado de A4 no conjunto interno, com Holm sobre 6 hipóteses, definido antes de
 rodar. O conjunto de 2024 é só descritivo. Saídas em `results/analises/zeros_finais/`.
@@ -1110,7 +1118,7 @@ equivalência.
 **Motivação.** RNN, GRU e Random Forest recebem os mesmos 1.024 bytes crus e ficam próximos no teste interno (A6). Faltava saber quanto
 desse desempenho depende da **representação**: o mesmo Random Forest, com os campos do cabeçalho já interpretados.
 
-**Como foi testado.** `experimento/analises/campos_decodificados.py`, com o leitor de `src/pe_fields.py`. Comparações, métricas e testes
+**Como foi testado.** `analises/campos_decodificados.py`, com o leitor de `src/pe_fields.py`. Comparações, métricas e testes
 foram fixados no script antes de rodar. Saídas em `results/analises/campos_decodificados/`.
 
 - **Entrada:** 41 campos por arquivo (datas, versões, tamanhos, permissões, diretórios, seções), lidos dos mesmos 1.024
@@ -1173,8 +1181,8 @@ ajuste. Evitar "redes neurais são piores": nenhuma rede recebeu os campos.
 **Motivação.** Saber se os modelos usam partes do cabeçalho que fazem sentido e se a RNN olha para as mesmas que o Random
 Forest. A proposta original era só para o Random Forest; RNN e GRU entraram porque são o foco do trabalho.
 
-**Como foi testado.** `experimento/analises/importancia_bytes.py`, nas 20 divisões de A6. Os modelos foram treinados de novo e repetem
-exatamente as métricas de A6. Saídas em `results/analises/importancia_bytes/`; figura na seção 6 de `experimento/analises/resultados_TCC_ransomwares.ipynb`.
+**Como foi testado.** `analises/importancia_bytes.py`, nas 20 divisões de A6. Os modelos foram treinados de novo e repetem
+exatamente as métricas de A6. Saídas em `results/analises/importancia_bytes/`; figura na seção 6 de `analises/resultados_TCC_ransomwares.ipynb`.
 
 - **Impureza:** importância de cada byte no Random Forest.
 - **Permutação:** com o modelo treinado, embaralha um bloco de 16 bytes entre as amostras do teste e mede a queda da AUC (10
@@ -1230,7 +1238,7 @@ Evitar "a rede aprendeu o campo X": o bloco mistura campos diferentes conforme o
 
 **Motivação.** Em A4, tirar o *embedding* custou 8,8 pontos à RNN, mas também reduziu os parâmetros de 14.529 para 5.313.
 
-**Como foi testado.** `experimento/analises/capacidade_embedding.py` cruza as duas coisas, mudando o tamanho do estado oculto: 4
+**Como foi testado.** `analises/capacidade_embedding.py` cruza as duas coisas, mudando o tamanho do estado oculto: 4
 configurações × 20 seeds (42–61), com a mesma divisão para todas. Comparações e teste foram fixados antes de rodar: t pareado de
 A4, com Holm sobre 8 hipóteses (4 comparações × 2 métricas). Saídas em `results/analises/capacidade_embedding/`.
 
@@ -1272,7 +1280,7 @@ o que indica que o ganho vem da representação, e não do tamanho do modelo."
 **Motivação.** Moreira, Moreira e Sales Jr. (2023) tratam os mesmos 1.024 bytes como imagem e publicam 98,20% de acurácia neste
 dataset. O número não é comparável com os daqui: mudam a divisão, o critério de parada e, provavelmente, as duplicatas.
 
-**Como foi testado.** `experimento/analises/comparacao_cnn.py` treina a CNN (*Xception ColSeq*, `src/cnn.py`) e as redes recorrentes nas mesmas
+**Como foi testado.** `analises/comparacao_cnn.py` treina a CNN (*Xception ColSeq*, `src/cnn.py`) e as redes recorrentes nas mesmas
 amostras. Cenários, comparações e testes foram fixados no script antes de rodar. Saídas em `results/analises/comparacao_cnn/`.
 
 - **CNN:** reimplementação a partir do artigo, com o mesmo número de parâmetros treináveis da Xception do Keras (20.809.001) e
@@ -1367,7 +1375,7 @@ também escolher o critério do artigo só porque ele dá mais resultados signif
 **Motivação.** Em A14, a CNN e as redes recorrentes erraram em amostras diferentes (na família Thanos, a GRU detectou 81% e a
 CNN, 48%). Foram testadas duas formas de juntar as duas ideias. A pergunta surgiu depois de ver os resultados de A14.
 
-**Como foi testado.** `experimento/analises/combinacoes_cnn_rnn.py`. Regras, comparações e testes foram fixados no script antes de rodar.
+**Como foi testado.** `analises/combinacoes_cnn_rnn.py`. Regras, comparações e testes foram fixados no script antes de rodar.
 Saídas em `results/analises/combinacoes_cnn_rnn/`.
 
 - **Média:** CNN + RNN, CNN + LSTM e CNN + GRU, com a média simples (1/2 e 1/2) das probabilidades já salvas em A14. Nada é
@@ -1427,7 +1435,7 @@ usa pesos fixos; outros pesos não foram testados. Valem as limitações de A14.
 **Motivação.** Em A14, a CNN superou as redes recorrentes, mas tem 20,8 milhões de parâmetros, contra 14.529 na RNN. O
 experimento não separava o efeito da imagem do efeito do tamanho.
 
-**Como foi testado.** `experimento/analises/cnn_pequena.py`, com a rede de `src/cnn.py` (`SmallColSeqCNN`). Regras, comparações e testes foram
+**Como foi testado.** `analises/cnn_pequena.py`, com a rede de `src/cnn.py` (`SmallColSeqCNN`). Regras, comparações e testes foram
 fixados no script antes de rodar. Saídas em `results/analises/cnn_pequena/`.
 
 - **CNN pequena:** a mesma imagem colorida, com um pixel por byte (32 × 32 × 3; a ampliação para 8 × 8 pixels só repete a cor).
@@ -1486,7 +1494,7 @@ Xception, a imagem ampliada para 256 × 256; a informação é a mesma, mas a re
 amostras: as 2.157 do dataset original (mesmos IDs, nomes, rótulos e famílias) e as 518 de teste. Isso permite medir o que o
 cabeçalho deixa de fora sem mudar as amostras nem perder o teste externo, já que o treino continua só com o dataset original.
 
-**Como foi testado.** `experimento/analises/features_arquivo_2024.py`. Regras, comparações e testes foram fixados no script antes de rodar.
+**Como foi testado.** `analises/features_arquivo_2024.py`. Regras, comparações e testes foram fixados no script antes de rodar.
 Os CSVs são lidos de dentro do ZIP, em memória; os executáveis não são extraídos. Saídas em
 `results/analises/features_arquivo_2024/`.
 
@@ -1566,7 +1574,7 @@ Nenhuma rede neural usou essas colunas, porque as redes do TCC leem a sequência
 **Motivação.** Vários campos do cabeçalho PE são ignorados pelo Windows ao carregar um programa comum, e em A12 parte deles
 pesa na decisão dos modelos. Quem distribui um ransomware pode trocá-los sem mudar o que ele faz.
 
-**Como foi testado.** `experimento/analises/adulteracao_cabecalho.py`. Os modelos são treinados normalmente (seeds 42–61) e avaliados nos
+**Como foi testado.** `analises/adulteracao_cabecalho.py`. Os modelos são treinados normalmente (seeds 42–61) e avaliados nos
 ransomwares do teste interno e do conjunto de 2024 com os campos adulterados, só em memória. Grupos, ataques e métricas foram
 fixados no script antes de rodar. Saídas em `results/analises/adulteracao_cabecalho/`.
 
@@ -1621,7 +1629,7 @@ ransomware adulterado continua funcionando": isso não foi verificado.
 
 **Motivação.** Um antivírus que acusa muitos programas legítimos não é utilizável, e o limiar 0,5 não controla isso.
 
-**Como foi testado.** `experimento/analises/falsos_positivos.py`, nas seeds 42–61. O limiar de cada modelo é escolhido na validação para
+**Como foi testado.** `analises/falsos_positivos.py`, nas seeds 42–61. O limiar de cada modelo é escolhido na validação para
 acusar no máximo 1% ou 5% dos goodwares e aplicado no teste interno e no conjunto de 2024. A calibração é medida pelo erro de
 calibração esperado (ECE, 10 faixas), antes e depois de recalibrar com Platt na validação. Regras fixadas antes de rodar; no
 limiar 0,5, o teste interno e o de 2024 repetem A9 e A11. Saídas em `results/analises/falsos_positivos/`.
@@ -1667,7 +1675,7 @@ Taxas menores, como as exigidas de um antivírus real, não podem ser medidas co
 **Motivação.** D1 remove só cópias idênticas. Com até 16 posições diferentes entre 1.024, 51% dos ransomwares e 14% dos
 goodwares ainda têm um arquivo quase igual no conjunto.
 
-**Como foi testado.** `experimento/analises/quase_duplicatas.py`. Amostras ligadas por uma cadeia de diferenças de até *k* posições formam um
+**Como foi testado.** `analises/quase_duplicatas.py`. Amostras ligadas por uma cadeia de diferenças de até *k* posições formam um
 grupo, com *k* = 16 e 32 (escolhidos olhando só o tamanho dos grupos; nenhum mistura as duas classes). Validação cruzada de 5
 partes, 5 repetições, em três protocolos: divisão aleatória; cada grupo inteiro numa parte; e só uma amostra por grupo. Teste
 pareado de A4 (agrupado × aleatório), com Holm sobre 8 hipóteses por *k*. Saídas em `results/analises/quase_duplicatas/`.
@@ -1715,13 +1723,13 @@ juntar amostras que, entre si, diferem em mais que *k* posições. Só dois valo
 Formam dois testes: **RanDS** (ransomware e legítimos do próprio RanDS) e **outras fontes** (ransomware do MarauderMap com
 legítimos do Goodware Dataset). No segundo, cada classe vem de uma fonte, então parte do acerto pode refletir a fonte.
 
-**Filtros** (`experimento/analises/extrair_testes_externos.py`; contagens por motivo em `data/processed/externos_filtros.csv`)
+**Filtros** (`analises/extrair_testes_externos.py`; contagens por motivo em `data/processed/externos_filtros.csv`)
 
 - Só executáveis PE válidos, x86 ou x64, com o cabeçalho PE dentro dos 1.024 bytes. No Goodware Dataset, 645 arquivos não
   são executáveis (sem a assinatura MZ).
 - Só EXE. DLLs são menos de 1% do dataset de treino.
 - No RanDS, o rótulo de família vem de antivírus e mistura outros tipos de malware. Entraram como ransomware só as 144
-  famílias confirmadas em páginas de fornecedores de segurança (`experimento/analises/familias_rands.csv`, com a fonte de cada uma).
+  famílias confirmadas em páginas de fornecedores de segurança (`analises/familias_rands.csv`, com a fonte de cada uma).
   Ficaram de fora *Blocker*, *LockScreen*, *Birele* e *CashCrypt* (classificação duvidosa) e os rótulos genéricos ou
   ambíguos.
 - Saíram os cabeçalhos iguais aos do dataset original ou do conjunto de 2024, os repetidos e os que apareciam com dois
@@ -1733,7 +1741,7 @@ ou do conjunto de 2024; nenhum valor inválido nos campos decodificados. Os arqu
 Menos de 1,5% das amostras difere em até 32 bytes de alguma do treino (6% no Goodware Dataset), e tirá-las não muda o
 resultado em mais de 1 ponto.
 
-**Como foi testado.** `experimento/analises/testes_externos.py`. Mesmo treino do experimento principal (só o dataset original sem
+**Como foi testado.** `analises/testes_externos.py`. Mesmo treino do experimento principal (só o dataset original sem
 duplicatas, seeds 42–61, critério de parada de D5); nada foi ajustado nos dados externos. Modelos, métricas, recortes e
 comparações foram fixados no script antes de rodar. No teste interno, os modelos que também estão em A9 ou A14 repetiram
 exatamente os resultados das 20 seeds. Intervalos de 95% por *bootstrap* pareado (2.000 sorteios), sorteando famílias inteiras de ransomware no RanDS.
@@ -1885,7 +1893,7 @@ nada é extraído nem executado.
 ransomware ou algo comum a vários tipos de malware.
 
 **Como foi testado.** Os mesmos modelos de A21, sem treinar de novo, em 9.684 malwares do RanDS que não são ransomware, de 17
-famílias com o tipo confirmado em páginas de fornecedores de segurança (`experimento/analises/familias_outros_malwares.csv`). *Nanobot*
+famílias com o tipo confirmado em páginas de fornecedores de segurança (`analises/familias_outros_malwares.csv`). *Nanobot*
 ficou de fora (não confirmado). A comparação usa o ransomware e os programas legítimos do mesmo RanDS.
 
 **Quanto cada modelo acusa em cada grupo** (limiar 0,5)
@@ -1954,7 +1962,7 @@ Dridex, XWorm). Os tipos têm tamanhos muito diferentes (de 54 a 5.422 amostras)
 
 **Motivação.** Em A18, copiar de programas legítimos campos que o Windows ignora derrubou a detecção de todos os modelos.
 
-**Como foi testado.** `experimento/analises/defesa_adulteracao.py`. Os mesmos grupos de bytes que o ataque altera são zerados em toda
+**Como foi testado.** `analises/defesa_adulteracao.py`. Os mesmos grupos de bytes que o ataque altera são zerados em toda
 entrada (treino, validação e teste). Como o ataque só mexe neles, o arquivo adulterado e o original ficam idênticos para o
 modelo (o script confere isso): **o ataque de A18 deixa de ter efeito por construção**, e o que se mede é o preço. Seeds 42–61,
 mesmas divisões nas duas condições, treino na CPU. Métricas e teste fixados antes de rodar: t pareado de A4 no teste interno,
@@ -2001,7 +2009,7 @@ conjunto de 2024 é descritiva.
 única origem. A pergunta é quanto disso se resolve com mais dados e mais variedade, e se as redes passam o Random Forest com
 campos.
 
-**Como foi testado.** `experimento/analises/treino_ampliado.py`, com protocolo fixado antes de rodar. O treino passa a ser o dataset
+**Como foi testado.** `analises/treino_ampliado.py`, com protocolo fixado antes de rodar. O treino passa a ser o dataset
 original mais os ransomwares e programas legítimos do RanDS (33.922 arquivos, 27% ransomware). Cada base é dividida 70/15/15
 separadamente, então o teste do original é o mesmo de sempre. **O MarauderMap, o Goodware Dataset e o conjunto de 2024 nunca
 entram em treino nem em validação.** Seeds 42 a 44. "Antes" são os mesmos modelos treinados só no original (A21), medidos nos
@@ -2206,7 +2214,7 @@ confirmado. Os programas legítimos são em maioria antigos, então o passado e 
 **Motivação.** Em A21 muitos programas legítimos de fora foram acusados. Mudar o limiar é muito mais barato que treinar de
 novo.
 
-**Como foi testado.** `experimento/analises/limiar_externo.py`, sobre as previsões salvas de A21 (20 seeds), sem treinar nada. Supõe que
+**Como foi testado.** `analises/limiar_externo.py`, sobre as previsões salvas de A21 (20 seeds), sem treinar nada. Supõe que
 quem usa o modelo tem uma amostra dos programas legítimos do próprio ambiente: o limiar é o menor que acusa no máximo 10%
 deles, e é medido no restante. 20 sorteios por seed.
 
@@ -2248,7 +2256,7 @@ de uso reduziu os falsos positivos sem grande perda de detecção."
 
 **Motivação.** A24 comparou só dois tamanhos de treino. Falta saber se o desempenho ainda subiria com mais arquivos.
 
-**Como foi testado.** `experimento/analises/curva_aprendizado.py`. Subconjuntos de 1.000, 5.000 e 15.000 arquivos do treino de A24,
+**Como foi testado.** `analises/curva_aprendizado.py`. Subconjuntos de 1.000, 5.000 e 15.000 arquivos do treino de A24,
 com a mesma proporção de cada base e classe; o menor está contido no maior. O ponto de 33.922 são os modelos de A24.
 Validação de A24 inteira, seeds 42 a 44. Saídas em `results/analises/curva_aprendizado/`.
 
@@ -2299,7 +2307,7 @@ arquivos das mesmas coletas (original e RanDS); não diz o que aconteceria com d
 **Motivação.** Em A18, copiar para o ransomware campos de programas legítimos derrubou a detecção. A pergunta é se o treino
 ampliado de A24 resolve isso sozinho ou se a defesa de A23 continua necessária.
 
-**Como foi testado.** `experimento/analises/adulteracao_ampliado.py`. O ataque mais forte de A18 (melhor de 20 programas legítimos, com
+**Como foi testado.** `analises/adulteracao_ampliado.py`. O ataque mais forte de A18 (melhor de 20 programas legítimos, com
 todos os campos) contra os modelos já treinados antes (só o original) e depois (original + RanDS), com os mesmos doadores.
 Alvos: ransomwares do teste interno e do MarauderMap. Seeds 42 a 44. Nenhum arquivo é gravado ou executado.
 
@@ -2330,7 +2338,7 @@ Alvos: ransomwares do teste interno e do MarauderMap. Seeds 42 a 44. Nenhum arqu
 
 **Motivação.** Ransomware de 64 bits é menos detectado desde A1 e A21.
 
-**Como foi testado.** `experimento/analises/recortes_e_combinacao.py`, sobre as previsões salvas. Antes × depois do RanDS nos mesmos
+**Como foi testado.** `analises/recortes_e_combinacao.py`, sobre as previsões salvas. Antes × depois do RanDS nos mesmos
 arquivos, seeds 42 a 44. O MarauderMap fica fora do treino nos dois casos; a coluna do RanDS usa os 15% de teste.
 
 **Ransomwares detectados, antes → depois**
@@ -2363,7 +2371,7 @@ que ransomwares de 64 bits (327), o que pode explicar parte do resultado, mas is
 **Motivação.** Os dois melhores modelos olham o cabeçalho de formas diferentes (campos interpretados × imagem) e poderiam se
 complementar.
 
-**Como foi testado.** `experimento/analises/recortes_e_combinacao.py`. Média simples das notas dos dois, limiar 0,5. "Só o original" usa
+**Como foi testado.** `analises/recortes_e_combinacao.py`. Média simples das notas dos dois, limiar 0,5. "Só o original" usa
 20 seeds (A21); "com o RanDS", 3 (A24). Intervalos por *bootstrap* pareado das amostras.
 
 **Acurácia balanceada**
@@ -2386,24 +2394,1126 @@ complementar.
 
 **Reproduzir:** `python analises/recortes_e_combinacao.py`.
 
+### A33. Outros modelos clássicos: boosting e vizinho mais próximo
+
+**Motivação.** O Random Forest era o único modelo de árvores. O *boosting* costuma ser o mais forte em dados tabulares
+(Grinsztajn, Oyallon e Varoquaux, 2022) e aparece em trabalho de 2024 do mesmo grupo de pesquisa (XGBoost). O vizinho mais próximo
+(1-NN), que só copia o rótulo do cabeçalho mais parecido do treino, mede quanto do desempenho é memorização de quase-duplicatas.
+
+**Como foi testado.** `analises/modelos_classicos.py`, definido antes de rodar. HistGradientBoosting (scikit-learn) e XGBoost
+com parâmetros padrão; KNN com 1 e 5 vizinhos e distância de Hamming (fração de bytes diferentes). Entrada: os 1.024 bytes,
+como no Random Forest; treino só na parte de treino. Mesmas divisões: 20 seeds (mesma coleta, avaliadas também em 2024, RanDS e
+MarauderMap + Goodware) e 25 rodadas por família. Random Forest e GRU vêm das previsões já salvas (A9, A21 e A5). Teste de
+Nadeau e Bengio com Holm na mesma coleta e por família; nos conjuntos fixos, comparação descritiva.
+
+**Acurácia balanceada** (média de 20 seeds; por família, 25 rodadas)
+
+| Modelo | Mesma coleta | Famílias nunca vistas | 2024 | RanDS | MarauderMap + Goodware |
+|---|---|---|---|---|---|
+| HistGradientBoosting | **0,964** | 0,851 | 0,887 | **0,720** | 0,820 |
+| XGBoost | 0,963 | 0,850 | **0,888** | 0,717 | 0,814 |
+| 1-NN | 0,959 | 0,843 | 0,876 | 0,688 | 0,825 |
+| 5-NN | 0,943 | 0,858 | 0,861 | 0,689 | **0,830** |
+| Random Forest (bytes) | 0,951 | 0,812 | 0,866 | 0,663 | 0,813 |
+| GRU | 0,946 | **0,864** | 0,830 | 0,717 | 0,766 |
+
+AUC na mesma coleta: 0,994 nos dois *boostings*, 0,992 no Random Forest e 0,983 na GRU (a do 1-NN, 0,959, é igual à acurácia
+balanceada, porque a saída é 0 ou 1).
+
+**Testes** (mesma coleta, diferença em pontos; Holm sobre as 8 comparações)
+
+- XGBoost − Random Forest: +1,2 (IC 0,1 a 2,3; p = 0,028; Holm 0,22). HistGB − Random Forest: +1,3 (p = 0,061; Holm 0,40).
+- XGBoost − GRU: +1,7 (Holm 0,40). HistGB − GRU: +1,8 (Holm 0,40). 1-NN − GRU: +1,3 (Holm 0,60).
+- Por família, nenhuma diferença significativa (Holm = 1,00 em todas); o *boosting* ficou 4 pontos acima do Random Forest
+  em 18 a 21 de 25 rodadas, e 1 ponto abaixo da GRU.
+- Em 2024, o XGBoost superou o Random Forest em 19 de 20 seeds (+2,2) e a GRU nas 20 (+5,8). No RanDS, os dois *boostings*
+  superaram o Random Forest nas 20 seeds (+5,4 a +5,7) e empataram com a GRU.
+
+**Leitura.**
+
+1. **O *boosting* é o melhor modelo sobre bytes na média**, à frente do Random Forest em todos os testes, mas a diferença na mesma
+   coleta não é significativa após Holm. Nos conjuntos de outras coletas (2024 e RanDS), a vantagem sobre o Random Forest é
+   consistente entre as seeds.
+2. **O 1-NN chega a 0,959 na mesma coleta**, acima da GRU e do Random Forest, e a 0,876 em 2024, também acima dos dois. Copiar o
+   rótulo do cabeçalho mais parecido basta para a maior parte dos acertos: o conjunto é fácil por semelhança, o que reforça a
+   ameaça das quase-duplicatas (A20) e explica por que modelos que tratam os bytes como atributos independentes não ficam atrás.
+3. Só com famílias nunca vistas o 1-NN e o *boosting* não passam a GRU, o que é coerente: sem parentes no treino, copiar o
+   vizinho rende menos.
+4. Nada muda na conclusão principal: as redes recorrentes não superam os modelos clássicos.
+
+**Para o texto.** "Modelos de *boosting* (HistGradientBoosting e XGBoost) tiveram a maior acurácia balanceada média sobre os
+bytes, sem diferença significativa em relação ao Random Forest na mesma coleta. Um classificador de vizinho mais próximo, que
+apenas copia o rótulo do cabeçalho mais semelhante do treino, alcançou 0,959, acima das redes recorrentes."
+
+**Limitações.** Sem ajuste de hiperparâmetros (como o Random Forest). Não foram avaliados os campos interpretados (A11) com
+*boosting*, nem a adulteração (A18).
+
+**Reproduzir:** `python analises/modelos_classicos.py` (ambiente `torch`, com `xgboost` instalado; cerca de 5 minutos).
+
+#### A33, acréscimo (11/12/2026): modelos de fundação tabulares sobre os bytes
+
+**Por quê.** Pergunta do Marco: um modelo de fundação tabular, pré-treinado em dados sintéticos, muda a comparação? Acrescentado
+depois da primeira rodada da A33, com o mesmo protocolo e as mesmas divisões; as 8 comparações dos clássicos não mudaram.
+
+**Como foi testado.** `analises/modelos_classicos.py`, grupos `tabicl` e `tabpfn`. Os 1.024 bytes (0 a 255, sem normalização),
+parâmetros padrão, GPU, treino só na parte de treino como contexto (sem ajuste de pesos):
+
+- **TabICL:** pacote `tabicl` 2.2.1, *checkpoint* `tabicl-classifier-v2-20260212` (TabICLv2; Qu *et al.*, 2026), licença BSD-3.
+- **TabPFN:** pacote `tabpfn` 10.3.0, pesos TabPFN-v3.5 (Hollmann *et al.*, 2025, descreve a versão 2). A licença é não comercial e exigiu aceite na Prior Labs.
+
+Os testes são os mesmos da A33. Holm vale à parte, sobre as 8 comparações dos modelos de fundação (2 modelos × Random Forest e GRU × 2 protocolos pareados). O TabPFN prevê cerca de 4 vezes mais devagar que o TabICL (44 contra 11 ms por amostra com 1.024 colunas). Por isso o RanDS ficou numa etapa separada (`tabpfn_rands`), rodada no final. Ela levou de 1 a 4 h por seed (a GPU esquentava e perdia velocidade), e o Marco decidiu parar em 5 seeds (42 a 46) em 11/12. Cada amostra é prevista sem olhar as outras amostras de teste, então separar a etapa não muda as previsões.
+
+**Acurácia balanceada** (média; mesma coleta, 2024, RanDS e MarauderMap + Goodware: 20 seeds, exceto o TabPFN no RanDS, com 5; famílias: 25 rodadas)
+
+| Modelo | Mesma coleta | Famílias | 2024 | RanDS | MarauderMap + Goodware |
+|---|---|---|---|---|---|
+| TabPFN | **0,966** | **0,866** | **0,891** | 0,720 (5 seeds) | 0,823 |
+| TabICL | 0,959 | 0,816 | 0,888 | **0,722** | 0,802 |
+| HistGB (A33) | 0,964 | 0,851 | 0,887 | 0,720 | 0,820 |
+| XGBoost (A33) | 0,963 | 0,850 | 0,888 | 0,717 | 0,814 |
+| Random Forest | 0,951 | 0,812 | 0,866 | 0,663 | 0,813 |
+| GRU | 0,946 | 0,864 | 0,830 | 0,717 | 0,766 |
+
+AUC na mesma coleta: TabPFN 0,996, TabICL 0,995 (*boosting* 0,994). Nas famílias: TabPFN 0,978, TabICL 0,971, XGBoost 0,971, Random Forest 0,961, GRU 0,934.
+
+**Testes** (pontos; IC de Nadeau e Bengio; p ajustado por Holm sobre as 8)
+
+| Protocolo | Comparação | Diferença (IC 95%) | A melhor | p ajustado |
+|---|---|---|---|---|
+| Mesma coleta | TabPFN − Random Forest | +1,5 (−0,1 a 3,0) | 17 de 20 | 0,18 |
+| Mesma coleta | TabPFN − GRU | +1,9 (0,1 a 3,7) | 18 de 20 | 0,15 |
+| Mesma coleta | TabICL − Random Forest | +0,8 (−0,4 a 2,0) | 13 de 20 | 0,35 |
+| Mesma coleta | TabICL − GRU | +1,3 (−0,7 a 3,2) | 16 de 20 | 0,35 |
+| Famílias | TabPFN − Random Forest | +5,5 (−1,4 a 12,3) | 24 de 25 | 0,45 |
+| Famílias | TabPFN − GRU | +0,3 (−11,3 a 11,8) | 14 de 25 | 1,00 |
+| Famílias | TabICL − Random Forest | +0,4 (−7,9 a 8,7) | 11 de 25 | 1,00 |
+| Famílias | TabICL − GRU | −4,8 (−14,0 a 4,4) | 6 de 25 | 0,88 |
+
+Conjuntos fixos (descritivo, como a A33):
+
+- **2024:** os dois ficaram acima do Random Forest em 19 de 20 seeds (+2,3 a +2,6) e acima da GRU em 19 de 20 (+5,8 a +6,1).
+- **RanDS:** o TabICL ficou acima do Random Forest nas 20 seeds (+5,9) e empatou com a GRU. O TabPFN, nas 5 seeds que rodou, ficou acima do Random Forest em todas (+5,9) e empatou com a GRU (−0,3; melhor em 1 de 5). Nessas mesmas 5 seeds, TabICL, HistGB e GRU tiveram 0,719, 0,718 e 0,723. A AUC do TabPFN no RanDS (0,828) foi a maior desta tabela (a Xception, sobre a imagem dos bytes, teve 0,854 na A21).
+- **MarauderMap + Goodware:** o TabPFN ficou +1,0 sobre o Random Forest (14 de 20); o TabICL ficou −1,1 (9 de 20).
+
+**Leitura.**
+
+1. **Os modelos de fundação empatam com o *boosting*.** O TabPFN tem as maiores médias sobre bytes na mesma coleta, nas famílias e em 2024, por 0,2 a 1,5 ponto sobre o *boosting*. Nenhuma diferença contra o Random Forest ou a GRU foi significativa após Holm. O TabPFN − GRU na mesma coleta tem p = 0,037 antes do ajuste.
+2. **O TabICL ordena bem as famílias novas, mas o limiar de 0,5 fica mal calibrado para elas.** A acurácia balanceada (0,816) é a mais baixa entre os modelos novos, e a AUC (0,971) é igual à do XGBoost. O TabPFN não tem esse problema (0,866).
+3. **Nada muda na conclusão.** Nenhum modelo que trata os bytes como atributos independentes ficou atrás das redes recorrentes de forma significativa. O pré-treinamento em dados sintéticos não acrescenta nada além do *boosting* com parâmetros padrão.
+
+**Para o texto.** "Dois modelos de fundação tabulares, TabPFN e TabICL, usados sem ajuste, tiveram desempenho equivalente ao do *boosting*; o TabPFN teve as maiores médias sobre os bytes na mesma coleta, com famílias nunca vistas e no conjunto de 2024, sem diferença significativa em relação ao Random Forest ou à GRU."
+
+**Limitações.**
+
+- O TabPFN no RanDS tem só 5 seeds; a comparação é descritiva, como nos outros conjuntos fixos.
+- 1.024 colunas é muito para esses modelos: o TabPFN foi feito para até cerca de 2.000.
+- Os pesos mudam entre versões, então o resultado vale para as versões registradas acima.
+- Sem os campos interpretados: essa rodada é a `algoritmos_campos.py --fundacao`, registrada na A35.
+
+**Reproduzir:** `python -m analises.modelos_classicos tabicl` (cerca de 3 h), `... tabpfn` (cerca de 1 h 20 min) e `... tabpfn_rands` (1 a 4 h por seed; para em 5 seeds interrompendo e rodando `python -m analises.modelos_classicos nenhum`, que só junta as parciais). Ambiente `torch` com `tabicl` e `tabpfn` instalados, GPU. O TabPFN exige aceitar a licença em ux.priorlabs.ai e a variável `TABPFN_TOKEN` só no primeiro download.
+
+### A34. Boosting: incerteza fora da coleta, campos interpretados e adulteração
+
+**Motivação.** A A33 deixou três lacunas. Nos conjuntos de teste fixos (2024, RanDS e MarauderMap + Goodware), a comparação
+foi só descritiva ("em quantas seeds A > B"): isso mede a variação do treino, mas não a de quais amostras caíram no teste. O
+*boosting* não foi avaliado sobre os campos interpretados (A11) nem sob a adulteração do cabeçalho (A18).
+
+**Como foi testado.** `analises/boosting_robustez.py`, definido antes de rodar. As mesmas 20 seeds; os modelos da A33 com a mesma
+configuração, o Random Forest com bytes e com campos recalculados (o script confere que repetem as previsões salvas pela A21:
+diferença menor que 1e-5 em todas as seeds), XGBoost padrão sobre os 41 campos (XGB_CAMPOS) e a GRU com as previsões salvas
+(A9 e A21). Conferência com a A33: acurácia balanceada idêntica na mesma coleta (diferença máxima de 2e-16).
+
+1. Bootstrap pareado nos conjuntos fixos, com o método de A9 e A21: sorteia famílias inteiras de ransomware (no MarauderMap,
+   amostras) e programas legítimos um a um; a métrica de cada sorteio é a média das 20 seeds; 2.000 sorteios. p bilateral do
+   bootstrap e Holm sobre as 11 comparações de cada conjunto.
+2. Na mesma coleta, XGB_CAMPOS contra CAMPOS e contra XGBOOST pelo t de Nadeau e Bengio, com Holm.
+3. A adulteração de A18 contra XGBOOST, HIST_GB e XGB_CAMPOS, com o mesmo gerador por seed (os mesmos doadores de A18).
+
+**Diferenças de acurácia balanceada nos conjuntos fixos** (pontos; intervalo de 95%; p ajustado por Holm)
+
+| Comparação | 2024 | RanDS | MarauderMap + Goodware |
+|---|---|---|---|
+| XGBoost − Random Forest | +2,2 (−0,3 a 5,8; 0,49) | **+5,4** (2,9 a 6,5; 0,006) | +0,1 (−0,8 a 1,1; 0,91) |
+| HistGB − Random Forest | +2,1 (−0,6 a 5,8; 0,49) | **+5,7** (1,7 a 7,5; 0,006) | +0,7 (−0,2 a 1,6; 0,32) |
+| XGBoost − GRU | **+5,8** (3,7 a 8,2; 0,006) | 0,0 (−6,9 a 5,1; 1,00) | **+4,8** (3,6 a 6,0; 0,006) |
+| HistGB − GRU | **+5,7** (3,2 a 8,5; 0,006) | +0,3 (−6,4 a 4,9; 1,00) | **+5,4** (4,2 a 6,7; 0,006) |
+| 1-NN − Random Forest | +1,1 (−2,8 a 5,1; 1,00) | +2,5 (−2,6 a 8,7; 1,00) | +1,2 (0,1 a 2,4; 0,16) |
+| 1-NN − GRU | +4,6 (−0,3 a 9,1; 0,38) | −2,9 (−5,2 a −0,6; 0,15) | **+5,9** (4,6 a 7,2; 0,006) |
+| 5-NN − Random Forest | −0,5 (−3,9 a 3,5; 1,00) | +2,6 (−2,0 a 8,0; 1,00) | **+1,7** (0,7 a 2,7; 0,006) |
+| 5-NN − GRU | +3,1 (0,3 a 5,8; 0,22) | −2,8 (−5,7 a 0,4; 0,43) | **+6,4** (5,1 a 7,7; 0,006) |
+| XGB_CAMPOS − CAMPOS | **−3,6** (−6,6 a −1,0; 0,006) | +1,3 (−3,0 a 3,4; 1,00) | **−5,7** (−6,6 a −4,8; 0,006) |
+| XGB_CAMPOS − XGBoost | +2,0 (−0,5 a 4,7; 0,49) | +12,8 (3,6 a 17,5; 0,09) | −0,6 (−2,0 a 0,9; 0,91) |
+| CAMPOS − XGBoost | **+5,6** (2,5 a 9,0; 0,006) | **+11,4** (5,5 a 17,2; 0,006) | **+5,2** (3,9 a 6,5; 0,006) |
+
+O menor p possível com 2.000 sorteios é 0,0005 (0,006 depois de Holm sobre 11 comparações).
+
+**Campos na mesma coleta.** XGB_CAMPOS 0,985 ± 0,008 contra 0,986 ± 0,005 do Random Forest com campos (−0,2 ponto;
+p ajustado 0,62) e contra 0,963 do XGBoost com bytes (+2,2; IC 0,8 a 3,5; p ajustado 0,006).
+
+**Adulteração, todos os grupos de campos** (ransomwares detectados; média de 20 seeds)
+
+| Modelo | Interno: nenhuma | copiar | melhor de 20 | 2024: nenhuma | copiar | melhor de 20 |
+|---|---|---|---|---|---|---|
+| Random Forest (campos) | 98,7% | 95,5% | **82,6%** | 99,5% | 93,3% | **79,0%** |
+| HistGB | 97,0% | 89,6% | 74,3% | 93,6% | 83,5% | 65,6% |
+| XGB_CAMPOS | 98,2% | 83,3% | 62,3% | 95,5% | 86,6% | 68,3% |
+| Random Forest (bytes) | 95,1% | 81,7% | 62,5% | 90,1% | 70,3% | 49,8% |
+| XGBoost | 96,8% | 84,4% | 57,3% | 93,4% | 76,8% | 54,1% |
+| RNN | 94,0% | 82,1% | 53,3% | 84,2% | 75,6% | 49,9% |
+| GRU | 93,9% | 61,0% | 16,7% | 84,3% | 58,0% | 18,1% |
+
+Random Forest (bytes e campos), RNN e GRU vêm da A18. Zerar os campos reduziu a detecção do XGB_CAMPOS para 88,8% no interno
+(os demais ficaram entre 96,7% e 99,9%).
+
+**Leitura.**
+
+1. **Contra a GRU, a vantagem do *boosting* fora da coleta resiste à incerteza do teste** em 2024 e no MarauderMap + Goodware
+   (cerca de 5 pontos, intervalos acima de zero). No RanDS, os dois não se distinguem: o intervalo vai de −7 a +5 pontos,
+   largo porque poucas famílias concentram a maior parte dos ransomwares.
+2. **Contra o Random Forest, a vantagem do *boosting* em 2024 não resiste.** O "19 de 20 seeds" da A33 mede só a variação do
+   treino; com as famílias e os programas legítimos sorteados, o intervalo inclui o zero (−0,3 a 5,8). A vantagem só se
+   confirma no RanDS (+5,4 a +5,7).
+3. **O 1-NN não é distinguível do Random Forest em nenhum conjunto fixo** e supera a GRU no MarauderMap + Goodware. Reforça a
+   leitura da A33: copiar o vizinho mais parecido rende o mesmo que os modelos treinados.
+4. **A vantagem dos campos depende do algoritmo.** Com campos, o Random Forest supera o XGBoost com bytes em todos os
+   conjuntos fixos (5 a 11 pontos). Já o XGBoost com campos empata com o Random Forest com campos na mesma coleta (−0,2 ponto;
+   IC −0,8 a 0,5) e perde fora dela em 2024 e no MarauderMap + Goodware (3,6 e 5,7 pontos). Comparado consigo mesmo, o
+   XGBoost ganha com os campos na mesma coleta (+2,2), mas não de forma significativa nos conjuntos fixos (+2,0 em 2024,
+   +12,8 no RanDS com Holm 0,09, −0,6 no MarauderMap + Goodware). "A representação pesa mais que o algoritmo" vale para o
+   Random Forest, não como regra geral. A A35 testa isso com outros algoritmos e com os campos de origem.
+5. **A vulnerabilidade à adulteração não é exclusiva das redes**: o XGBoost com bytes cai para 57% (interno) e 54% (2024), como a
+   RNN. A GRU continua a mais frágil (17% e 18%), e o Random Forest com campos, o mais resistente. Com *boosting*, os campos não
+   protegem tanto (62% e 68%): a robustez de CAMPOS vem do Random Forest com os campos, e não só dos campos.
+
+**Para o texto.** Substitui a leitura da A33 sobre os conjuntos fixos (e a A11 passa a valer só para o Random Forest): "a vantagem do *boosting* sobre o Random Forest em 2024
+não se distingue da variação de quais amostras compõem o teste; a vantagem sobre a GRU se mantém em 2024 e no
+MarauderMap–Goodware".
+
+**Limitações.** Sem ajuste de hiperparâmetros. O bootstrap mede a variação do teste, com a média das 20 seeds; não soma a
+variação do treino. O XGB_CAMPOS não foi avaliado por família nem contra a defesa da A23.
+
+**Reproduzir:** `python analises/boosting_robustez.py` (ambiente `torch`; só CPU; cerca de 12 minutos).
+
+### A35. Outros algoritmos sobre os campos e o papel dos campos de origem
+
+**Motivação.** Na A34, o XGBoost com campos não superou o Random Forest com campos e, fora da coleta, quase não ganhou dos
+próprios bytes. Duas perguntas: (1) a vantagem dos campos (A11) vale para outros algoritmos? (2) Hipótese: o *boosting* se
+apoia mais que o Random Forest nos 6 campos que marcam a origem do arquivo (os de `ORIGIN_FIELDS`), que funcionam dentro da
+coleta e falham fora dela.
+
+**Como foi testado.** `analises/algoritmos_campos.py`, definido antes de rodar. Sobre os 41 campos (e sobre os 35 sem os de
+origem, sufixo _SO): Random Forest (CAMPOS; repete a A21 nas duas versões, conferido), XGBoost, HistGradientBoosting,
+regressão logística com padronização e KNN com 1 e 5 vizinhos (distância de Hamming entre campos). Parâmetros padrão, 20 seeds.
+Contra CAMPOS: Nadeau e Bengio na mesma coleta; bootstrap pareado da A34 nos conjuntos fixos; Holm em cada conjunto.
+Hipótese: (a) importância por permutação (queda da AUC) somada nos campos de origem, como fração do total; (b) diferença das
+diferenças (boosting_SO − boosting) − (RF_SO − RF) pelo bootstrap, Holm sobre 3 comparações por conjunto. TabPFN e TabICL
+sobre os campos (e sem os de origem) rodaram à parte (`--fundacao`, GPU, 11/12/2026) e entraram na mesma família da pergunta 1,
+que passou de 5 para 7 comparações por conjunto; os p ajustados abaixo já são os de 7.
+
+**Acurácia balanceada** (média de 20 seeds; entre parênteses, o mesmo algoritmo sobre os bytes, A33 e A21)
+
+| Algoritmo | Mesma coleta | 2024 | RanDS | MarauderMap + Goodware |
+|---|---|---|---|---|
+| Random Forest | 0,986 (0,951) | **0,944** (0,866) | 0,832 (0,663) | **0,866** (0,813) |
+| XGBoost | 0,985 (0,963) | 0,909 (0,888) | 0,845 (0,717) | 0,809 (0,814) |
+| HistGradientBoosting | 0,985 (0,964) | 0,892 (0,887) | 0,755 (0,720) | 0,810 (0,820) |
+| 1-NN | 0,985 (0,959) | 0,933 (0,876) | 0,780 (0,688) | 0,786 (0,825) |
+| 5-NN | 0,979 (0,943) | 0,930 (0,861) | 0,752 (0,689) | 0,762 (0,830) |
+| Regressão logística | 0,938 (0,927) | 0,866 (0,805) | 0,772 (0,611) | 0,625 (0,791) |
+| TabPFN | 0,988 (0,966) | 0,919 (0,891) | **0,881** (—) | 0,822 (0,823) |
+| TabICL | **0,989** (0,959) | 0,933 (0,888) | 0,871 (0,722) | 0,850 (0,802) |
+
+Em negrito, a maior média de cada coluna com campos. O TabPFN sobre bytes não rodou no RanDS (A33).
+
+**Contra o Random Forest com campos** (pontos; mesma coleta: IC de Nadeau e Bengio; demais: bootstrap; p ajustado)
+
+| Modelo | Mesma coleta | 2024 | RanDS | MarauderMap + Goodware |
+|---|---|---|---|---|
+| XGBoost | −0,2 (1,00) | **−3,6** (0,004) | +1,3 (0,46) | **−5,7** (0,004) |
+| HistGB | −0,1 (1,00) | −5,2 (0,10) | **−7,6** (0,004) | **−5,6** (0,004) |
+| 1-NN | −0,1 (1,00) | −1,2 (0,85) | **−5,2** (0,004) | **−8,0** (0,004) |
+| 5-NN | −0,8 (0,35) | −1,5 (0,85) | **−7,9** (0,004) | **−10,3** (0,004) |
+| Regressão logística | **−4,8** (< 0,001) | −7,8 (0,08) | **−6,0** (0,004) | **−24,1** (0,004) |
+| TabPFN | +0,1 (1,00) | −2,6 (0,16) | **+4,9** (1,7 a 5,9; 0,021) | **−4,4** (0,004) |
+| TabICL | +0,3 (1,00) | −1,1 (0,85) | **+3,9** (1,6 a 4,6; 0,021) | **−1,5** (0,004) |
+
+O menor p do bootstrap com 2.000 sorteios é 0,0005; com Holm sobre 7, 0,0035 (antes, sobre 5, 0,0025).
+
+Sem os 6 campos de origem (descritivo, sem teste), os dois modelos de fundação sobem no MarauderMap + Goodware (TabPFN 0,887;
+TabICL 0,884; Random Forest sem origem 0,882) e no conjunto de 2024 o TabPFN vai a 0,942 (Random Forest sem origem 0,931).
+
+**Hipótese dos campos de origem**
+
+| Medida | 2024 | RanDS | MarauderMap + Goodware |
+|---|---|---|---|
+| (HGB_SO − HGB) − (RF_SO − RF) | +3,4 (−1,4 a 10,9; 0,60) | **+7,8** (4,1 a 12,7; 0,002) | **+2,5** (1,5 a 3,4; 0,002) |
+| (XGB_SO − XGB) − (RF_SO − RF) | +1,0 (−1,9 a 4,2; 0,60) | −2,1 (−3,9 a 1,0; 0,33) | +1,1 (0,0 a 2,1; 0,049) |
+| XGB_SO − RF_SO | **−2,6** (−4,5 a −1,0; 0,002) | −0,8 (−2,8 a 0,6; 0,33) | **−4,6** (−5,6 a −3,8; 0,002) |
+
+Fração da importância por permutação nos 6 campos de origem: na mesma coleta, 0,47 no Random Forest, 0,62 no XGBoost e 0,66
+no HistGB (o *boosting* acima em 17 e 16 de 20 seeds); no conjunto de 2024, 0,16, 0,14 e 0,13 (acima em 9 e 7 de 20).
+
+**Leitura.**
+
+1. **Entre os algoritmos sem pré-treinamento, nenhum superou o Random Forest com campos; os modelos de fundação o superaram só
+   no RanDS.** Na mesma coleta, todos menos a regressão logística empatam com ele (0,979 a 0,989). Fora da coleta, o Random
+   Forest fica à frente ou empatado em todos os conjuntos, exceto no RanDS, onde o TabPFN (+4,9) e o TabICL (+3,9) ficam
+   significativamente acima; no MarauderMap + Goodware, os dois ficam abaixo (−4,4 e −1,5), e em 2024 não diferem. Nenhum
+   algoritmo vence em todos os conjuntos.
+2. **Os campos melhoram todos os algoritmos na mesma coleta, em 2024 e no RanDS** (comparação descritiva, sem teste de bytes
+   × campos além do XGBoost na A34), **mas, no MarauderMap + Goodware, só o Random Forest e o TabICL ganham com eles**: ali,
+   os demais ficam abaixo ou empatados com as próprias versões sobre bytes (de 0,1 a 16,6 pontos abaixo). A vantagem dos campos
+   não é exclusiva do Random Forest, mas depende do algoritmo fora da coleta.
+3. **A hipótese se confirma em parte.** Na mesma coleta, o *boosting* concentra mais importância nos campos de origem que o
+   Random Forest. Fora da coleta, tirar esses campos ajuda mais o HistGB que o Random Forest (+7,8 pontos no RanDS e +2,5 no
+   MarauderMap + Goodware), mas o efeito no XGBoost é pequeno (+1,1 no MarauderMap + Goodware, no limite da significância) e,
+   mesmo sem eles, o XGBoost continua abaixo do Random Forest em 2024 e no MarauderMap + Goodware. Os campos de origem
+   explicam parte da desvantagem do *boosting*, não toda.
+4. **O que sobra parece vir do algoritmo.** O Random Forest, que faz a média de 500 árvores independentes, generaliza melhor fora
+   da coleta com os mesmos campos; isso é compatível com o *boosting* ajustar-se mais a detalhes do treino, mas não foi testado
+   diretamente (por exemplo, com *boosting* regularizado).
+
+**Para o texto.** "Com os campos interpretados, XGBoost, HistGradientBoosting e vizinhos mais próximos empataram com o Random
+Forest na mesma coleta, mas ficaram abaixo dele fora da coleta. Parte dessa diferença vem de o *boosting* se apoiar mais nos
+campos que marcam a origem do arquivo." Acréscimo: "Os modelos de fundação TabPFN e TabICL, sem ajuste, superaram o Random
+Forest com campos no RanDS, mas ficaram abaixo dele no MarauderMap + Goodware."
+
+**Limitações.** Sem ajuste de hiperparâmetros (o *boosting* padrão pode estar menos regularizado do que deveria). Não há teste
+pareado de bytes × campos para cada algoritmo (só o XGBoost, na A34). A importância por permutação fica distorcida quando campos
+são correlacionados. Sem protocolo por família.
+
+**Reproduzir:** `python analises/algoritmos_campos.py` (ambiente `torch`; CPU; cerca de 27 minutos). Modelos de fundação:
+`python analises/algoritmos_campos.py --fundacao` (GPU; cerca de 2 h 30 min; regenera os CSV com as 7 comparações).
+
+### A36. O que os números significam quando ransomware é raro?
+
+**Motivação.** A acurácia balanceada trata as classes como igualmente frequentes. Num ambiente real, a maior parte dos
+executáveis é legítima, e uma taxa pequena de falsos positivos pode gerar mais alarmes falsos que detecções.
+
+**Como foi testado.** `analises/prevalencia.py`, definido antes de rodar, só com previsões já salvas (A21 e A34; seeds 42 a 61,
+treino no dataset original). Ficam de fora o teste interno e o conjunto de 2024 (cerca de 169 e 124 programas legítimos: poucos
+para medir 0,1%) e os vizinhos (saída 0/1). (1) Limiar 0,5: recall e taxa de falsos positivos (TFP) no RanDS e no MarauderMap +
+Goodware; precisão e alarmes falsos por detecção com 1% e 0,1% de ransomware, calculados com o recall e a TFP médios das seeds
+(a média das razões explode quando uma seed tem recall perto de zero). (2) Limiar para TFP de 0,1%, escolhido em programas
+legítimos de uma base e aplicado a outra: metade dos legítimos do RanDS escolhe e a outra metade mede (mesma fonte); todos os
+legítimos do RanDS escolhem e o MarauderMap + Goodware mede (outra fonte). Descritiva.
+
+**Limiar 0,5, com 0,1% de ransomware entre os executáveis** (média de 20 seeds)
+
+| Modelo | RanDS: recall | TFP | alarmes falsos por detecção | MarauderMap + Goodware: recall | TFP | alarmes falsos por detecção |
+|---|---|---|---|---|---|---|
+| Random Forest (campos) | 93,9% | 27,6% | 294 | 82,2% | 9,0% | 110 |
+| RF (campos sem origem) | 86,6% | 21,6% | 249 | 83,4% | 7,0% | 83 |
+| Xception | 83,0% | 29,1% | 350 | 77,7% | 10,1% | 130 |
+| GRU | 75,8% | 32,4% | 427 | 70,1% | 16,9% | 241 |
+| RNN | 83,6% | 34,0% | 406 | 65,8% | 26,2% | 398 |
+| XGBoost (bytes) | 82,5% | 39,1% | 473 | 80,4% | 17,5% | 218 |
+| HistGB (bytes) | 86,2% | 42,1% | 488 | 81,5% | 17,5% | 214 |
+| Random Forest (bytes) | 76,6% | 44,0% | 574 | 82,3% | 19,7% | 239 |
+
+Com 1% de ransomware, os alarmes falsos por detecção são dez vezes menores (de 8 a 57); a precisão fica entre 1,7% e 10,8%.
+
+**Limiar para 0,1% de falsos positivos** (média de 20 seeds)
+
+| Modelo | Mesma fonte (RanDS): recall | TFP medida | Outra fonte (MarauderMap + Goodware): recall | TFP medida |
+|---|---|---|---|---|
+| Random Forest (campos) | **27,1%** | 0,10% | **9,5%** | 0,15% |
+| RF (campos sem origem) | 5,5% | 0,09% | 3,8% | 0,17% |
+| Xception | 5,5% | 0,11% | 2,2% | 0,02% |
+| HistGB (bytes) | 5,2% | 0,11% | 2,9% | 0,05% |
+| XGBoost (bytes) | 3,4% | 0,10% | 1,3% | 0,03% |
+| Random Forest (bytes) | 2,0% | 0,10% | 0,7% | 0,08% |
+| GRU | 1,3% | 0,09% | 0,5% | 0,04% |
+| RNN | 0,4% | 0,10% | 0,2% | 0,02% |
+
+No MarauderMap + Goodware, a TFP medida vem de 1.240 programas legítimos (cada um vale 0,08%) e é imprecisa.
+
+**Leitura.**
+
+1. **Com o limiar de 0,5, nenhum modelo seria utilizável com ransomware raro.** Com 0,1% de ransomware, todos geram mais de 80
+   alarmes falsos para cada ransomware detectado; com 1%, de 8 a 57.
+2. **Exigir 0,1% de falsos positivos derruba a detecção.** O melhor, o Random Forest com campos, detecta 27% calibrado na mesma
+   fonte e 9,5% calibrado em outra; as redes recorrentes ficam abaixo de 1,5%. As notas altas dos modelos não separam bem as
+   classes na cauda que interessa a um detector.
+3. **A ordem dos modelos se mantém** (Random Forest com campos à frente, redes recorrentes atrás), mas a distância entre "funciona
+   no teste" e "funciona em uso" é maior do que a acurácia balanceada sugere. Coerente com A19 e A28.
+
+**Para o texto.** "Com 0,1% de ransomware entre os executáveis, o limiar de 0,5 geraria de 83 a 574 alarmes falsos por ransomware
+detectado. Com o limiar ajustado para 0,1% de falsos positivos, o melhor modelo detectou 27% dos ransomwares na mesma fonte e
+9,5% em outra."
+
+**Limitações.** Prevalências hipotéticas; não há dados de uso real. O limiar é ajustado em programas legítimos do RanDS, que
+podem diferir dos de um ambiente real. A TFP medida no MarauderMap + Goodware é imprecisa.
+
+**Reproduzir:** `python analises/prevalencia.py` (só CPU; segundos; precisa das saídas de A21 e A34).
+
+### A37. Equivalência (TOST) e bootstrap em dois níveis
+
+**Motivação.** (1) "Sem diferença significativa" não é "equivalente": faltava dizer dentro de que margem os modelos se
+equivalem. (2) Os intervalos nos conjuntos fixos (A9, A21, A34, A35) fixam as 20 seeds e medem só a variação do teste.
+
+**Como foi testado.** `analises/equivalencia.py`, definido antes de rodar.
+(1) TOST com o erro-padrão de Nadeau e Bengio sobre as diferenças por divisão ou rodada já salvas: A6 (RNN, GRU, Random
+Forest), A33 (boosting e vizinhos contra Random Forest e GRU) e A35 (campos, só mesma coleta); Holm em cada análise e protocolo.
+Margens de 2 pontos (mesma coleta; a inflação das cópias exatas, D1, foi de 0,7 a 2,3) e de 5 (famílias; desvio entre rodadas de
+6 a 9). Como as margens foram escolhidas depois de conhecidos os resultados, a saída principal é a **menor margem de
+equivalência**: o maior valor absoluto do IC de 90%.
+(2) Bootstrap em dois níveis nos conjuntos fixos: em cada sorteio, sorteiam-se também as seeds; 2.000 sorteios; comparações
+da A6, da A34 e da pergunta 1 da A35; Holm por análise e conjunto.
+
+**Menor margem de equivalência** (pontos de acurácia balanceada)
+
+| Comparação | Mesma coleta | Famílias nunca vistas |
+|---|---|---|
+| GRU × RNN | 2,3 | 10,2 |
+| Random Forest × RNN | 3,0 | 11,7 |
+| Random Forest × GRU | 2,4 | 14,3 |
+| Boosting e vizinhos × Random Forest (bytes) | 1,8 a 2,4 | 9,2 a 12,6 |
+| Boosting e vizinhos × GRU | 1,5 a 3,3 | 9,3 a 11,6 |
+| XGBoost, HistGB e 1-NN com campos × Random Forest com campos | 0,7 a 0,8 | — |
+
+Com a margem de 2 pontos, só são equivalentes ao Random Forest com campos o XGBoost, o HistGB e os vizinhos com campos (p de
+TOST ajustado < 0,001), além do 5-NN com bytes contra a GRU (margem 1,5; p ajustado 0,09, não significativo). Nos conjuntos fixos,
+só o boosting com bytes e o Random Forest com bytes são equivalentes dentro de 2 pontos, no MarauderMap + Goodware.
+
+**Bootstrap em dois níveis.** O IC de 95% ficou, na mediana, 1,19 vez mais largo (de 1,00 a 3,60). Das 57 comparações, 3 mudam
+de conclusão após Holm, todas no conjunto de 2024:
+
+| Comparação (2024) | Diferença | IC 95%, um nível | IC 95%, dois níveis | p de Holm, um → dois níveis |
+|---|---|---|---|---|
+| XGBoost com campos − RF com campos (família A34) | −3,6 | −6,6 a −0,9 | −6,7 a −0,7 | 0,02 → 0,11 |
+| XGBoost com campos − RF com campos (família A35) | −3,6 | −6,6 a −0,9 | −6,7 a −0,7 | 0,02 → 0,06 |
+| Regressão logística com campos − RF com campos | −7,8 | −16,5 a −1,5 | −16,5 a −1,2 | 0,04 → 0,05 |
+
+Nos três casos, o IC de dois níveis ainda exclui o zero; o que muda é a significância depois de Holm. O p do bootstrap nessa
+faixa tem erro de Monte Carlo (na A34 o mesmo p de um nível deu 0,006 com outros sorteios).
+
+**Leitura.**
+
+1. **A pergunta original fica respondida com um limite explícito:** RNN, GRU e Random Forest com bytes podem ser considerados
+   equivalentes na mesma coleta só dentro de cerca de 3 pontos, e com famílias nunca vistas os dados não excluem diferenças de
+   até 10 a 14 pontos. "Sem vantagem" quer dizer "sem vantagem maior que isso".
+2. **Com campos, a equivalência é forte:** XGBoost, HistGB e 1-NN ficam a menos de 1 ponto do Random Forest na mesma coleta. A
+   diferença entre eles só aparece fora da coleta.
+3. **A variação do treino pesa pouco nos conjuntos fixos**, exceto nos modelos instáveis entre seeds (redes). Só uma conclusão do
+   texto fica frágil: a desvantagem do XGBoost com campos em 2024. A do MarauderMap + Goodware (−5,7) resiste.
+
+**Para o texto.** Trocar "o XGBoost perdeu 3,6 pontos no conjunto de 2024 (p ajustado de 0,006)" por uma formulação que diga que
+a desvantagem em 2024 não resiste quando se soma a variação do treino; e acrescentar as menores margens de equivalência às
+comparações principais.
+
+**Limitações.** As margens de 2 e 5 pontos foram escolhidas depois dos resultados; por isso a menor margem é a saída principal.
+O TOST usa a correção de Nadeau e Bengio, que é aproximada para a validação cruzada por família.
+
+**Reproduzir:** `python analises/equivalencia.py` (só CPU; cerca de 5 minutos; precisa das saídas de A6, A9, A21, A33 a A35).
+
+### A38. Com o mesmo orçamento de ajuste, o boosting alcança o Random Forest fora da coleta?
+
+**Motivação.** Na A35, com os campos interpretados, o boosting empatou com o Random Forest na mesma coleta e perdeu fora dela;
+os campos de origem explicaram só parte disso. Hipótese que sobrou: com parâmetros padrão, o boosting se ajusta demais ao treino.
+
+**Como foi testado.** `analises/boosting_regularizado.py`, definido antes de rodar. XGBoost, HistGradientBoosting e Random Forest
+recebem o mesmo orçamento: 16 configurações cada (taxa de aprendizado, profundidade, amostragem de colunas, peso mínimo por folha
+ou regularização L2 no boosting; `max_features` e `min_samples_leaf` no Random Forest), escolhidas pela acurácia balanceada na
+validação em cada seed. Bytes e campos; seeds 42 a 61. Mesma coleta com o t de Nadeau e Bengio; conjuntos fixos com o bootstrap em
+dois níveis da A37; Holm sobre 6 comparações em cada conjunto. Previsão: com campos, o boosting ajustado deixa de ficar abaixo do
+Random Forest fora da coleta.
+
+**Acurácia balanceada** (média de 20 seeds)
+
+| Modelo | Mesma coleta | 2024 | RanDS | MarauderMap + Goodware |
+|---|---|---|---|---|
+| Random Forest, campos, padrão | **0,986** | **0,944** | 0,832 | **0,866** |
+| Random Forest, campos, ajustado | 0,984 | 0,938 | 0,835 | 0,860 |
+| XGBoost, campos, padrão | 0,985 | 0,909 | 0,845 | 0,809 |
+| XGBoost, campos, ajustado | 0,985 | 0,912 | **0,856** | 0,824 |
+| HistGB, campos, ajustado | 0,984 | 0,910 | 0,802 | 0,811 |
+| Random Forest, bytes, ajustado | 0,953 | 0,857 | 0,670 | 0,808 |
+| XGBoost, bytes, ajustado | 0,961 | 0,898 | 0,717 | 0,820 |
+| HistGB, bytes, ajustado | 0,964 | 0,889 | 0,716 | 0,820 |
+
+**Diferenças com campos** (pontos; p ajustado por Holm)
+
+| Comparação | Mesma coleta | 2024 | RanDS | MarauderMap + Goodware |
+|---|---|---|---|---|
+| XGBoost ajustado − RF ajustado | 0,0 (1,00) | −2,6 (0,30) | +2,1 (0,51) | **−3,7 (0,003)** |
+| HistGB ajustado − RF ajustado | 0,0 (1,00) | −2,7 (0,33) | −3,3 (0,15) | **−4,9 (0,003)** |
+| XGBoost ajustado − XGBoost padrão | 0,0 (1,00) | +0,3 (0,69) | +1,1 (0,51) | **+1,5 (0,016)** |
+| RF ajustado − RF padrão | −0,2 (1,00) | −0,7 (0,45) | +0,3 (0,55) | −0,5 (0,24) |
+
+**Leitura.**
+
+1. **A previsão não se confirmou.** Mesmo com o mesmo orçamento de ajuste, o boosting com campos continua abaixo do Random Forest no
+   MarauderMap + Goodware (3,7 e 4,9 pontos). O ajuste ajudou o XGBoost ali (+1,5), mas fechou menos de um terço da distância.
+2. **O ajuste não mudou o Random Forest** (diferenças de até 0,7 ponto, nenhuma significativa): os parâmetros padrão já estavam
+   perto do melhor da grade. A conclusão de A11 e A35 não dependia de o Random Forest ter sido favorecido.
+3. **Com bytes, a ordem se inverte:** o boosting ajustado supera o Random Forest ajustado no RanDS (+4,7 e +4,8, p ≤ 0,005) e o
+   XGBoost também em 2024 (+4,1, p 0,012). Coerente com a A34.
+4. **As configurações escolhidas variam muito entre seeds** (a mais frequente foi escolhida em 4 a 10 das 20), sinal de que a
+   validação, com cerca de 280 arquivos, separa mal configurações próximas.
+
+**Para o texto.** "Ajustar os hiperparâmetros do boosting com o mesmo orçamento dado ao Random Forest não eliminou a desvantagem
+do boosting com campos no teste MarauderMap--Goodware." Basta uma frase no texto e a tabela no apêndice.
+
+**Limitações.** Grade pequena (16 configurações) e validação pequena; outras formas de regularização (parada antecipada pela
+validação, mais árvores com taxa menor) não foram testadas.
+
+**Reproduzir:** `python analises/boosting_regularizado.py` (só CPU; cerca de 75 minutos).
+
+### A39. Alinhar os bytes pela assinatura PE aproxima os bytes dos campos?
+
+**Motivação.** Nos 1.024 bytes brutos, a posição de cada campo depende de onde começa a assinatura PE (`e_lfanew`: de 64 a 512 no
+dataset original, de 12 a 752 nas bases externas). O mesmo campo cai em colunas diferentes de arquivo para arquivo, e o modelo
+precisa aprender cada posição separadamente. Os campos interpretados resolvem isso por construção. Quanto da vantagem deles vem só
+do alinhamento?
+
+**Como foi testado.** `analises/alinhamento_pe.py`, definido antes de rodar. Duas entradas novas, com a mesma informação dos
+bytes brutos: ALINHADO (área DOS completada com zeros até 512 bytes, seguida de 768 bytes a partir da assinatura PE) e SO_PE (só os
+768 bytes a partir da assinatura). Random Forest e XGBoost com parâmetros padrão; seeds 42 a 61; bytes brutos e campos com as
+previsões da A34. Cinco comparações com Holm em cada conjunto; mesma coleta com Nadeau e Bengio, conjuntos fixos com o bootstrap
+em dois níveis.
+
+**Acurácia balanceada** (média de 20 seeds)
+
+| Modelo | Mesma coleta | 2024 | RanDS | MarauderMap + Goodware |
+|---|---|---|---|---|
+| Random Forest, bytes brutos | 0,951 | 0,866 | 0,663 | 0,813 |
+| Random Forest, alinhado | 0,976 | 0,905 | 0,798 | **0,875** |
+| Random Forest, só PE | 0,982 | 0,901 | 0,827 | 0,877 |
+| XGBoost, bytes brutos | 0,963 | 0,888 | 0,717 | 0,814 |
+| XGBoost, alinhado | 0,981 | 0,911 | 0,887 | 0,833 |
+| XGBoost, só PE | 0,985 | 0,915 | **0,902** | 0,826 |
+| Random Forest, campos | **0,986** | **0,944** | 0,832 | 0,866 |
+
+**Diferenças** (pontos; p ajustado por Holm)
+
+| Comparação | Mesma coleta | 2024 | RanDS | MarauderMap + Goodware |
+|---|---|---|---|---|
+| RF alinhado − RF bytes | **+2,4 (<0,001)** | +3,9 (0,09) | **+13,5 (0,003)** | **+6,2 (0,003)** |
+| XGB alinhado − XGB bytes | **+1,8 (0,001)** | +2,3 (0,66) | **+17,0 (0,003)** | +1,8 (0,26) |
+| RF só PE − RF bytes | **+3,1 (<0,001)** | +3,5 (0,66) | **+16,4 (0,003)** | **+6,4 (0,003)** |
+| XGB só PE − XGB bytes | **+2,2 (0,002)** | +2,7 (0,66) | **+18,5 (0,003)** | +1,2 (0,31) |
+| RF alinhado − RF campos | **−1,1 (0,025)** | **−3,9 (0,015)** | **−3,3 (0,019)** | +1,0 (0,31) |
+
+**Leitura.**
+
+1. **O desalinhamento explica boa parte da fraqueza dos bytes.** Só mudar as posições, sem decodificar nada, rendeu de 2 a 3
+   pontos na mesma coleta e de 13 a 18 no RanDS.
+2. **A maior parte da distância entre bytes e campos fecha:** no Random Forest, de 3,5 para 1,1 ponto na mesma coleta, de 7,8 para
+   3,9 em 2024, de 16,9 para 3,3 no RanDS; no MarauderMap + Goodware, o alinhado empata com os campos.
+3. **A área DOS pouco acrescenta:** só PE fica perto do alinhado completo (de −0,7 a +2,9 pontos nos oito pares de modelo e conjunto).
+4. **No RanDS, o XGBoost com a parte PE alinhada (0,902) passa o Random Forest com campos (0,832)**: os bytes alinhados têm
+   informação que os 41 campos não têm (comparação descritiva, fora das cinco definidas antes; investigada na A42).
+5. Revê a A11: "campos são melhores que bytes" vale para bytes desalinhados. Parte do que parecia ser da representação por campos
+   é do alinhamento.
+
+**Para o texto.** "Alinhar os bytes pela assinatura PE, sem decodificar nenhum campo, fechou a maior parte da distância entre bytes
+e campos interpretados." Entra no texto principal, na seção sobre representação.
+
+**Limitações.** Só árvores; não se sabe se as redes recorrentes ganham o mesmo (a GRU sobre bytes alinhados exigiria a GPU). O
+tamanho de 768 bytes para a parte PE foi fixado sem teste.
+
+**Reproduzir:** `python analises/alinhamento_pe.py` (só CPU; cerca de 15 minutos).
+
+### A40. Uma rede neural sobre os campos alcança o Random Forest?
+
+**Motivação.** As redes deste trabalho leram bytes, e os modelos com campos foram árvores, regressão logística e vizinhos. Falta
+separar "rede neural" de "bytes".
+
+**Como foi testado.** `analises/mlp_campos.py`, definido antes de rodar. MLP do scikit-learn (CPU) sobre os 41 campos e sobre os 35
+sem os campos de origem, com transformação por quantis ajustada no treino; 4 configurações (uma camada de 128 ou duas de 256 e 128;
+alpha 0,0001 ou 0,01) escolhidas na validação; parada antecipada interna. Seeds 42 a 61. Comparações com o Random Forest com campos
+(A35) e com a GRU sobre bytes (A21); Holm em cada conjunto.
+
+**Acurácia balanceada** (média de 20 seeds)
+
+| Modelo | Mesma coleta | 2024 | RanDS | MarauderMap + Goodware |
+|---|---|---|---|---|
+| MLP, campos | 0,980 | 0,934 | 0,829 | 0,687 |
+| MLP, campos sem origem | 0,970 | 0,930 | 0,792 | 0,810 |
+| Random Forest, campos | **0,986** | **0,944** | **0,832** | 0,866 |
+| Random Forest, campos sem origem | 0,979 | 0,931 | 0,825 | **0,882** |
+| GRU, bytes | 0,946 | 0,830 | 0,717 | 0,766 |
+
+**Diferenças** (pontos; p ajustado por Holm)
+
+| Comparação | Mesma coleta | 2024 | RanDS | MarauderMap + Goodware |
+|---|---|---|---|---|
+| MLP − RF (campos) | −0,7 (0,44) | −1,0 (1,00) | −0,2 (0,94) | **−17,9 (0,002)** |
+| MLP − RF (campos sem origem) | −0,9 (0,44) | −0,1 (1,00) | −3,4 (0,20) | **−7,3 (0,002)** |
+| MLP com campos − GRU com bytes | **+3,3 (0,001)** | **+10,4 (0,002)** | **+11,2 (0,002)** | **−7,9 (0,002)** |
+
+**Leitura.**
+
+1. **Com a mesma entrada, a rede alcança o Random Forest** na mesma coleta, em 2024 e no RanDS, e supera a GRU sobre bytes por 3 a
+   11 pontos. A desvantagem das redes nesses conjuntos vinha da entrada, não do tipo de modelo.
+2. **No MarauderMap + Goodware, a MLP desaba** (0,687, abaixo até da GRU). Sem os campos de origem, a perda cai de 17,9 para 7,3
+   pontos: a MLP se apoia ainda mais que o boosting (A35) nos campos que mudam de uma coleta para outra.
+3. A configuração mais escolhida foi a maior rede (duas camadas, de 256 e 128 neurônios) com a regularização mais fraca (alpha 0,0001), em 12 de 20 seeds nas duas versões.
+
+**Para o texto.** "Uma rede simples sobre os campos chegou perto do Random Forest na mesma coleta, em 2024 e no RanDS, e superou a
+GRU sobre bytes, mas foi a mais afetada pela mudança de origem dos programas legítimos."
+
+**Limitações.** Só uma arquitetura (MLP) e uma grade pequena; o FT-Transformer e outras redes para dados tabulares não foram
+testados.
+
+**Reproduzir:** `python analises/mlp_campos.py` (só CPU; cerca de 20 minutos).
+
+### A41. Um atacante que conhece a defesa da A23 ainda escapa?
+
+**Motivação.** A defesa da A23 zera, em toda entrada, os grupos de bytes que o ataque da A18 altera, e por isso anula esse ataque
+por construção. A limitação registrada lá: um atacante que conheça a defesa mudaria outros bytes que o carregador ignora.
+
+**Como foi testado.** `analises/ataque_adaptado.py`, definido antes de rodar. Três grupos novos, disjuntos dos seis da A18 (o script
+confere): **tamanhos** (SizeOfCode, SizeOfInitializedData e SizeOfUninitializedData, 12 bytes), **versoes** (versões do sistema e
+da imagem, 8 bytes; a versão do subsistema, que o carregador confere, ficou de fora) e **folga** (do fim da tabela de seções até
+SizeOfHeaders; mediana de 336 bytes, com conteúdo diferente de zero em só 7% dos arquivos). Ataques da A18: zerar, copiar de um
+programa legítimo do treino e melhor de 20 doadores, com o mesmo gerador por seed. Random Forest com bytes e com campos, sem e com
+a defesa da A23; ransomwares do teste interno e de 2024; seeds 42 a 61. Descritiva.
+
+**Ransomwares detectados depois do ataque** (média de 20 seeds)
+
+| Ataque | RF bytes | RF bytes, defesa | RF campos | RF campos, defesa |
+|---|---|---|---|---|
+| Interno, sem ataque | 0,951 | 0,961 | 0,987 | 0,987 |
+| Interno, copiar versões | 0,946 | 0,950 | 0,975 | 0,903 |
+| Interno, copiar os três grupos | 0,945 | 0,955 | 0,969 | 0,864 |
+| Interno, melhor de 20 | 0,937 | 0,942 | 0,951 | **0,690** |
+| 2024, sem ataque | 0,901 | 0,885 | 0,995 | 0,962 |
+| 2024, melhor de 20 | 0,866 | 0,853 | 0,908 | **0,609** |
+
+Para comparação, na A18 (seis grupos, sem defesa), o melhor de 20 deixou o Random Forest com campos em 0,826 e com bytes em 0,625
+no teste interno.
+
+**Leitura.**
+
+1. **A defesa desloca a fragilidade em vez de eliminá-la.** Com a defesa, o Random Forest com campos passa a depender mais das
+   versões e dos tamanhos, que ficaram na entrada, e o ataque adaptado leva a detecção a 69% no teste interno e 61% em 2024, pior
+   que o ataque original contra o modelo sem defesa (83%).
+2. **Quase todo o efeito vem das versões** (8 bytes). Zerar ou copiar a folga não muda nada, e os tamanhos mudam pouco.
+3. **O Random Forest com bytes quase não sente estes grupos** (no máximo 3,5 pontos), porque são poucos bytes entre 1.024. Com o
+   ataque da A18 ele era o mais frágil dos dois; aqui, é o mais estável.
+4. A A23 deve ser lida com esta ressalva: zerar os campos editáveis anula o ataque conhecido, mas um atacante adaptado ainda reduz
+   bastante a detecção do modelo mais preciso.
+
+**Para o texto.** "Um atacante que conhecesse a defesa e copiasse de programas legítimos as versões e os tamanhos declarados no
+cabeçalho reduziria a detecção do Random Forest com campos defendido para 69% no teste interno." Entra junto com A18 e A23.
+
+**Limitações.** Só os dois Random Forests (as redes exigiriam novo treino, de preferência na GPU). Nenhum arquivo foi gravado ou
+executado; a premissa de que os grupos são ignorados vem da especificação do formato PE. Os doadores são programas legítimos do
+treino, a que um atacante real não teria acesso exato.
+
+**Reproduzir:** `python analises/ataque_adaptado.py` (só CPU; cerca de 25 minutos).
+
+### A42. Os bytes alinhados trazem informação que os 41 campos não têm?
+
+**Motivação.** Na A39, o XGBoost só com a parte PE alinhada passou o Random Forest com campos no RanDS. Os campos são uma seleção: o
+resto da tabela de seções, os diretórios de dados e o preenchimento ficam de fora.
+
+**Como foi testado.** `analises/campos_e_alinhado.py`, definido antes de rodar. Entrada com os 41 campos seguidos dos 768 bytes a
+partir da assinatura PE. Random Forest e XGBoost com parâmetros padrão; seeds 42 a 61. Quatro comparações (combinação contra só
+campos e contra só bytes alinhados, nos dois modelos), Holm em cada conjunto.
+
+**Acurácia balanceada** (média de 20 seeds)
+
+| Modelo | Mesma coleta | 2024 | RanDS | MarauderMap + Goodware |
+|---|---|---|---|---|
+| Random Forest, campos + PE alinhado | 0,984 | 0,922 | 0,843 | **0,885** |
+| Random Forest, campos | **0,986** | **0,944** | 0,832 | 0,866 |
+| Random Forest, só PE alinhado | 0,982 | 0,901 | 0,827 | 0,877 |
+| XGBoost, campos + PE alinhado | 0,984 | 0,924 | 0,887 | 0,840 |
+| XGBoost, campos | 0,985 | 0,909 | 0,845 | 0,809 |
+| XGBoost, só PE alinhado | 0,985 | 0,915 | **0,902** | 0,826 |
+
+**Leitura.**
+
+1. **A combinação ajuda fora da coleta, mas não em todo lugar.** No MarauderMap + Goodware, ganha das duas partes nos dois modelos
+   (Random Forest +2,0 sobre campos e +0,8 sobre só PE; XGBoost +3,2 e +1,4; todos com p ajustado ≤ 0,006). Em 2024, o Random
+   Forest combinado perde 2,2 pontos para o com campos (p 0,02).
+2. **Não há uma representação melhor em todos os conjuntos.** O Random Forest com campos é o melhor em 2024, o XGBoost só com
+   PE alinhado no RanDS, e o Random Forest combinado no MarauderMap + Goodware.
+3. Na mesma coleta, todas ficam entre 0,982 e 0,986, sem diferença significativa.
+
+**Para o texto.** Complemento da A39; uma frase basta: "Juntar os campos aos bytes alinhados ajudou no teste MarauderMap--Goodware,
+mas nenhuma representação foi a melhor em todos os conjuntos."
+
+**Limitações.** Só árvores com parâmetros padrão.
+
+**Reproduzir:** `python analises/campos_e_alinhado.py` (só CPU; cerca de 10 minutos; precisa das saídas de A34 e A39).
+
+### A43. As redes recorrentes também ganham com os bytes alinhados?
+
+**Motivação.** Na A39, alinhar os bytes pela assinatura PE melhorou muito as árvores. As redes recorrentes são o objeto do trabalho:
+se elas também ganharem, a fraqueza delas sobre bytes vinha em boa parte do desalinhamento.
+
+**Como foi testado.** `analises/recorrentes_alinhadas.py`, definido antes de rodar. RNN e GRU com a configuração proposta (nada
+reajustado), sobre as entradas da A39: ALINHADO (1.280 bytes, 80 passos) e SO_PE (768 bytes, 48 passos). As referências sobre bytes
+brutos foram treinadas na mesma rodada, na CPU; elas repetem as da A21, treinadas na GPU (GRU 0,947 × 0,946; RNN 0,941 × 0,941 na
+mesma coleta). Seeds 42 a 61; cinco comparações com Holm em cada conjunto; mesma coleta com Nadeau e Bengio, conjuntos fixos com o
+bootstrap em dois níveis.
+
+**Acurácia balanceada** (média de 20 seeds)
+
+| Modelo | Mesma coleta | 2024 | RanDS | MarauderMap + Goodware |
+|---|---|---|---|---|
+| RNN, bytes brutos | 0,941 | 0,793 | 0,747 | 0,693 |
+| RNN, alinhado | 0,965 | 0,845 | 0,782 | 0,768 |
+| RNN, só PE | 0,968 | 0,829 | 0,771 | 0,780 |
+| GRU, bytes brutos | 0,947 | 0,834 | 0,709 | 0,760 |
+| GRU, alinhado | 0,955 | 0,835 | 0,710 | 0,787 |
+| GRU, só PE | 0,968 | 0,847 | 0,765 | 0,810 |
+| Random Forest, campos | **0,986** | **0,944** | **0,832** | **0,866** |
+
+**Diferenças para a mesma rede sobre bytes brutos** (pontos; p ajustado por Holm)
+
+| Comparação | Mesma coleta | 2024 | RanDS | MarauderMap + Goodware |
+|---|---|---|---|---|
+| RNN alinhada | +2,4 (0,09) | **+5,1 (0,024)** | **+3,5 (0,003)** | **+7,6 (0,003)** |
+| RNN só PE | +2,7 (0,06) | +3,6 (0,26) | +2,4 (0,24) | **+8,8 (0,003)** |
+| GRU alinhada | +0,8 (0,31) | +0,2 (1,00) | +0,1 (0,93) | **+2,8 (0,015)** |
+| GRU só PE | +2,1 (0,08) | +1,4 (1,00) | +5,5 (0,12) | **+5,0 (0,003)** |
+| GRU alinhada − RF campos | **−3,1 (0,002)** | **−10,9 (0,003)** | **−12,1 (0,003)** | **−7,9 (0,003)** |
+
+**Leitura.**
+
+1. **As redes ganham, mas bem menos que as árvores.** O ganho consistente está no MarauderMap + Goodware (+2,8 a +8,8 pontos, os
+   quatro significativos); a RNN alinhada também ganha em 2024 e no RanDS. No RanDS, o Random Forest ganhou 13,5 e o XGBoost 17,0
+   pontos com o mesmo alinhamento (A39); as redes, de 0,1 a 5,5.
+2. **Mesmo alinhadas, as redes ficam longe dos campos:** a GRU alinhada fica de 3 a 12 pontos abaixo do Random Forest com campos.
+   O alinhamento explica boa parte da fraqueza das árvores sobre bytes, mas só uma parte pequena da fraqueza das redes.
+3. **Explicação compatível, não testada:** a rede recorrente aplica os mesmos pesos a cada bloco de 16 bytes e, por isso, já tolera
+   em parte que um campo mude de posição; a árvore trata cada coluna como uma variável separada e depende mais de o campo estar
+   sempre no mesmo lugar. O que limita as redes estaria em outro ponto (a tarefa de decodificar valores numéricos de vários bytes,
+   ou o tamanho do treino).
+4. Coerente com a A40: com os campos já decodificados, uma rede simples (MLP) alcança o Random Forest. O que falta às redes sobre
+   bytes é a decodificação, mais que a posição.
+
+**Para o texto.** "Alinhar os bytes também melhorou as redes recorrentes fora da coleta, sobretudo no teste MarauderMap--Goodware,
+mas bem menos que as árvores, e a GRU alinhada continuou de 3 a 12 pontos abaixo do Random Forest com campos."
+
+**Limitações.** Configuração das redes mantida (blocos de 16 bytes, que não coincidem com o início de cada campo); treino na CPU.
+
+**Reproduzir:** `python analises/recorrentes_alinhadas.py --cpu` (cerca de 55 minutos na CPU; precisa das saídas de A21, A34 e A39).
+
+### A44. Uma rede recorrente sobre os campos acrescenta algo além da MLP?
+
+**Motivação.** A conclusão do texto afirma que percorrer a sequência passo a passo não acrescenta informação útil, mas isso era uma
+inferência: a MLP alcançou o Random Forest com os 41 campos (A40) e as redes recorrentes falharam com bytes (A43), mas nenhuma rede
+recorrente havia recebido os campos. A A44 testa isso diretamente, com um controle: a mesma rede com a ordem dos campos embaralhada.
+
+**Como foi testado.** `analises/recorrentes_campos.py`, definido antes de rodar (cabeçalho do script). RNN e GRU
+(`FieldSequenceClassifier`, em `src/models.py`): um passo por campo; o valor, transformado por quantis (ajustados só no treino, como na
+A40), multiplica um vetor próprio do campo (16 dimensões) e soma um viés próprio; recorrência de 64 unidades, média dos passos (D4) e
+camada linear. Mesmo treino das redes sobre bytes (D5); nada ajustado para a nova entrada. Duas ordens: CAMPOS (a de `src/pe_fields.py`,
+a do cabeçalho) e EMBARALHADO (uma permutação aleatória fixa por seed, igual em treino, validação e teste; cada campo tem vetor próprio,
+então só a sequência muda). Referências das previsões já salvas: MLP_CAMPOS (A40), Random Forest com campos (A35) e GRU sobre bytes
+(A21). Seeds 42 a 61, GPU (cerca de 50 s por seed); cinco comparações com Holm em cada conjunto; mesma coleta com Nadeau e Bengio,
+conjuntos fixos com o bootstrap em dois níveis (A37).
+
+**Previsão registrada antes de rodar:** as comparações 1 e 2 (ordem real × embaralhada) perto de zero e a 3 (GRU × MLP) perto de zero ou
+negativa; se 1 ou 3 fossem claramente positivas, a conclusão do texto precisaria mudar.
+
+**Acurácia balanceada** (média de 20 seeds)
+
+| Modelo | Mesma coleta | 2024 | RanDS | MarauderMap + Goodware |
+|---|---|---|---|---|
+| RNN, campos (ordem real) | 0,974 | 0,911 | 0,828 | 0,728 |
+| RNN, campos (embaralhados) | 0,965 | 0,893 | 0,810 | 0,731 |
+| GRU, campos (ordem real) | 0,974 | 0,875 | 0,820 | 0,693 |
+| GRU, campos (embaralhados) | 0,969 | 0,910 | 0,811 | 0,721 |
+| MLP, campos (A40) | 0,980 | 0,934 | 0,829 | 0,687 |
+| Random Forest, campos (A35) | **0,986** | **0,944** | **0,832** | **0,866** |
+| GRU, bytes brutos (A21) | 0,946 | 0,830 | 0,717 | 0,766 |
+
+**Comparações** (diferença em pontos; p ajustado por Holm)
+
+| Comparação | Mesma coleta | 2024 | RanDS | MarauderMap + Goodware |
+|---|---|---|---|---|
+| GRU ordem real − embaralhada | +0,5 (0,85) | **−3,5 (0,027)** | +0,9 (0,92) | −2,8 (0,42) |
+| RNN ordem real − embaralhada | +0,9 (0,60) | +1,8 (0,15) | +1,9 (0,92) | −0,3 (1,00) |
+| GRU campos − MLP campos | −0,5 (0,85) | **−6,0 (0,0025)** | −0,9 (0,92) | +0,6 (1,00) |
+| GRU campos − Random Forest campos | **−1,2 (0,031)** | **−7,0 (0,0025)** | −1,2 (0,45) | **−17,3 (0,0025)** |
+| GRU campos − GRU bytes | **+2,8 (0,020)** | +4,5 (0,15) | **+10,3 (0,0025)** | **−7,3 (0,0025)** |
+
+**Leitura.**
+
+1. **A previsão se confirmou: a recorrência não acrescenta nada aos campos.** Com a ordem real, a GRU não difere da ordem embaralhada na
+   mesma coleta, no RanDS e no MarauderMap + Goodware, e fica 3,5 pontos abaixo no conjunto de 2024. A RNN também não mostra efeito
+   significativo da ordem.
+2. **A GRU com campos não supera a MLP:** é equivalente na mesma coleta, no RanDS e no MarauderMap + Goodware, e 6,0 pontos pior em 2024.
+3. **Os campos compensam em parte a fraqueza da GRU**: +2,8 pontos na mesma coleta e +10,3 no RanDS sobre os bytes crus. No
+   MarauderMap + Goodware, perde 7,3 pontos: os campos carregam as marcas de origem (A35, A40), como também ocorre com a MLP.
+4. **A GRU com campos fica abaixo do Random Forest com campos** (1,2 ponto na mesma coleta; 7,0 em 2024; 17,3 no MarauderMap + Goodware,
+   efeito do viés de origem).
+
+**Para o texto.** "Uma rede recorrente que recebe os campos, um por passo, não superou a MLP com os mesmos campos nem a mesma rede com a
+ordem dos campos embaralhada; a sequência não acrescentou informação, e no conjunto de 2024 a ordem real ficou 3,5 pontos abaixo da
+embaralhada."
+
+**Limitações.** Cada seed usa uma permutação diferente: o controle vale para ordens aleatórias em geral, não para uma ordem específica.
+Ausência de diferença não é equivalência (A37). Sem ajuste de hiperparâmetros para a nova entrada (16 dimensões por campo, 64 unidades).
+As referências sobre bytes foram treinadas na GPU, como esta rodada.
+
+**Reproduzir:** `python analises/recorrentes_campos.py` (cerca de 20 minutos na GPU; precisa das saídas de A21, A35 e A40);
+`--teste` confere o código com 1 seed e 1 época.
+
+### A45. O que muda nos modelos que faltavam quando o treino inclui o RanDS?
+
+**Pergunta.** A A24 retreinou 19 modelos com a base original mais o RanDS. Os demais algoritmos e representações
+(boosting, kNN, regressão logística, MLP, alinhados, recorrentes sobre campos) ficaram de fora. A A45 completa a cobertura,
+menos os modelos fundacionais (TabPFN e TabICL), que não comportam o contexto de 33.922 arquivos.
+
+**Como foi feito.** `analises/treino_ampliado_faltantes.py`. 24 saídas de 22 modelos (o kNN gera duas), cada uma antes
+(só a base original) e depois (original + RanDS), com as seeds 42 a 44 e os mesmos conjuntos de avaliação da A24. Bytes:
+XGBoost, HistGradientBoosting, kNN (k = 1 e 5). Campos: XGBoost, HGB, regressão logística, kNN, MLP (com e sem origem).
+Alinhados e só PE: Random Forest e XGBoost, além de RNN e GRU. Recorrentes sobre os campos, um por passo, com a ordem real e
+embaralhada (A44). O kNN usa a distância de Hamming na GPU.
+
+**Resultado (acurácia balanceada média; antes -> depois; 3 seeds).**
+
+| Modelo | Original | 2024 | Outras fontes |
+|---|---|---|---|
+| Random Forest, bytes (A24) | 0,939 -> 0,944 | 0,880 -> 0,810 | 0,810 -> 0,838 |
+| XGBoost, bytes | 0,953 -> 0,965 | 0,892 -> 0,865 | 0,808 -> 0,850 |
+| XGBoost, campos | 0,978 -> 0,985 | 0,912 -> 0,915 | 0,794 -> 0,889 |
+| MLP, campos | 0,980 -> 0,974 | 0,920 -> 0,935 | 0,689 -> 0,857 |
+| Regressão logística, campos | 0,940 -> 0,825 | 0,870 -> 0,644 | 0,625 -> 0,758 |
+| kNN (k = 1), bytes | 0,943 -> 0,958 | 0,874 -> 0,816 | 0,829 -> 0,794 |
+| Random Forest alinhado | 0,972 -> 0,967 | 0,917 -> 0,880 | 0,869 -> 0,872 |
+| XGBoost alinhado | 0,975 -> 0,988 | 0,904 -> 0,916 | 0,813 -> 0,898 |
+| GRU, bytes (A24) | 0,943 -> 0,954 | 0,828 -> 0,889 | 0,750 -> 0,861 |
+| GRU alinhada | 0,952 -> 0,957 | 0,809 -> 0,875 | 0,714 -> 0,844 |
+| GRU sobre campos (ordem real) | 0,977 -> 0,967 | 0,873 -> 0,924 | 0,708 -> 0,887 |
+| GRU sobre campos (embaralhados) | 0,965 -> 0,966 | 0,891 -> 0,916 | 0,703 -> 0,879 |
+
+**Leitura.**
+- O ganho em outras fontes é quase geral (diferença de +3 a +18 pontos, com IC de 95% fora de zero em quase todos), e é
+  maior nas redes (GRU +11,1 e RNN +19,6 com bytes; GRU sobre campos +17,9) do que nas árvores sobre bytes (+3 a +4).
+- Em 2024 o efeito é misto: as redes recorrentes ganham (GRU +6,1; GRU alinhada +6,6; GRU só PE +6,9), enquanto o
+  Random Forest com bytes perde 7,0 pontos e a regressão logística 22,6.
+- Duas exceções em outras fontes: kNN com bytes piora (-3,5 e -6,9 pontos), e o Random Forest alinhado e o
+  Random Forest com campos alinhados ficam onde estavam (+0,3 e +0,1).
+- A ordem dos campos continua sem importar: a GRU com ordem real e embaralhada ficam a menos de 1 ponto em outras
+  fontes depois do treino ampliado (0,887 e 0,879).
+- A coluna RanDS "depois" não é teste fora da coleta: o RanDS entra no treino.
+
+**Limitações.** Três seeds (como a A24). Os intervalos usam bootstrap sobre os arquivos, com as seeds fixas.
+Sem ajuste de hiperparâmetros para o treino ampliado. Sem TabPFN e TabICL.
+
+**Reproduzir:** `python analises/treino_ampliado_faltantes.py` (algumas horas na GPU), depois `--resumo`
+(tabelas em `results/analises/treino_ampliado_faltantes/tabelas/`). `--plano` lista os modelos; `--teste` confere o código.
+
+### A46. A vantagem da CNN vem da imagem, da convolução ou do formato dos dados?
+
+**Pergunta.** O texto atribui a vantagem da CNN sobre as RNNs a tratar os bytes como imagem, e a defende com a hipótese de que
+a convolução compensa o deslocamento dos campos. A A46 separa as duas explicações e testa a dependência das posições.
+
+**Como foi testado.** `analises/cnn_formato.py`, definido antes de rodar (cabeçalho do script). `GridCNN` em `src/cnn.py`:
+a mesma CNN pequena em duas disposições, 2D (convoluções 3 x 3, 32 colunas) e 1D (convoluções de 9 bytes, pooling de 4), com
+as mesmas cores por byte, canais e 35.377 parâmetros nas duas. Seeds 42 a 61, treino como a CNN pequena (A16). Três testes:
+T1 CNN 1D contra CNN 2D sobre os 1.024 bytes; T2 as duas sobre os bytes alinhados pela assinatura PE (A39);
+T3 uma permutação aleatória fixa das posições por seed (CNN 2D, CNN 1D, GRU, Random Forest).
+Doze comparações, com Holm em cada conjunto; as de "diferença de diferenças" comparam o efeito na rede com o efeito no
+Random Forest.
+
+**Resultado (acurácia balanceada; mesma coleta / 2024 / RanDS / outras fontes).**
+
+| Modelo | Mesma coleta | 2024 | RanDS | Outras fontes |
+|---|---|---|---|---|
+| CNN 2D, bytes | 0,960 | 0,868 | 0,743 | 0,816 |
+| CNN 1D, bytes | 0,964 | 0,872 | 0,792 | 0,835 |
+| CNN 2D, alinhado | 0,974 | 0,895 | 0,771 | 0,842 |
+| CNN 1D, alinhado | 0,968 | 0,874 | 0,792 | 0,838 |
+| CNN 2D, permutado | 0,927 | 0,800 | 0,640 | 0,787 |
+| CNN 1D, permutado | 0,931 | 0,782 | 0,638 | 0,779 |
+| GRU, permutado | 0,923 | 0,772 | 0,634 | 0,699 |
+| Random Forest, bytes / alinhado / permutado | 0,951 / 0,976 / 0,951 | 0,866 / 0,905 / 0,867 | 0,663 / 0,798 / 0,663 | 0,813 / 0,875 / 0,812 |
+| GRU, bytes (A21) | 0,946 | 0,830 | 0,717 | 0,766 |
+
+**Leitura.**
+- **T1.** A CNN 1D não fica abaixo da 2D: +0,4 ponto na mesma coleta e em 2024 (sem diferença), +4,9 no RanDS
+  e +1,9 em outras fontes (a favor da 1D). A vantagem não vem da imagem. A CNN 1D também fica acima da GRU em RanDS
+  (+7,5) e outras fontes (+6,9).
+- **T2.** O alinhamento ajuda a CNN menos que o Random Forest: na CNN 1D o ganho é de 0,0 a +0,4 ponto em todos os conjuntos
+  (menor que o do Random Forest em RanDS, -13,5, e em outras fontes, -5,9); na CNN 2D o ganho existe (+2,6 a +2,9 em RanDS e
+  outras fontes) mas é menor que o do Random Forest (-10,6 e -3,6). Compatível com a convolução compensando o deslocamento.
+- **T3.** O Random Forest não muda com a permutação (0,000 a 0,002), como previsto. As redes perdem: CNN 2D de
+  2,9 a 10,3 pontos, CNN 1D de 3,3 a 15,4 e GRU de 2,4 a 8,3, e a perda é maior que a do Random Forest em RanDS e outras
+  fontes (p de Holm até 0,02). As redes dependem da vizinhança dos bytes; as árvores, não.
+- Os três resultados vão no sentido de que o formato dos dados pesa mais que a arquitetura, mas a magnitude varia
+  com o conjunto: na mesma coleta (perto do teto) T1 e T2 não são significativos, e o RanDS e outras fontes carregam o viés
+  de origem (A2).
+
+**Limitações.** As CNNs 1D e 2D têm o mesmo número de parâmetros e de camadas, mas campos receptivos diferentes
+(9 bytes contra 3 x 3), então a equivalência é aproximada. Uma permutação por seed. Sem ajuste de hiperparâmetros.
+O alinhamento da CNN 2D usa 40 x 32 pixels. Ausência de diferença não é equivalência (A37).
+
+**Reproduzir:** `python analises/cnn_formato.py` (cerca de 45 minutos na GPU; precisa das saídas de A21, A34, A35 e A39);
+`--teste` confere o código com 1 seed e 1 época.
+
+### A47. Os resultados com campos, alinhamento e CNN valem com famílias nunca vistas?
+
+**Pergunta.** Uma tabela de cobertura dos modelos por protocolo mostrou que o protocolo de famílias da A5 só tinha
+os bytes e o Random Forest com campos. As conclusões sobre campos (A11, A35, A40), alinhamento (A39, A43), ordem dos campos (A44) e
+CNN (A46) vinham da mesma coleta e dos conjuntos fixos. A A47 roda o protocolo da A5 nos demais modelos.
+
+**Como foi testado.** `analises/familias_restantes.py`, definido antes de rodar (cabeçalho do script). Protocolo da A5: 5 repetições
+(seeds 42 a 46) x 5 partes, com as famílias inteiras em uma parte (teste = parte k, validação = k+1, treino = as 3 restantes); 25
+rodadas. 35 modelos: XGBoost, HGB, regressão logística, kNN (1 e 5), MLP, TabPFN e TabICL com 41 e 35 campos; RNN e GRU com um campo por
+passo (ordem real e embaralhada); Random Forest e XGBoost sobre bytes alinhados e só PE, Random Forest com campos e alinhado, RNN e GRU
+alinhadas; CNN 1D e 2D com bytes crus, alinhados e permutados, GRU e Random Forest com as posições permutadas. As referências são as
+previsões já salvas (A5, A11, A33) nas mesmas rodadas. Cinco blocos de comparações, com t pareado corrigido (razão 0,20/0,60) e Holm
+em cada bloco e métrica.
+
+**Resultado (acurácia balanceada média das 25 rodadas; desvio-padrão entre as rodadas de 3 a 9 pontos).**
+
+| Entrada | Modelo | Famílias |
+|---|---|---|
+| Campos | TabPFN 0,975; TabICL 0,964; Random Forest 0,960; HGB 0,958; XGBoost 0,954; MLP 0,921; GRU (campos) 0,908; RNN (campos) 0,905; regressão logística 0,882; 1 vizinho 0,876; 5 vizinhos 0,854 | |
+| Campos, sem origem | TabPFN 0,944; TabICL 0,943; XGBoost 0,937; Random Forest 0,936; HGB 0,936; MLP 0,897 | |
+| Bytes crus (referência) | GRU 0,864; TabPFN 0,866; HGB 0,851; XGBoost 0,850; RNN 0,838; TabICL 0,816; Random Forest 0,812 | |
+| Bytes alinhados | XGBoost 0,935; Random Forest 0,919 (só PE 0,927); GRU 0,890 (só PE 0,920); RNN 0,887 (só PE 0,911) | |
+| CNN | 2D 0,908; 1D 0,921; alinhadas 0,929 e 0,928; posições permutadas 0,819 e 0,815 | |
+| Posições permutadas | GRU 0,795; Random Forest 0,816 (sem mudança) | |
+
+**Comparações (diferença de acurácia balanceada, intervalo de 95%, p de Holm).**
+- **B1, campos contra o Random Forest com campos.** Nenhum modelo superou o Random Forest com significância. TabPFN +1,5 e TabICL
+  +0,4 (sem diferença); XGBoost -0,6 e HGB -0,2 (sem diferença); MLP -3,9, GRU sobre campos -5,1, RNN sobre campos -5,5, regressão
+  logística -7,7, 1 vizinho -8,4 e 5 vizinhos -10,5; nenhuma com p de Holm abaixo de 0,05 (o menor, 0,099).
+- **B2, campos contra bytes, mesmo algoritmo.** Todos favoreceram os campos, exceto o kNN de 5 vizinhos (-0,4): TabICL +14,8 (p de Holm
+  0,009, a única significativa), TabPFN +10,9, HGB +10,7, XGBoost +10,3, regressão logística +6,8, RNN +6,7, GRU +4,5 e 1 vizinho +3,3.
+- **B3, ordem dos campos.** GRU com ordem real contra embaralhada: +0,8 (-5,4 a +7,0); RNN: +2,2 (-4,9 a +9,2); GRU contra a MLP: -1,3.
+  Sem diferença, como na A44.
+- **B4, alinhado contra bytes crus.** Random Forest +10,7 (alinhado) e +11,5 (só PE); XGBoost +8,4 e +8,4; GRU +2,7 e +5,7; RNN +4,9 e +7,4.
+  O Random Forest alinhado ficou 4,1 pontos abaixo do Random Forest com campos, e com campos e alinhado, 2,6 pontos abaixo.
+  Nenhuma passou do Holm (menor p, 0,30).
+- **B5, CNN.** CNN 1D contra 2D: +1,3 (sem diferença); alinhar a 2D: +2,2 e a 1D: +0,7; permutar as posições: CNN 2D -8,9, CNN 1D
+  -10,5, GRU -6,9 e Random Forest +0,4. As quedas da CNN têm intervalo fora de zero antes do Holm (p de Holm 0,21 e 0,17).
+
+**Leitura.**
+- As direções das quatro previsões se mantiveram: campos acima de bytes em quase todos os algoritmos; ordem sem importar; o
+  alinhamento ajudando as árvores (cerca de +8 a +12) mais que as redes (+3 a +7); a permutação derrubando as redes (-7 a -10) sem
+  mexer no Random Forest.
+- A significância, porém, quase não aparece: com 25 rodadas de desvio entre 4 e 9 pontos e o teste corrigido, só a vantagem dos campos
+  no TabICL passa do Holm. O que se pode afirmar é a direção e o tamanho, não a ausência de diferença.
+- O Random Forest com campos ficou entre os melhores com famílias novas, mas não se distingue do XGBoost, do HGB, do TabPFN e do TabICL
+  (todos até 1,5 ponto), e só os modelos que têm menos estrutura de árvore (kNN, regressão logística, MLP e redes) ficam abaixo, com
+  intervalos largos. Com famílias novas, portanto, não há evidência de que o Random Forest seja melhor que o boosting nos campos; a
+  vantagem observada na mesma coleta e nos conjuntos fixos (A35) não se repete aqui.
+- As CNNs com bytes crus (0,908 e 0,921) ficaram quase 10 pontos acima do Random Forest com bytes (0,812) e no nível do Random Forest
+  alinhado (0,919); essa comparação não estava entre as declaradas e é descritiva, mas coincide com a Xception e a CNN pequena da A14 e A16.
+
+**Limitações.** Intervalos largos e teste conservador (Holm sobre blocos de 3 a 10 comparações). Os modelos de referência foram treinados
+em análises anteriores, com a mesma divisão, mas o código de treino da GRU e da RNN com bytes crus é o da A5, e os novos usam o código da
+A39 e da A44 (a A43 viu diferenças de até 0,8 ponto entre CPU e GPU). Sem ajuste de hiperparâmetros.
+
+**Reproduzir:** `python analises/familias_restantes.py` (cerca de 1 hora na GPU; precisa das saídas de A5, A11 e A33);
+`--teste` confere o código com 1 rodada e 1 época; `--resumo` só refaz as tabelas.
+
+### A48. O ganho do alinhamento vem dos bytes que ele descarta?
+
+**Pergunta.** A entrada alinhada da A39 guarda 768 bytes a partir da assinatura PE. Quando `e_lfanew` é menor que 256 (87% dos
+arquivos do conjunto original e 83% dos externos), o fim da janela de 1.024 bytes fica de fora, com algum byte não nulo em 7,6% e
+17,9% deles. Descartar bytes pode melhorar um modelo, e nesse caso parte do ganho da A39 não viria do alinhamento.
+
+**Como foi testado.** `analises/alinhamento_descarte.py`, em 13/12/2026, depois de conhecidos os resultados da A39. Controle: os bytes
+crus, sem alinhar, com zeros exatamente nas posições que o alinhamento descarta (ZERADO). Random Forest e XGBoost com parâmetros
+padrão, seeds 42 a 61. As previsões com bytes crus (A34) e alinhados (A39) são as já salvas. Análise descritiva.
+
+**Resultado (diferença de acurácia balanceada média em relação aos bytes crus, em pontos).**
+
+| Entrada | Mesma coleta | 2024 | RanDS | MarauderMap + Goodware |
+|---|---|---|---|---|
+| Random Forest, só o descarte | -0,0 | -0,2 | -0,2 | 0,0 |
+| Random Forest, alinhado | +2,4 | +3,9 | +13,5 | +6,2 |
+| XGBoost, só o descarte | -0,0 | -0,4 | -0,2 | -0,1 |
+| XGBoost, alinhado | +1,8 | +2,3 | +17,0 | +1,8 |
+
+**Leitura.** O descarte, sozinho, não melhorou nenhum dos dois modelos; o ganho da A39 não vem dele. Os zeros da área DOS também não
+explicam o ganho, pois a entrada só com a parte PE, sem essa área, ganhou de forma parecida (A39).
+
+**Limitações.** Sem teste estatístico e sem as redes recorrentes e as CNNs.
+
+**Reproduzir:** `python analises/alinhamento_descarte.py` (só CPU, cerca de 1 minuto; precisa das saídas de A34 e A39).
+
+### A49. Quanto do desempenho depende de o modelo já conhecer a origem dos programas legítimos?
+
+**Pergunta.** A A5 separa as famílias de ransomware entre treino e teste, mas sorteia os legítimos: componentes do Windows compilados com
+o mesmo linker caem dos dois lados. A A2 mostrou um caso extremo (treino só com Windows). O que sobra quando a origem dos legítimos também
+fica fora do treino?
+
+**Como foi testado.** `analises/origem_legitimos.py`, em 13/12/2026. Origem aproximada pela versão completa do linker (19 valores entre os
+legítimos; 14.13, 8.0, 6.0 e 10.0 somam 94%). Ransomwares nas partes da A5 (seeds 42 a 46, 5 partes, 25 rodadas). Dois sorteios dos
+legítimos: cada linker inteiro em uma parte (origem), ou o mesmo número de legítimos por parte, sorteados sem olhar o linker (controle).
+Oito modelos, sem reajuste. Comparações fixadas antes: C1, origem - controle em RNN, GRU e Random Forest com bytes e com campos; C2, no
+sorteio por origem, Random Forest com campos contra os outros três; t corrigido (0,20/0,60) e Holm por bloco, em acurácia balanceada e AUC.
+**Não é uma previsão:** uma verificação exploratória anterior, com outro sorteio das partes, já tinha mostrado a queda dos dois Random
+Forests. As redes, os demais modelos e o controle de tamanho não tinham sido vistos. As partes 2 (um campo de cada vez) e 3 (gêmeos nos
+campos) são descritivas.
+
+**Resultado, parte 1 (média das 25 rodadas).**
+
+| Modelo | Acurácia balanceada, controle | Por origem | Detecção, controle | Por origem | Especificidade, controle | Por origem | AUC, controle | Por origem |
+|---|---|---|---|---|---|---|---|---|
+| RNN (bytes) | 0,838 | 0,544 | 0,792 | 0,522 | 0,883 | 0,567 | 0,876 | 0,569 |
+| LSTM (bytes) | 0,791 | 0,552 | 0,731 | 0,570 | 0,850 | 0,534 | 0,869 | 0,607 |
+| GRU (bytes) | 0,847 | 0,499 | 0,769 | 0,552 | 0,925 | 0,446 | 0,915 | 0,547 |
+| Random Forest (bytes) | 0,813 | 0,504 | 0,666 | 0,788 | 0,960 | 0,221 | 0,962 | 0,470 |
+| Random Forest (bytes alinhados) | 0,915 | 0,657 | 0,857 | 0,911 | 0,972 | 0,403 | 0,989 | 0,798 |
+| Random Forest (41 campos) | 0,962 | 0,641 | 0,936 | 0,958 | 0,988 | 0,324 | 0,997 | 0,877 |
+| Random Forest (35 campos, sem origem) | 0,935 | 0,682 | 0,887 | 0,927 | 0,982 | 0,438 | 0,992 | 0,816 |
+| XGBoost (41 campos) | 0,949 | 0,764 | 0,910 | 0,942 | 0,987 | 0,586 | 0,995 | 0,895 |
+
+| Comparação | Acurácia balanceada (pontos) | p (Holm) | AUC (pontos) | p (Holm) |
+|---|---|---|---|---|
+| C1 RNN, origem - controle | -29,4 [-48,5; -10,2] | 0,017 | -30,7 [-56,6; -4,9] | 0,044 |
+| C1 GRU | -34,8 [-55,5; -14,1] | 0,010 | -36,8 [-65,6; -8,0] | 0,043 |
+| C1 Random Forest (bytes) | -30,9 [-48,4; -13,4] | 0,009 | -49,1 [-77,9; -20,4] | 0,010 |
+| C1 Random Forest (campos) | -32,1 [-48,2; -16,0] | 0,003 | -12,0 [-25,7; 1,7] | 0,084 |
+| C2 campos - Random Forest (bytes) | +13,7 [-9,1; 36,4] | 0,68 | +40,7 [17,2; 64,3] | 0,009 |
+| C2 campos - RNN | +9,7 [-14,4; 33,7] | 0,68 | +30,8 [0,4; 61,3] | 0,19 |
+| C2 campos - GRU | +14,2 [-10,5; 38,9] | 0,68 | +33,0 [4,6; 61,5] | 0,12 |
+
+Contando cada arquivo uma vez por repetição, em vez da média das rodadas: Random Forest com campos 0,685 (59% dos legítimos acusados,
+contra 1,4% no controle), XGBoost 0,811 (32%), Random Forest com bytes 0,554 (68%), GRU 0,438 (68%), RNN 0,468 (58%).
+
+**Resultado, parte 2 (árvore com um só campo, acurácia balanceada média em 20 divisões).**
+
+| Campo | Mesma coleta | 2024 | RanDS | MarauderMap + Goodware |
+|---|---|---|---|---|
+| timestamp | 0,912 | 0,626 | 0,603 | 0,645 |
+| linker | 0,898 | 0,680 | 0,612 | 0,392 |
+| dll_characteristics | 0,857 | 0,818 | 0,481 | 0,546 |
+| os_major | 0,843 | 0,664 | 0,648 | 0,385 |
+
+Os 41 campos estão em `um_campo.csv`. Nenhum passa de 0,818 em 2024, de 0,677 no RanDS e de 0,815 no MarauderMap + Goodware.
+
+**Resultado, parte 3.** 19,1% do teste (33,6% dos ransomwares e 9,8% dos legítimos) têm no treino um arquivo igual nos 39 campos sem data
+e checksum. Sem eles, o Random Forest com campos passa de 0,986 para 0,983.
+
+**Leitura.**
+- Com famílias e origens novas, os modelos sobre bytes ficam perto do acaso (AUC de 0,47 a 0,61), e os modelos com campos ou bytes alinhados
+  ainda ordenam os arquivos (AUC de 0,80 a 0,90), mas acusam de 41% a 68% dos legítimos. Nas árvores, a perda está toda nos legítimos; nas
+  redes, também na detecção.
+- O controle reproduz a A5 (Random Forest com bytes 0,813 contra 0,812; RNN 0,838 nas duas), então a queda não vem do tamanho do treino.
+- Retirar os 6 campos de origem não resolve: 0,682 contra 0,641, descritivo.
+- A vantagem dos campos sobre os bytes do mesmo algoritmo se mantém em AUC; sobre as redes, não passa do ajuste.
+- Um só campo ligado à compilação separa as classes em cerca de 0,90 na mesma coleta, e cai para 0,39 a 0,68 fora dela.
+
+**Limitações.** O linker é uma aproximação da origem. As 25 rodadas repetem poucas origens, e os intervalos não cobrem a incerteza de quais
+origens apareceriam em outra coleta. Os ransomwares com o mesmo linker dos legítimos retirados continuam no treino, o que pode ensinar a
+associação inversa: com o 8.0 fora (54 ransomwares com ele), o Random Forest com campos acusou 94% desses legítimos. Com o 14.13, que nenhum
+ransomware tem, acusou 44%; o efeito, portanto, não depende só disso. É um cenário mais duro que o uso real, em que parte das origens é conhecida.
+
+**Reproduzir:** `python analises/origem_legitimos.py` (cerca de 15 minutos na GPU; a parte 3 precisa das saídas da A34);
+`--teste` confere o código com 1 rodada e 1 época; `--resumo` só refaz as tabelas da parte 1.
+
+### A50. A dependência da origem dos programas legítimos se repete no RanDS, que tem mais origens?
+
+**Pergunta.** A A49 mostrou uma queda de cerca de 30 pontos no dataset original, em que 4 versões de linker somam 94% dos legítimos. O
+tamanho da queda é geral ou vem de o treino conhecer tão poucas origens? No RanDS há 89 versões entre 34.087 legítimos, e as 4 mais comuns
+somam 59%.
+
+**Como foi testado.** `analises/origem_rands.py`, em 13/12/2026, só com o RanDS filtrado da A21 (sem DLL; 12.526 ransomwares de 131
+famílias). Antes de rodar já se conheciam a A49, a A26 e a contagem de linkers; nenhum modelo tinha sido treinado com origens separadas no
+RanDS. Comparações, métricas e critério fixados no cabeçalho do script.
+- **Parte 1:** 5 seeds x 5 partes, protocolos `origem` e `controle` da A49, com duas aproximações da origem: versão do linker e conjunto
+  exato de ferramentas do Rich header (`rich`; 4.963 origens; 74,4% dos legítimos têm um válido, os demais usam o linker). RNN e GRU só no
+  linker. Dois protocolos descritivos nas árvores: `sem_par` retira do treino os ransomwares com os linkers dos legítimos do teste (16% em
+  média, de 2% a 53%); `sorteio` retira o mesmo número ao acaso.
+- **Parte 2:** quantidade ou variedade? 20 seeds, N legítimos (500 a 4.000) em partes iguais de K linkers (1 a 8) e N ransomwares. Em cada
+  seed, regressão em log2(N) e log2(K).
+- **Critério fixado:** "a queda se repete" se a diferença origem - controle for negativa e significativa, em acurácia balanceada, nos dois
+  Random Forests (C1). Previsão: queda menor que a da A49.
+
+**Resultado, parte 1, linker (média das 25 rodadas).**
+
+| Modelo | Acurácia balanceada, controle | Por origem | Detecção, controle | Por origem | Falsos positivos, controle | Por origem | AUC, controle | Por origem |
+|---|---|---|---|---|---|---|---|---|
+| RNN (bytes) | 0,902 | 0,801 | 0,827 | 0,736 | 0,022 | 0,134 | 0,969 | 0,872 |
+| GRU (bytes) | 0,910 | 0,836 | 0,837 | 0,793 | 0,016 | 0,121 | 0,985 | 0,927 |
+| Random Forest (bytes) | 0,821 | 0,823 | 0,645 | 0,710 | 0,003 | 0,065 | 0,989 | 0,943 |
+| Random Forest (bytes alinhados) | 0,883 | 0,901 | 0,769 | 0,855 | 0,003 | 0,053 | 0,996 | 0,972 |
+| Random Forest (41 campos) | 0,942 | 0,881 | 0,887 | 0,926 | 0,003 | 0,164 | 0,998 | 0,955 |
+| Random Forest (35 campos, sem origem) | 0,916 | 0,917 | 0,838 | 0,883 | 0,006 | 0,048 | 0,995 | 0,975 |
+| XGBoost (41 campos) | 0,942 | 0,915 | 0,889 | 0,929 | 0,005 | 0,100 | 0,997 | 0,972 |
+
+| Comparação | Acurácia balanceada (pontos) | p (Holm) | AUC (pontos) | p (Holm) |
+|---|---|---|---|---|
+| C1 linker, RNN (bytes), origem - controle | -10,1 [-20,1; -0,2] | 0,37 | -9,6 [-20,9; 1,6] | 0,62 |
+| C1 linker, GRU (bytes), origem - controle | -7,4 [-17,3; 2,5] | 0,65 | -5,8 [-13,1; 1,6] | 0,65 |
+| C1 linker, Random Forest (bytes), origem - controle | +0,2 [-9,4; 9,9] | 0,97 | -4,5 [-10,8; 1,7] | 0,65 |
+| C1 linker, Random Forest (campos), origem - controle | -6,0 [-13,5; 1,4] | 0,65 | -4,4 [-11,0; 2,3] | 0,65 |
+| C2 campos - Random Forest (bytes) | +5,8 [-7,5; 19,2] | 0,75 | +1,1 [-3,2; 5,4] | 0,75 |
+| C2 campos - RNN (bytes) | +8,0 [-1,8; 17,9] | 0,53 | +8,2 [-0,7; 17,2] | 0,41 |
+| C2 campos - GRU (bytes) | +4,5 [-1,9; 11,0] | 0,64 | +2,8 [-1,4; 7,0] | 0,64 |
+| C3 rich, Random Forest (bytes), origem - controle | -1,0 [-4,6; 2,6] | 0,92 | -3,2 [-6,9; 0,4] | 0,33 |
+| C3 rich, Random Forest (campos), origem - controle | -1,8 [-6,8; 3,2] | 0,92 | -0,8 [-1,9; 0,2] | 0,34 |
+
+| Descritivo, linker | Acurácia balanceada: origem | sorteio | sem_par | Falsos positivos: origem | sorteio | sem_par |
+|---|---|---|---|---|---|---|
+| Random Forest (bytes) | 0,823 | 0,816 | 0,783 | 0,065 | 0,061 | 0,032 |
+| Random Forest (bytes alinhados) | 0,901 | 0,899 | 0,876 | 0,053 | 0,047 | 0,016 |
+| Random Forest (41 campos) | 0,881 | 0,883 | 0,928 | 0,164 | 0,156 | 0,041 |
+| Random Forest (35 campos, sem origem) | 0,917 | 0,912 | 0,893 | 0,048 | 0,045 | 0,021 |
+| XGBoost (41 campos) | 0,915 | 0,916 | 0,943 | 0,100 | 0,092 | 0,029 |
+
+**Resultado, parte 2 (pontos de acurácia balanceada por dobra, média de 20 seeds).**
+
+| Modelo | RanDS: quantidade | RanDS: variedade | MarauderMap + Goodware: quantidade | MarauderMap + Goodware: variedade |
+|---|---|---|---|---|
+| Random Forest (bytes) | +0,8 | +5,2 | +1,5 | +2,8 |
+| Random Forest (41 campos) | -1,6 | +9,5 | -0,3 | +7,3 |
+| XGBoost (41 campos) | -1,3 | +10,1 | -1,0 | +6,7 |
+
+C4 (variedade - quantidade, RanDS): Random Forest com campos +11,1 [6,6; 15,7], p de Holm 0,0002; com bytes +4,4 [0,0; 8,9], p 0,16. Em AUC,
+nenhuma das duas (p 0,24 e 0,25).
+
+**Leitura.**
+- **Pelo critério fixado, a queda não se repetiu.** O Random Forest com bytes não mudou (+0,2 ponto) e o com campos caiu 6,0 pontos, sem
+  significância. Nas redes, quedas de 10,1 e 7,4 pontos, também sem significância após Holm. A previsão de queda menor que a da A49 se
+  confirmou na direção, em todos os modelos.
+- **Isso não prova ausência de efeito.** Os intervalos vão até -20 pontos na RNN e -9 no Random Forest com bytes. A AUC caiu em 24 ou 25
+  das 25 rodadas em todos os modelos, mas com o ajuste pela sobreposição dos treinos nenhuma queda é significativa.
+- **O que reaparece, em grau menor, são os falsos positivos** (descritivo, fora das comparações fixadas): de 0,3% para 16% no Random Forest
+  com campos, contra 1,2% para 68% na A49. Nas árvores a detecção sobe ao mesmo tempo, e por isso a acurácia balanceada quase não muda.
+- **Parte do efeito é a associação inversa apontada na A49.** Sem os ransomwares que têm os linkers dos legítimos do teste, os falsos positivos
+  do Random Forest com campos caem de 16% para 4%; retirando o mesmo número ao acaso, ficam em 16%. Com bytes, o ganho é anulado pela perda de
+  detecção.
+- Com a marca mais fina (`rich`) as quedas são ainda menores, provavelmente porque ferramentas quase iguais ficam dos dois lados.
+- No Random Forest com campos, variedade de linkers vale mais que quantidade: com 500 legítimos, passar de 1 para 8 versões leva a acurácia
+  balanceada de 0,572 para 0,878; de 500 para 4.000 com 8 versões, de 0,878 para 0,835.
+
+**Limitações.** A comparação com a A49 muda ao mesmo tempo o tamanho do treino, a variedade e a proporção das classes (73% de legítimos no
+RanDS). As partes têm famílias muito diferentes (desvio da diferença entre rodadas de 5 a 9 pontos), e o teste só detectaria, com 80% de poder,
+quedas de 11 a 14 pontos nos modelos de C1. Variedade de linkers não é variedade de fontes: tudo vem de uma só base. Os efeitos por dobra supõem
+relação linear em log2, o que as células só seguem aproximadamente.
+
+**Conferência.** 220 saídas parciais, nenhum erro no log; cada arquivo é testado uma vez por repetição; métricas e testes recalculados por
+código separado, com os mesmos valores. O controle reproduz a A26: detecção de 67,0% contra 67% no Random Forest com bytes, 89,3% contra 91%
+no com campos e 84,4% contra 83% na RNN.
+
+**Reproduzir:** `python analises/origem_rands.py` (cerca de 3 horas na GPU; rodar de novo retoma); `--teste` confere o código; `--resumo` só
+refaz as tabelas.
+
 ### Figuras para a monografia (P5)
 
-`experimento/analises/resultados_TCC_ransomwares.ipynb` desenha as figuras a partir das métricas e previsões salvas, com matplotlib e seaborn (ambiente
-`base`). Para gravá-las em PDF e PNG em `docs/figuras/`, mude `EXPORTAR` para `True` na primeira célula de código e
-execute o notebook. Ainda não foram exportadas. Os títulos ficam para a legenda do LaTeX, que precisa dizer:
+`analises/resultados_TCC_ransomwares.ipynb` desenha as figuras a partir das métricas e previsões salvas, com matplotlib e seaborn (ambiente
+`base`). Para gravá-las em PDF e PNG em `docs/figuras/` (só os PNG), mude `EXPORTAR` para `True` na primeira célula de código e
+execute o notebook. Exportadas em 10/12/2026 (PDF e PNG), já com o termo "mesma coleta". Os títulos ficam para a legenda do LaTeX, que precisa dizer:
 
 | Figura | O que mostra | O que a legenda deve informar |
 |---|---|---|
 | `curva_aprendizado` | Acurácia balanceada conforme o tamanho do treino, em dois testes fora dele | Média de 3 divisões; escala logarítmica no eixo do tamanho |
-| `matriz_confusao` | Acertos e erros por classe | Teste interno, limiar 0,5; média de 20 divisões, com 169 goodwares e 109 ransomwares em cada |
-| `curva_roc` | ROC no teste interno e no conjunto de 2024 | Média vertical das 20 curvas; a AUC é a média das 20 |
+| `matriz_confusao` | Acertos e erros por classe | Teste na mesma coleta, limiar 0,5; média de 20 divisões, com 169 goodwares e 109 ransomwares em cada |
+| `curva_roc` | ROC no teste na mesma coleta e no conjunto de 2024 | Média vertical das 20 curvas; a AUC é a média das 20 |
 | `curvas_loss` | Treino e validação por época | Linha: mediana das divisões; faixa: percentis 10 a 90; só épocas em que ao menos metade delas ainda treinava |
 | `comparacao_protocolos` | Acurácia balanceada nos três testes | Pontos claros: rodadas (20, 25 e 20); barra: desvio-padrão |
 | `importancia_bytes` | Regiões do PE e importância (A12) | Queda média da AUC em 20 divisões |
 | `embedding_capacidade` | Representação × parâmetros (A13) | Pontos claros: as 20 divisões; barra: desvio-padrão |
 | `comparacao_cnn` | CNN, CNN pequena e híbridos contra as recorrentes nos três testes (A14 a A16) | Critério de parada do TCC; pontos claros: rodadas (20, 25 e 20); barra: desvio-padrão |
-| `adulteracao` | Ransomwares detectados sem ataque e com o cabeçalho adulterado (A18) | Teste interno, limiar 0,5; média de 20 divisões; nenhum arquivo executado |
-| `testes_externos` | Acurácia balanceada no teste interno, no RanDS e nas outras fontes (A21) | Treino só no dataset original; pontos claros: as 20 divisões; barra: desvio-padrão |
+| `adulteracao` | Ransomwares detectados sem ataque e com o cabeçalho adulterado (A18) | Teste na mesma coleta, limiar 0,5; média de 20 divisões; nenhum arquivo executado |
+| `testes_externos` | Acurácia balanceada no teste na mesma coleta, no RanDS e nas outras fontes (A21) | Treino só no dataset original; pontos claros: as 20 divisões; barra: desvio-padrão |
 | `treino_ampliado` | Antes e depois de treinar com o RanDS, em dados fora do treino (A24) | Círculo vazio: só o dataset original; cheio: com o RanDS; média de 3 divisões |
 
 O notebook também resume a A14 à A17 nas seções 7 (CNN do grupo) e 8 (arquivo inteiro), com tabelas e testes, as A21, A22 e
@@ -2453,7 +3563,7 @@ representação categórica ou só de ter mais parâmetros. **Executado em 2026-
 
 **P9. Vieses de arquitetura e de origem nas redes.** Executado em 2026-12-02: ver A3.
 
-**P10. Viés de origem dos goodwares.** A exploração dos dados (`experimento/analises/exploracao_dados.ipynb`,
+**P10. Viés de origem dos goodwares.** A exploração dos dados (`analises/exploracao_dados.ipynb`,
 seção 8.2) mostrou que cerca de 60% dos goodwares são componentes do próprio Windows, com a mesma
 "marca de fábrica" (linker 14.13, que nenhum ransomware tem, além de data de compilação
 reprodutível e Control Flow Guard, raros em ransomware). O viés de 64 bits (A1) é parte disso. **Executado em 2026-11-08 (baselines, A2)
@@ -2476,7 +3586,7 @@ por família. O plano original era:
   (LockBit é 29% do total).
 - **Descartado por ora:** [MLRan](https://github.com/faithfulco/mlran). Publica hashes e features de comportamento, não os
   executáveis; obter os arquivos depende de convite do VirusShare ou de buscar hash por hash.
-- **Cuidado:** são ransomwares ativos. Não extrair; ler só os 1.024 bytes em memória, como em `experimento/analises/extrair_teste_2024.py`.
+- **Cuidado:** são ransomwares ativos. Não extrair; ler só os 1.024 bytes em memória, como em `analises/extrair_teste_2024.py`.
 
 **P13. Comparação com a CNN do grupo.** **Executado em 2026-12-04: ver A14.**
 Registrado em 2026-12-03 e atualizado após a leitura do artigo. O *Xception ColSeq*

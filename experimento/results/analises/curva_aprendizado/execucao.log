@@ -1,0 +1,116 @@
+Conjunto novo: 518 linhas, cópias removidas {'do_original': 1, 'internas': 123}, ficam 394 (124 goodwares, 270 ransomwares)
+curva1000 42 RANDOM_FOREST: 2 s
+curva1000 42 CAMPOS: 2 s
+curva1000 42 CAMPOS_SEM_ORIGEM: 2 s
+curva1000 42 RNN: 19 s, 38 épocas (melhor 23)
+curva1000 42 GRU: 14 s, 25 épocas (melhor 10)
+curva1000 42 CONV_LSTM: 19 s, 33 épocas (melhor 18)
+curva1000 42 CNN_PEQUENA: 39 s, 48 épocas (melhor 33)
+curva1000 43 RANDOM_FOREST: 3 s
+curva1000 43 CAMPOS: 2 s
+curva1000 43 CAMPOS_SEM_ORIGEM: 2 s
+curva1000 43 RNN: 27 s, 31 épocas (melhor 16)
+curva1000 43 GRU: 29 s, 24 épocas (melhor 9)
+curva1000 43 CONV_LSTM: 27 s, 31 épocas (melhor 16)
+curva1000 43 CNN_PEQUENA: 53 s, 52 épocas (melhor 37)
+curva1000 44 RANDOM_FOREST: 3 s
+curva1000 44 CAMPOS: 2 s
+curva1000 44 CAMPOS_SEM_ORIGEM: 2 s
+curva1000 44 RNN: 24 s, 26 épocas (melhor 11)
+curva1000 44 GRU: 31 s, 23 épocas (melhor 8)
+curva1000 44 CONV_LSTM: 28 s, 31 épocas (melhor 16)
+curva1000 44 CNN_PEQUENA: 45 s, 45 épocas (melhor 30)
+== CNN_PEQUENA com 1000 concluído
+curva5000 42 RANDOM_FOREST: 4 s
+curva5000 42 CAMPOS: 2 s
+curva5000 42 CAMPOS_SEM_ORIGEM: 2 s
+curva5000 42 RNN: 81 s, 41 épocas (melhor 26)
+curva5000 42 GRU: 39 s, 21 épocas (melhor 6)
+curva5000 42 CONV_LSTM: 38 s, 26 épocas (melhor 11)
+curva5000 42 CNN_PEQUENA: 49 s, 28 épocas (melhor 13)
+curva5000 43 RANDOM_FOREST: 4 s
+curva5000 43 CAMPOS: 2 s
+curva5000 43 CAMPOS_SEM_ORIGEM: 2 s
+curva5000 43 RNN: 32 s, 31 épocas (melhor 16)
+curva5000 43 GRU: 19 s, 20 épocas (melhor 5)
+curva5000 43 CONV_LSTM: 29 s, 24 épocas (melhor 9)
+curva5000 43 CNN_PEQUENA: 37 s, 23 épocas (melhor 8)
+curva5000 44 RANDOM_FOREST: 3 s
+curva5000 44 CAMPOS: 2 s
+curva5000 44 CAMPOS_SEM_ORIGEM: 2 s
+curva5000 44 RNN: 33 s, 35 épocas (melhor 20)
+curva5000 44 GRU: 19 s, 21 épocas (melhor 6)
+curva5000 44 CONV_LSTM: 29 s, 23 épocas (melhor 8)
+curva5000 44 CNN_PEQUENA: 38 s, 27 épocas (melhor 12)
+== CNN_PEQUENA com 5000 concluído
+curva15000 42 RANDOM_FOREST: 7 s
+curva15000 42 CAMPOS: 2 s
+curva15000 42 CAMPOS_SEM_ORIGEM: 2 s
+curva15000 42 RNN: 88 s, 37 épocas (melhor 22)
+curva15000 42 GRU: 44 s, 19 épocas (melhor 4)
+curva15000 42 CONV_LSTM: 75 s, 25 épocas (melhor 10)
+curva15000 42 CNN_PEQUENA: 74 s, 24 épocas (melhor 9)
+curva15000 43 RANDOM_FOREST: 7 s
+curva15000 43 CAMPOS: 2 s
+curva15000 43 CAMPOS_SEM_ORIGEM: 2 s
+curva15000 43 RNN: 84 s, 38 épocas (melhor 23)
+curva15000 43 GRU: 46 s, 22 épocas (melhor 7)
+curva15000 43 CONV_LSTM: 63 s, 25 épocas (melhor 10)
+curva15000 43 CNN_PEQUENA: 77 s, 25 épocas (melhor 10)
+curva15000 44 RANDOM_FOREST: 7 s
+curva15000 44 CAMPOS: 2 s
+curva15000 44 CAMPOS_SEM_ORIGEM: 2 s
+curva15000 44 RNN: 70 s, 33 épocas (melhor 18)
+curva15000 44 GRU: 40 s, 19 épocas (melhor 4)
+curva15000 44 CONV_LSTM: 63 s, 26 épocas (melhor 11)
+curva15000 44 CNN_PEQUENA: 62 s, 20 épocas (melhor 5)
+== CNN_PEQUENA com 15000 concluído
+curva1000 42 XCEPTION: 428 s, 22 épocas (melhor 7)
+curva1000 43 XCEPTION: 424 s, 22 épocas (melhor 7)
+curva1000 44 XCEPTION: 412 s, 23 épocas (melhor 8)
+== XCEPTION com 1000 concluído
+curva5000 42 XCEPTION: 721 s, 19 épocas (melhor 4)
+curva5000 43 XCEPTION: 655 s, 18 épocas (melhor 3)
+curva5000 44 XCEPTION: 718 s, 20 épocas (melhor 5)
+== XCEPTION com 5000 concluído
+curva15000 42 XCEPTION: 1406 s, 17 épocas (melhor 2)
+curva15000 43 XCEPTION: 1772 s, 21 épocas (melhor 6)
+curva15000 44 XCEPTION: 1697 s, 19 épocas (melhor 4)
+== XCEPTION com 15000 concluído
+
+== outras_fontes: acurácia balanceada
+treino             999    4999   14999  33922
+model                                        
+CAMPOS             0.772  0.866  0.884  0.897
+CAMPOS_SEM_ORIGEM  0.824  0.860  0.875  0.884
+CNN_PEQUENA        0.786  0.824  0.843  0.840
+CONV_LSTM          0.681  0.849  0.844  0.855
+GRU                0.729  0.808  0.820  0.861
+RANDOM_FOREST      0.696  0.782  0.821  0.838
+RNN                0.636  0.791  0.813  0.842
+XCEPTION           0.810  0.841  0.855  0.872
+
+== 2024: acurácia balanceada
+treino             999    4999   14999  33922
+model                                        
+CAMPOS             0.844  0.888  0.917  0.922
+CAMPOS_SEM_ORIGEM  0.794  0.836  0.869  0.886
+CNN_PEQUENA        0.657  0.777  0.821  0.809
+CONV_LSTM          0.660  0.820  0.884  0.888
+GRU                0.643  0.789  0.831  0.889
+RANDOM_FOREST      0.632  0.635  0.729  0.810
+RNN                0.570  0.764  0.837  0.851
+XCEPTION           0.768  0.831  0.883  0.884
+
+== rands: acurácia balanceada
+treino             999    4999   14999  33922
+model                                        
+CAMPOS             0.945  0.974  0.984  0.989
+CAMPOS_SEM_ORIGEM  0.946  0.969  0.980  0.984
+CNN_PEQUENA        0.914  0.946  0.965  0.969
+CONV_LSTM          0.886  0.943  0.967  0.974
+GRU                0.874  0.940  0.955  0.975
+RANDOM_FOREST      0.889  0.927  0.955  0.967
+RNN                0.845  0.928  0.957  0.968
+XCEPTION           0.925  0.954  0.971  0.984
+== tudo concluído

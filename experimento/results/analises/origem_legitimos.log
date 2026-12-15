@@ -1,0 +1,194 @@
+dispositivo: cuda
+origem 42-0: 15 s
+origem 42-1: 18 s
+origem 42-2: 15 s
+origem 42-3: 17 s
+origem 42-4: 14 s
+controle 42-0: 16 s
+controle 42-1: 25 s
+controle 42-2: 16 s
+controle 42-3: 19 s
+controle 42-4: 21 s
+origem 43-0: 14 s
+origem 43-1: 10 s
+origem 43-2: 14 s
+origem 43-3: 13 s
+origem 43-4: 14 s
+controle 43-0: 15 s
+controle 43-1: 11 s
+controle 43-2: 16 s
+controle 43-3: 15 s
+controle 43-4: 16 s
+origem 44-0: 9 s
+origem 44-1: 12 s
+origem 44-2: 13 s
+origem 44-3: 14 s
+origem 44-4: 10 s
+controle 44-0: 12 s
+controle 44-1: 14 s
+controle 44-2: 16 s
+controle 44-3: 18 s
+controle 44-4: 13 s
+origem 45-0: 15 s
+origem 45-1: 12 s
+origem 45-2: 12 s
+origem 45-3: 11 s
+origem 45-4: 11 s
+controle 45-0: 16 s
+controle 45-1: 15 s
+controle 45-2: 15 s
+controle 45-3: 16 s
+controle 45-4: 12 s
+origem 46-0: 14 s
+origem 46-1: 13 s
+origem 46-2: 13 s
+origem 46-3: 12 s
+origem 46-4: 10 s
+controle 46-0: 17 s
+controle 46-1: 16 s
+controle 46-2: 18 s
+controle 46-3: 12 s
+controle 46-4: 15 s
+
+Média das 25 rodadas
+                       balanced_accuracy        recall        specificity           auc       
+                                   mean    std   mean    std        mean    std   mean    std
+model        protocol                                                                        
+GRU          controle             0.847  0.099  0.769  0.221       0.925  0.045  0.915  0.058
+             origem               0.499  0.140  0.552  0.355       0.446  0.383  0.547  0.220
+LSTM         controle             0.791  0.118  0.731  0.277       0.850  0.122  0.869  0.078
+             origem               0.552  0.117  0.570  0.353       0.534  0.339  0.607  0.184
+RF_ALINHADO  controle             0.915  0.062  0.857  0.133       0.972  0.021  0.989  0.009
+             origem               0.657  0.135  0.911  0.072       0.403  0.271  0.798  0.156
+RF_BYTES     controle             0.813  0.097  0.666  0.212       0.960  0.027  0.962  0.020
+             origem               0.504  0.120  0.788  0.150       0.221  0.227  0.470  0.227
+RF_CAMPOS    controle             0.962  0.038  0.936  0.078       0.988  0.014  0.997  0.004
+             origem               0.641  0.138  0.958  0.039       0.324  0.268  0.877  0.109
+RF_CAMPOS_SO controle             0.935  0.042  0.887  0.091       0.982  0.016  0.992  0.006
+             origem               0.682  0.123  0.927  0.069       0.438  0.240  0.816  0.123
+RNN          controle             0.838  0.082  0.792  0.180       0.883  0.065  0.876  0.079
+             origem               0.544  0.123  0.522  0.390       0.567  0.410  0.569  0.191
+XGB_CAMPOS   controle             0.949  0.043  0.910  0.092       0.987  0.014  0.995  0.006
+             origem               0.764  0.138  0.942  0.063       0.586  0.252  0.895  0.101
+
+Cada arquivo conta uma vez por repetição
+                        balanced_accuracy  recall  false_positive_rate
+model        protocol                                                
+GRU          controle              0.835   0.771                0.102
+             origem                0.438   0.552                0.676
+LSTM         controle              0.776   0.729                0.178
+             origem                0.497   0.568                0.574
+RF_ALINHADO  controle              0.909   0.855                0.036
+             origem                0.655   0.910                0.600
+RF_BYTES     controle              0.807   0.664                0.049
+             origem                0.554   0.787                0.680
+RF_CAMPOS    controle              0.960   0.935                0.014
+             origem                0.685   0.958                0.587
+RF_CAMPOS_SO controle              0.930   0.885                0.025
+             origem                0.666   0.927                0.596
+RNN          controle              0.829   0.793                0.136
+             origem                0.468   0.519                0.583
+XGB_CAMPOS   controle              0.946   0.909                0.017
+             origem                0.811   0.941                0.319
+
+Legítimos acusados, por versão do linker (-1: demais)
+ linker         -1.00            6.00            8.00            10.00           14.13       
+protocol     controle origem controle origem controle origem controle origem controle origem
+model                                                                                       
+GRU             0.558  0.429    0.072  0.660    0.235  0.301    0.078  0.755    0.021  0.822
+LSTM            0.629  0.432    0.117  0.483    0.360  0.364    0.078  0.551    0.091  0.674
+RF_ALINHADO     0.400  0.774    0.051  0.643    0.036  0.494    0.049  0.376    0.000  0.630
+RF_BYTES        0.468  0.887    0.058  0.879    0.036  0.423    0.049  0.976    0.014  0.695
+RF_CAMPOS       0.197  0.677    0.002  0.740    0.007  0.940    0.024  0.555    0.001  0.437
+RF_CAMPOS_SO    0.258  0.645    0.026  0.538    0.016  0.482    0.024  0.502    0.006  0.645
+RNN             0.574  0.339    0.194  0.668    0.295  0.283    0.118  0.400    0.034  0.707
+XGB_CAMPOS      0.142  0.423    0.021  0.519    0.019  0.637    0.012  0.322    0.004  0.171
+
+Comparações
+                  bloco            metric         a        b  mean_difference  ci_low  ci_high  rounds_a_better  p_corrected  p_holm
+  C1 origem - controle balanced_accuracy       RNN                   -0.2938 -0.4853  -0.1023                1       0.0042  0.0167
+  C1 origem - controle balanced_accuracy       GRU                   -0.3478 -0.5549  -0.1406                1       0.0020  0.0104
+  C1 origem - controle balanced_accuracy  RF_BYTES                   -0.3088 -0.4841  -0.1335                1       0.0013  0.0092
+  C1 origem - controle balanced_accuracy RF_CAMPOS                   -0.3212 -0.4824  -0.1600                0       0.0004  0.0032
+C2 no protocolo origem balanced_accuracy RF_CAMPOS RF_BYTES           0.1367 -0.0906   0.3640               20       0.2263  0.6790
+C2 no protocolo origem balanced_accuracy RF_CAMPOS      RNN           0.0969 -0.1436   0.3374               18       0.4139  0.6790
+C2 no protocolo origem balanced_accuracy RF_CAMPOS      GRU           0.1421 -0.1051   0.3894               19       0.2471  0.6790
+  C1 origem - controle               auc       RNN                   -0.3073 -0.5661  -0.0485                0       0.0219  0.0439
+  C1 origem - controle               auc       GRU                   -0.3677 -0.6556  -0.0798                0       0.0145  0.0434
+  C1 origem - controle               auc  RF_BYTES                   -0.4913 -0.7789  -0.2036                0       0.0017  0.0104
+  C1 origem - controle               auc RF_CAMPOS                   -0.1200 -0.2571   0.0172                0       0.0837  0.0837
+C2 no protocolo origem               auc RF_CAMPOS RF_BYTES           0.4071  0.1716   0.6425               25       0.0016  0.0093
+C2 no protocolo origem               auc RF_CAMPOS      RNN           0.3085  0.0038   0.6131               23       0.0474  0.1896
+C2 no protocolo origem               auc RF_CAMPOS      GRU           0.3302  0.0458   0.6147               23       0.0247  0.1236
+
+Legítimos por parte
+           min  median  max
+protocol                  
+controle   25   115.0  694
+origem     25   115.0  694 
+ col_0  goodware  ransomware
+row_0                      
+14.13       680           0
+8.00        230          54
+6.00        106          29
+10.00        49          82
+2.25         12          31
+14.00        12         107
+12.10         9           0
+48.00         9           0
+Conjunto novo: 518 linhas, cópias removidas {'do_original': 1, 'internas': 123}, ficam 394 (124 goodwares, 270 ransomwares)
+
+Árvore com um só campo (acurácia balanceada)
+                        mesma_coleta          2024  ...  rands outras_fontes       
+                               mean    std   mean  ...    std          mean    std
+field                                              ...                            
+timestamp                     0.912  0.023  0.626  ...  0.012         0.645  0.010
+linker                        0.898  0.024  0.680  ...  0.009         0.392  0.073
+dll_characteristics           0.857  0.025  0.818  ...  0.001         0.546  0.001
+os_major                      0.843  0.027  0.664  ...  0.000         0.385  0.000
+subsystem_major               0.772  0.026  0.672  ...  0.000         0.379  0.000
+checksum                      0.755  0.018  0.740  ...  0.008         0.773  0.005
+dir_resource                  0.747  0.019  0.793  ...  0.000         0.657  0.000
+rich_entradas                 0.730  0.028  0.660  ...  0.001         0.740  0.001
+characteristics               0.721  0.028  0.816  ...  0.000         0.347  0.019
+entry_point                   0.720  0.027  0.501  ...  0.030         0.512  0.050
+size_of_image                 0.718  0.027  0.637  ...  0.027         0.516  0.015
+e_lfanew                      0.703  0.025  0.708  ...  0.029         0.732  0.015
+dir_exception                 0.697  0.023  0.480  ...  0.000         0.494  0.000
+tam_cab_opcional              0.690  0.022  0.395  ...  0.000         0.491  0.000
+magic                         0.690  0.022  0.398  ...  0.000         0.492  0.000
+machine                       0.689  0.022  0.398  ...  0.000         0.492  0.000
+size_of_code                  0.689  0.029  0.592  ...  0.012         0.527  0.021
+linker_major                  0.680  0.031  0.443  ...  0.007         0.518  0.072
+n_secoes                      0.657  0.032  0.624  ...  0.000         0.802  0.000
+dir_debug                     0.649  0.027  0.291  ...  0.000         0.815  0.000
+rich                          0.640  0.029  0.563  ...  0.000         0.575  0.000
+dir_load_config               0.624  0.032  0.293  ...  0.000         0.772  0.000
+image_base                    0.601  0.068  0.504  ...  0.086         0.507  0.002
+size_of_headers               0.529  0.014  0.573  ...  0.000         0.672  0.000
+secoes_incomuns               0.528  0.011  0.531  ...  0.003         0.575  0.004
+secoes_exec_e_gravavel        0.523  0.010  0.502  ...  0.001         0.558  0.001
+file_alignment                0.520  0.009  0.483  ...  0.000         0.525  0.000
+section_alignment             0.516  0.011  0.492  ...  0.000         0.498  0.000
+dir_clr                       0.515  0.012  0.492  ...  0.000         0.504  0.000
+stub_borland                  0.514  0.010  0.365  ...  0.000         0.476  0.000
+dir_security                  0.507  0.031  0.515  ...  0.060         0.506  0.025
+dir_import                    0.502  0.003  0.510  ...  0.000         0.566  0.023
+dir_bound_import              0.501  0.002  0.500  ...  0.017         0.504  0.003
+dir_export                    0.500  0.000  0.500  ...  0.000         0.500  0.000
+dir_delay_import              0.500  0.000  0.500  ...  0.000         0.500  0.000
+dir_architecture              0.500  0.000  0.500  ...  0.000         0.500  0.000
+dir_tls                       0.500  0.000  0.500  ...  0.000         0.500  0.000
+dir_globalptr                 0.500  0.000  0.500  ...  0.000         0.500  0.000
+dir_iat                       0.500  0.000  0.500  ...  0.000         0.500  0.000
+dir_reloc                     0.500  0.000  0.500  ...  0.000         0.500  0.000
+subsystem                     0.500  0.000  0.500  ...  0.000         0.500  0.000
+
+[41 rows x 8 columns]
+
+Gêmeos nos 39 campos sem data e checksum
+        twin  twin_ransomware  twin_goodware    all  without_twins
+mean  0.191            0.336          0.098  0.986          0.983
+std   0.017            0.041          0.017  0.005          0.008
+
+Saídas em results\analises\origem_legitimos

@@ -1,0 +1,4 @@
+model,true_negative,false_positive,false_negative,true_positive,recall
+RNN,348,2,4,20,0.8333333333333334
+LSTM,350,0,7,17,0.7083333333333334
+GRU,350,0,7,17,0.7083333333333334

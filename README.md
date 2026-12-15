@@ -19,13 +19,19 @@ Sim. A RNN chega a 0,941 de acurácia balanceada, sem diferença significativa p
 O melhor resultado veio de um Random Forest que recebe 41 campos interpretados do cabeçalho em vez dos bytes crus: **0,986**.
 Olhar o arquivo inteiro não acrescentou nada.
 
+Boa parte da vantagem dos campos vem só de cada um ocupar sempre a mesma posição: alinhar os bytes pela assinatura PE
+fecha a maior parte da distância nos modelos de árvores, e uma rede simples sobre os campos alcança o Random Forest.
+Neste problema, a forma de apresentar a entrada pesou mais que a arquitetura do modelo.
+
 ### 2. O resultado é confiável?
 
 Em parte. Havia 308 amostras duplicadas, que vazavam do treino para o teste e foram removidas. E cerca de 60% dos programas
 legítimos do dataset são componentes do Windows: diante de programas de outra origem, os modelos dão muitos alarmes falsos.
-Com famílias de ransomware que não apareceram no treino, todos perdem desempenho.
+Com famílias de ransomware que não apareceram no treino, todos perdem desempenho. Quando o teste traz também programas
+legítimos de origens que o treino não viu, o Random Forest com campos cai de 0,962 para 0,641, e os modelos sobre bytes
+ficam perto do acaso.
 
-![Acurácia no teste interno, com famílias nunca vistas e no conjunto de 2024](docs/figuras/comparacao_protocolos.png)
+![Acurácia na mesma coleta, com famílias nunca vistas e no conjunto de 2024](docs/figuras/comparacao_protocolos.png)
 
 ### 3. Funciona com dados de outros grupos?
 
@@ -50,7 +56,8 @@ O ganho de acrescentar arquivos diminui rápido: de 15 mil para 34 mil, é de no
 ### 5. Dá para enganar o modelo?
 
 Sim. O Windows ignora vários campos do cabeçalho; copiando-os de um programa legítimo, a detecção da GRU cai de 94% para 17%.
-Apagar esses campos da entrada anula o ataque quase sem custo. Treinar com mais dados não protege.
+Apagar esses campos da entrada anula o ataque quase sem custo, mas não um atacante que conheça essa defesa: copiando
+versões e tamanhos, a detecção do Random Forest com campos defendido cai para 69%. Treinar com mais dados não protege.
 
 ![Detecção antes e depois do ataque ao cabeçalho](docs/figuras/adulteracao.png)
 
@@ -59,8 +66,9 @@ Apagar esses campos da entrada anula o ataque quase sem custo. Treinar com mais 
 | O quê | Onde |
 |---|---|
 | Tabelas e gráficos, com as respostas em linguagem direta | [notebook de resultados](experimento/analises/resultados_TCC_ransomwares.ipynb) |
-| Registro completo das decisões e das 32 análises, com testes estatísticos e limitações | [docs/DECISOES.md](docs/DECISOES.md) |
-| Código, como rodar e índice das análises | [experimento/](experimento/README.md) |
+| Registro completo das decisões e das 50 análises, com testes estatísticos e limitações | [experimento/DECISOES.md](experimento/DECISOES.md) |
+| Código, como rodar, índice das análises e ordem de execução | [experimento/](experimento/README.md) |
+| Métricas por divisão e por rodada, configurações e logs de cada execução | [experimento/results/](experimento/results/README.md) |
 
 ## Como rodar
 
@@ -71,7 +79,8 @@ python main.py
 ```
 
 O comando treina as redes recorrentes e os modelos de referência a partir do CSV incluído no repositório. As análises com
-dados de outros grupos exigem baixar as bases (ver [experimento/data/README.md](experimento/data/README.md)).
+dados de outros grupos exigem baixar as bases (ver [experimento/data/README.md](experimento/data/README.md)). As versões
+exatas das bibliotecas e da GPU usadas estão em `experimento/ambiente/`.
 
 > **Atenção.** As bases originais contêm ransomware e outros malwares ativos. **Nenhum executável é distribuído aqui**, só
 > os primeiros bytes de cada arquivo, em forma de números. Se for baixar as bases, não extraia os arquivos fora de um

@@ -1,0 +1,82 @@
+Dataset loaded
+  samples_raw: 2157
+  goodware_raw: 1134
+  ransomware_raw: 1023
+  sequence_length: 1024
+  rows_in_duplicate_groups: 399
+  duplicate_groups: 91
+  conflicting_groups: 0
+  rows_removed: 308
+  goodware_removed: 7
+  ransomware_removed: 301
+  samples: 1849
+  goodware: 1127
+  ransomware: 722
+Device: cuda
+
+=== Seed 42 | train 1293 | val 278 | test 278 ===
+
+Training RNN (5313 parameters)
+RNN test: acc 0.8777 | f1 0.8482 | auc 0.9179 | best epoch 99
+
+Training LSTM (21057 parameters)
+LSTM test: acc 0.8993 | f1 0.8761 | auc 0.9350 | best epoch 93
+
+Training GRU (15809 parameters)
+GRU test: acc 0.8777 | f1 0.8547 | auc 0.9188 | best epoch 44
+
+=== Seed 43 | train 1293 | val 278 | test 278 ===
+
+Training RNN (5313 parameters)
+RNN test: acc 0.8633 | f1 0.8257 | auc 0.9212 | best epoch 84
+
+Training LSTM (21057 parameters)
+LSTM test: acc 0.9029 | f1 0.8732 | auc 0.9504 | best epoch 50
+
+Training GRU (15809 parameters)
+GRU test: acc 0.8777 | f1 0.8440 | auc 0.9470 | best epoch 65
+
+=== Seed 44 | train 1293 | val 278 | test 278 ===
+
+Training RNN (5313 parameters)
+RNN test: acc 0.8417 | f1 0.8018 | auc 0.9061 | best epoch 42
+
+Training LSTM (21057 parameters)
+LSTM test: acc 0.8921 | f1 0.8673 | auc 0.9236 | best epoch 74
+
+Training GRU (15809 parameters)
+GRU test: acc 0.8669 | f1 0.8326 | auc 0.9135 | best epoch 34
+
+=== Seed 45 | train 1293 | val 278 | test 278 ===
+
+Training RNN (5313 parameters)
+RNN test: acc 0.8453 | f1 0.7943 | auc 0.9022 | best epoch 41
+
+Training LSTM (21057 parameters)
+LSTM test: acc 0.8741 | f1 0.8357 | auc 0.9591 | best epoch 81
+
+Training GRU (15809 parameters)
+GRU test: acc 0.8957 | f1 0.8700 | auc 0.9505 | best epoch 100
+
+=== Seed 46 | train 1293 | val 278 | test 278 ===
+
+Training RNN (5313 parameters)
+RNN test: acc 0.8094 | f1 0.7837 | auc 0.9147 | best epoch 71
+
+Training LSTM (21057 parameters)
+LSTM test: acc 0.9029 | f1 0.8821 | auc 0.9601 | best epoch 80
+
+Training GRU (15809 parameters)
+GRU test: acc 0.8777 | f1 0.8468 | auc 0.9370 | best epoch 41
+
+Summary (mean ± std over seeds)
+           RNN: acc 0.8475 ± 0.0258 | f1 0.8107 ± 0.0260 | auc 0.9124 ± 0.0080
+          LSTM: acc 0.8942 ± 0.0121 | f1 0.8669 ± 0.0182 | auc 0.9456 ± 0.0159
+           GRU: acc 0.8791 ± 0.0104 | f1 0.8496 ± 0.0139 | auc 0.9334 ± 0.0166
+
+Saved: results\ablacoes\02_sem_embedding\model_metrics.csv
+Saved: results\ablacoes\02_sem_embedding\model_metrics.json
+Saved: results\ablacoes\02_sem_embedding\model_metrics_summary.csv
+Saved: results\ablacoes\02_sem_embedding\training_history.csv
+Saved: results\ablacoes\02_sem_embedding\run_config.json
+

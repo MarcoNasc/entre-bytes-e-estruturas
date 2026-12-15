@@ -1,0 +1,61 @@
+Conjunto novo: 518 linhas, cópias removidas {'do_original': 1, 'internas': 123}, ficam 394 (124 goodwares, 270 ransomwares)
+original: 1849 amostras, 1849 distintas nos 704 primeiros bytes
+novo: 394 amostras, 392 distintas nos 704 primeiros bytes
+seed 42 concluída
+seed 43 concluída
+seed 44 concluída
+seed 45 concluída
+seed 46 concluída
+seed 47 concluída
+seed 48 concluída
+seed 49 concluída
+seed 50 concluída
+seed 51 concluída
+seed 52 concluída
+seed 53 concluída
+seed 54 concluída
+seed 55 concluída
+seed 56 concluída
+seed 57 concluída
+seed 58 concluída
+seed 59 concluída
+seed 60 concluída
+seed 61 concluída
+     set      class    n  content_after_cut_pct  median_empty_final_steps
+original   goodware 1127                   50.2                      19.0
+original ransomware  722                   32.1                      22.0
+    novo   goodware  124                   39.5                      20.0
+    novo ransomware  270                   47.4                      20.0 
+
+                              balanced_accuracy        recall        specificity           auc        recall_fpr_5       
+                                          mean    std   mean    std        mean    std   mean    std         mean    std
+set     model         window                                                                                            
+externo GRU           704                0.829  0.047  0.866  0.083       0.792  0.108  0.922  0.032        0.665  0.124
+                      1024               0.830  0.048  0.843  0.075       0.817  0.085  0.915  0.032        0.646  0.106
+        LOGREG        704                0.788  0.029  0.787  0.035       0.789  0.042  0.880  0.019        0.535  0.064
+                      1024               0.805  0.028  0.813  0.029       0.798  0.044  0.891  0.018        0.539  0.066
+        LSTM          704                0.756  0.057  0.809  0.115       0.703  0.128  0.838  0.080        0.511  0.194
+                      1024               0.777  0.066  0.801  0.082       0.754  0.122  0.864  0.067        0.602  0.177
+        RANDOM_FOREST 704                0.867  0.020  0.900  0.016       0.835  0.046  0.936  0.012        0.671  0.064
+                      1024               0.866  0.025  0.901  0.010       0.831  0.051  0.935  0.013        0.664  0.071
+        RNN           704                0.790  0.048  0.837  0.067       0.744  0.081  0.881  0.055        0.517  0.191
+                      1024               0.797  0.042  0.842  0.090       0.753  0.105  0.882  0.041        0.521  0.100
+interno GRU           704                0.951  0.013  0.948  0.028       0.954  0.019  0.983  0.008        0.948  0.030
+                      1024               0.946  0.015  0.939  0.027       0.954  0.017  0.983  0.007        0.943  0.037
+        LOGREG        704                0.922  0.014  0.907  0.025       0.937  0.021  0.971  0.007        0.871  0.064
+                      1024               0.927  0.012  0.911  0.022       0.943  0.020  0.974  0.008        0.888  0.046
+        LSTM          704                0.941  0.012  0.939  0.029       0.943  0.029  0.976  0.011        0.913  0.046
+                      1024               0.933  0.019  0.921  0.034       0.946  0.021  0.973  0.017        0.902  0.067
+        RANDOM_FOREST 704                0.951  0.012  0.950  0.022       0.952  0.018  0.992  0.003        0.958  0.032
+                      1024               0.951  0.012  0.951  0.024       0.951  0.018  0.992  0.003        0.954  0.041
+        RNN           704                0.948  0.018  0.944  0.033       0.953  0.020  0.979  0.008        0.943  0.041
+                      1024               0.941  0.022  0.940  0.030       0.941  0.033  0.972  0.014        0.870  0.120
+
+Testes no conjunto interno (704 - 1024):
+            metric model difference  mean_difference  std_difference  ci_low  ci_high  p_corrected  p_uncorrected_t  p_wilcoxon  seeds_a_better  p_holm  significant
+balanced_accuracy   RNN 704 - 1024           0.0078          0.0203 -0.0141   0.0296       0.4670           0.1042      0.0910              13  1.0000        False
+balanced_accuracy  LSTM 704 - 1024           0.0077          0.0153 -0.0088   0.0242       0.3405           0.0367      0.0251              16  1.0000        False
+balanced_accuracy   GRU 704 - 1024           0.0046          0.0116 -0.0079   0.0171       0.4512           0.0930      0.1454              12  1.0000        False
+              auc   RNN 704 - 1024           0.0078          0.0100 -0.0030   0.0185       0.1454           0.0024      0.0023              15  0.8724        False
+              auc  LSTM 704 - 1024           0.0031          0.0141 -0.0121   0.0183       0.6741           0.3385      0.2322              13  1.0000        False
+              auc   GRU 704 - 1024          -0.0001          0.0055 -0.0059   0.0058       0.9810           0.9563      0.7285               8  1.0000        False

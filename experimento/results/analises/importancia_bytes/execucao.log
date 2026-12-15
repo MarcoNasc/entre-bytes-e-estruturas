@@ -1,0 +1,125 @@
+seed 42 concluída
+seed 43 concluída
+seed 44 concluída
+seed 45 concluída
+seed 46 concluída
+seed 47 concluída
+seed 48 concluída
+seed 49 concluída
+seed 50 concluída
+seed 51 concluída
+seed 52 concluída
+seed 53 concluída
+seed 54 concluída
+seed 55 concluída
+seed 56 concluída
+seed 57 concluída
+seed 58 concluída
+seed 59 concluída
+seed 60 concluída
+seed 61 concluída
+analises\importancia_bytes.py:149: Pandas4Warning: Starting with pandas version 4.0 all arguments of mean will be keyword-only.
+  positions = pd.DataFrame({"position": range(1024), "importance": impurity.mean(1), "importance_std": impurity.std(axis=1)})
+
+Maior diferença em relação às métricas de A6:
+                max_difference
+model                        
+GRU              1.110223e-16
+LOGREG           1.110223e-16
+LSTM             1.110223e-16
+RANDOM_FOREST    1.110223e-16
+RNN              1.110223e-16
+
+20 bytes mais importantes (impureza):
+  position  importance  importance_std    most_common_field  field_share     most_common_region
+       60      0.0152          0.0025             e_lfanew       1.0000          Cabeçalho DOS
+      186      0.0097          0.0022          Rich header       0.8356 Stub DOS e Rich header
+      190      0.0093          0.0020          Rich header       0.8356 Stub DOS e Rich header
+      306      0.0093          0.0020 versão do subsistema       0.1904     Cabeçalho opcional
+      191      0.0088          0.0020          Rich header       0.8356 Stub DOS e Rich header
+      234      0.0086          0.0023             stub DOS       0.3467 Stub DOS e Rich header
+      184      0.0081          0.0020          Rich header       0.8356 Stub DOS e Rich header
+      188      0.0080          0.0014          Rich header       0.8356 Stub DOS e Rich header
+      189      0.0078          0.0016          Rich header       0.8356 Stub DOS e Rich header
+      187      0.0076          0.0013          Rich header       0.8356 Stub DOS e Rich header
+      304      0.0076          0.0014 versão do subsistema       0.1904     Cabeçalho opcional
+      176      0.0069          0.0012          Rich header       0.8545 Stub DOS e Rich header
+      525      0.0067          0.0010  seção 1: permissões       0.1433       Tabela de seções
+      235      0.0061          0.0014             stub DOS       0.3467 Stub DOS e Rich header
+      131      0.0059          0.0010          Rich header       0.8599 Stub DOS e Rich header
+      404      0.0057          0.0010      diretório reloc       0.1433    Diretórios de dados
+      665      0.0056          0.0015       após as seções       0.3559       Tabela de seções
+      377      0.0054          0.0010   diretório resource       0.1433    Diretórios de dados
+      174      0.0054          0.0012          Rich header       0.8572 Stub DOS e Rich header
+      156      0.0054          0.0010          Rich header       0.8599 Stub DOS e Rich header
+
+Por região:
+                  region  importance  bytes_share  importance_per_byte_ratio
+          Cabeçalho DOS       0.017        0.062                      0.274
+ Stub DOS e Rich header       0.316        0.158                      2.006
+   Assinatura PE e COFF       0.053        0.023                      2.253
+     Cabeçalho opcional       0.171        0.098                      1.738
+    Diretórios de dados       0.142        0.125                      1.132
+       Tabela de seções       0.225        0.207                      1.086
+Após a tabela de seções       0.077        0.326                      0.235
+
+GRU: 8 blocos com maior queda de AUC
+ model  block  auc_drop_mean  auc_drop_std  balanced_accuracy_drop_mean  balanced_accuracy_drop_std  first_byte     most_common_region
+  GRU     19         0.0142        0.0074                       0.0294                      0.0169         304     Cabeçalho opcional
+  GRU     18         0.0131        0.0085                       0.0282                      0.0148         288     Cabeçalho opcional
+  GRU     17         0.0091        0.0063                       0.0190                      0.0157         272     Cabeçalho opcional
+  GRU     13         0.0084        0.0049                       0.0192                      0.0139         208 Stub DOS e Rich header
+  GRU     20         0.0082        0.0045                       0.0182                      0.0108         320     Cabeçalho opcional
+  GRU     15         0.0074        0.0034                       0.0141                      0.0098         240   Assinatura PE e COFF
+  GRU     12         0.0062        0.0046                       0.0182                      0.0143         192 Stub DOS e Rich header
+  GRU     11         0.0059        0.0042                       0.0169                      0.0099         176 Stub DOS e Rich header
+soma das quedas de AUC: 0.108
+
+RANDOM_FOREST: 8 blocos com maior queda de AUC
+         model  block  auc_drop_mean  auc_drop_std  balanced_accuracy_drop_mean  balanced_accuracy_drop_std  first_byte     most_common_region
+RANDOM_FOREST     14         0.0023        0.0016                       0.0054                      0.0059         224 Stub DOS e Rich header
+RANDOM_FOREST     11         0.0018        0.0023                      -0.0007                      0.0035         176 Stub DOS e Rich header
+RANDOM_FOREST     19         0.0018        0.0008                       0.0023                      0.0026         304     Cabeçalho opcional
+RANDOM_FOREST     24         0.0014        0.0007                       0.0015                      0.0020         384    Diretórios de dados
+RANDOM_FOREST     13         0.0014        0.0009                       0.0022                      0.0029         208 Stub DOS e Rich header
+RANDOM_FOREST     23         0.0010        0.0008                       0.0009                      0.0030         368    Diretórios de dados
+RANDOM_FOREST     20         0.0009        0.0006                       0.0017                      0.0020         320     Cabeçalho opcional
+RANDOM_FOREST     25         0.0008        0.0007                       0.0015                      0.0028         400    Diretórios de dados
+soma das quedas de AUC: 0.024
+
+RNN: 8 blocos com maior queda de AUC
+ model  block  auc_drop_mean  auc_drop_std  balanced_accuracy_drop_mean  balanced_accuracy_drop_std  first_byte     most_common_region
+  RNN     19         0.0268        0.0107                       0.0524                      0.0196         304     Cabeçalho opcional
+  RNN     18         0.0199        0.0082                       0.0409                      0.0177         288     Cabeçalho opcional
+  RNN     20         0.0162        0.0070                       0.0333                      0.0136         320     Cabeçalho opcional
+  RNN     17         0.0142        0.0077                       0.0316                      0.0162         272     Cabeçalho opcional
+  RNN     15         0.0104        0.0047                       0.0194                      0.0113         240   Assinatura PE e COFF
+  RNN     14         0.0092        0.0074                       0.0208                      0.0146         224 Stub DOS e Rich header
+  RNN     16         0.0091        0.0044                       0.0178                      0.0151         256     Cabeçalho opcional
+  RNN      8         0.0078        0.0057                       0.0187                      0.0103         128 Stub DOS e Rich header
+soma das quedas de AUC: 0.18
+
+Correlação de Spearman entre os modelos (queda de AUC por bloco):
+ model           GRU  RANDOM_FOREST   RNN
+model                                   
+GRU            1.00           0.68  0.84
+RANDOM_FOREST  0.68           1.00  0.74
+RNN            0.84           0.74  1.00
+
+Campos (Random Forest de A11):
+               field  auc_drop  balanced_accuracy_drop  impurity
+          timestamp    0.0022                  0.0023    0.0722
+           os_major    0.0015                  0.0025    0.0963
+       dir_resource    0.0015                  0.0097    0.0946
+dll_characteristics    0.0011                  0.0029    0.1089
+       dir_security    0.0011                  0.0049    0.0572
+           checksum    0.0010                  0.0017    0.0951
+    subsystem_major    0.0008                  0.0012    0.0597
+           e_lfanew    0.0003                 -0.0005    0.0333
+      rich_entradas    0.0003                 -0.0014    0.0486
+    characteristics    0.0002                  0.0002    0.0261
+        entry_point    0.0002                  0.0002    0.0258
+             linker    0.0002                 -0.0001    0.0527
+         image_base    0.0002                  0.0003    0.0175
+       size_of_code    0.0002                  0.0007    0.0302
+          dir_debug    0.0001                  0.0001    0.0064

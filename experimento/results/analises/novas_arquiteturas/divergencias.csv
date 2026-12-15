@@ -1,0 +1,7 @@
+model,diverged,seeds,protocol
+BIGRU,0,20,principal
+BILSTM,0,20,principal
+IRNN,0,20,principal
+TRANSFORMER,0,20,principal
+GRU,0,20,sem_blocos
+IRNN,8,20,sem_blocos

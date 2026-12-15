@@ -1,0 +1,58 @@
+Conjunto novo: 518 linhas, c�pias removidas {'do_original': 1, 'internas': 123}, ficam 394 (124 goodwares, 270 ransomwares)
+seed 42: 12 s
+seed 43: 10 s
+seed 44: 10 s
+seed 45: 10 s
+seed 46: 10 s
+seed 47: 9 s
+seed 48: 12 s
+seed 49: 10 s
+seed 50: 9 s
+seed 51: 12 s
+seed 52: 9 s
+seed 53: 9 s
+seed 54: 10 s
+seed 55: 10 s
+seed 56: 9 s
+seed 57: 11 s
+seed 58: 8 s
+seed 59: 11 s
+seed 60: 9 s
+seed 61: 10 s
+
+Acur�cia balanceada m�dia:
+                mesma_coleta   2024  rands  outras_fontes
+MLP_CAMPOS            0.980  0.934  0.829          0.687
+MLP_CAMPOS_SO         0.970  0.930  0.792          0.810
+CAMPOS                0.986  0.944  0.832          0.866
+CAMPOS_SO             0.979  0.931  0.825          0.882
+GRU                   0.946  0.830  0.717          0.766
+
+Compara��es:
+      conjunto             a         b  diferenca  ic95_low  ic95_high      p  p_holm
+ mesma_coleta    MLP_CAMPOS    CAMPOS    -0.0068   -0.0202     0.0065 0.2989  0.4371
+ mesma_coleta MLP_CAMPOS_SO CAMPOS_SO    -0.0088   -0.0232     0.0057 0.2185  0.4371
+ mesma_coleta    MLP_CAMPOS       GRU     0.0334    0.0169     0.0499 0.0004  0.0013
+         2024    MLP_CAMPOS    CAMPOS    -0.0099   -0.0479     0.0220 0.5780  1.0000
+         2024 MLP_CAMPOS_SO CAMPOS_SO    -0.0007   -0.0337     0.0263 0.9880  1.0000
+         2024    MLP_CAMPOS       GRU     0.1043    0.0608     0.1467 0.0005  0.0015
+        rands    MLP_CAMPOS    CAMPOS    -0.0024   -0.0262     0.0154 0.9400  0.9400
+        rands MLP_CAMPOS_SO CAMPOS_SO    -0.0335   -0.0656     0.0040 0.0980  0.1960
+        rands    MLP_CAMPOS       GRU     0.1123    0.0584     0.1491 0.0005  0.0015
+outras_fontes    MLP_CAMPOS    CAMPOS    -0.1790   -0.2023    -0.1545 0.0005  0.0015
+outras_fontes MLP_CAMPOS_SO CAMPOS_SO    -0.0725   -0.0918    -0.0544 0.0005  0.0015
+outras_fontes    MLP_CAMPOS       GRU    -0.0793   -0.1117    -0.0461 0.0005  0.0015
+
+Configura��es escolhidas:
+ modelo         config
+MLP_CAMPOS     0          4
+               1          2
+               2         12
+               3          2
+MLP_CAMPOS_SO  0          2
+               1          1
+               2         12
+               3          5
+dtype: int64
+
+Sa�das em results\analises\mlp_campos

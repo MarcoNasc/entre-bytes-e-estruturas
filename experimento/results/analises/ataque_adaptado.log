@@ -1,0 +1,53 @@
+Conjunto novo: 518 linhas, c�pias removidas {'do_original': 1, 'internas': 123}, ficam 394 (124 goodwares, 270 ransomwares)
+   grupo  bytes_mediana  bytes_max  arquivos_com_conteudo
+tamanhos           12.0         12                  1.000
+ versoes            8.0          8                  0.999
+   folga          336.0        528                  0.072
+seed 42: 32 s
+seed 43: 28 s
+seed 44: 24 s
+seed 45: 25 s
+seed 46: 25 s
+seed 47: 23 s
+seed 48: 23 s
+seed 49: 23 s
+seed 50: 25 s
+seed 51: 25 s
+seed 52: 25 s
+seed 53: 24 s
+seed 54: 24 s
+seed 55: 25 s
+seed 56: 24 s
+seed 57: 24 s
+seed 58: 23 s
+seed 59: 22 s
+seed 60: 23 s
+seed 61: 23 s
+
+Recall depois do ataque (m�dia de 20 seeds):
+ model                          RF_BYTES  ...  RF_CAMPOS_DEFESA
+set     group    attack                  ...                  
+externo folga    copiar           0.905  ...             0.962
+                 zerar            0.906  ...             0.962
+        nenhum   nenhum           0.901  ...             0.962
+        tamanhos copiar           0.901  ...             0.965
+                 zerar            0.901  ...             0.973
+        tudo     copiar           0.889  ...             0.766
+                 melhor_de_20     0.866  ...             0.609
+                 zerar            0.902  ...             0.948
+        versoes  copiar           0.888  ...             0.777
+                 zerar            0.898  ...             0.936
+interno folga    copiar           0.956  ...             0.987
+                 zerar            0.956  ...             0.987
+        nenhum   nenhum           0.951  ...             0.987
+        tamanhos copiar           0.950  ...             0.988
+                 zerar            0.950  ...             0.986
+        tudo     copiar           0.945  ...             0.864
+                 melhor_de_20     0.937  ...             0.690
+                 zerar            0.953  ...             0.980
+        versoes  copiar           0.946  ...             0.903
+                 zerar            0.951  ...             0.983
+
+[20 rows x 4 columns]
+
+Sa�das em results\analises\ataque_adaptado

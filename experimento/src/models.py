@@ -199,6 +199,40 @@ class TransformerByteClassifier(RecurrentByteClassifier):
         return self.encoder(x)
 
 
+class FieldSequenceClassifier(nn.Module):
+    """Rede recorrente sobre os campos interpretados do cabeçalho (A44).
+
+    Cada campo vira um passo da sequência: o valor (já normalizado) multiplica um vetor próprio do campo e
+    soma um viés próprio, como o "tokenizador" de colunas do FT-Transformer (Gorishniy et al., 2021). O
+    vetor e o viés identificam o campo, então a ordem dos passos é a única informação de sequência.
+    O resto é igual às redes sobre bytes: camada recorrente, média dos passos (D4) e camada linear.
+
+    Fluxo de um lote x com forma (B, F), F = número de campos:
+
+        campos --valor * W_f + b_f--> (B, F, d) --encoder--> (B, F, h) --média--> (B, h) --linear--> logit
+    """
+
+    def __init__(self, cell="gru", n_fields=41, field_dim=16, hidden_size=64, num_layers=1, dropout=0.0):
+        super().__init__()
+        if cell not in ("rnn", "lstm", "gru"):
+            raise ValueError("cell must be 'rnn', 'lstm' or 'gru'")
+        self.scale = nn.Parameter(torch.empty(n_fields, field_dim))
+        self.shift = nn.Parameter(torch.zeros(n_fields, field_dim))
+        nn.init.normal_(self.scale, std=1.0 / field_dim ** 0.5)
+        nn.init.normal_(self.shift, std=0.02)
+        options = {"nonlinearity": "relu"} if cell == "irnn" else {}
+        self.encoder = RECURRENT_CELLS[cell](
+            input_size=field_dim, hidden_size=hidden_size, num_layers=num_layers, batch_first=True,
+            dropout=dropout if num_layers > 1 else 0.0, **options)
+        self.dropout = nn.Dropout(dropout)
+        self.classifier = nn.Linear(hidden_size, 1)
+
+    def forward(self, x):
+        tokens = x.unsqueeze(-1) * self.scale + self.shift  # (B, F, d)
+        outputs, _ = self.encoder(tokens)
+        return self.classifier(self.dropout(outputs.mean(dim=1))).squeeze(1)
+
+
 def build_model(model_name, seq_bytes=1024, **kwargs):
     """seq_bytes só é usado pelo Transformer, que precisa saber quantas posições existem.
     A Xception tem arquitetura fixa e ignora as demais opções."""

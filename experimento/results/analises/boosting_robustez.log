@@ -1,0 +1,182 @@
+Conjunto novo: 518 linhas, c�pias removidas {'do_original': 1, 'internas': 123}, ficam 394 (124 goodwares, 270 ransomwares)
+seed 42: previs�es em 24 s
+seed 43: previs�es em 17 s
+seed 44: previs�es em 17 s
+seed 45: previs�es em 17 s
+seed 46: previs�es em 16 s
+seed 47: previs�es em 15 s
+seed 48: previs�es em 15 s
+seed 49: previs�es em 15 s
+seed 50: previs�es em 15 s
+seed 51: previs�es em 17 s
+seed 52: previs�es em 16 s
+seed 53: previs�es em 17 s
+seed 54: previs�es em 17 s
+seed 55: previs�es em 17 s
+seed 56: previs�es em 14 s
+seed 57: previs�es em 15 s
+seed 58: previs�es em 16 s
+seed 59: previs�es em 15 s
+seed 60: previs�es em 16 s
+seed 61: previs�es em 16 s
+Diferen�a m�xima para a A33 na mesma coleta: 2.22e-16
+seed 42: adultera��o conclu�da
+seed 43: adultera��o conclu�da
+seed 44: adultera��o conclu�da
+seed 45: adultera��o conclu�da
+seed 46: adultera��o conclu�da
+seed 47: adultera��o conclu�da
+seed 48: adultera��o conclu�da
+seed 49: adultera��o conclu�da
+seed 50: adultera��o conclu�da
+seed 51: adultera��o conclu�da
+seed 52: adultera��o conclu�da
+seed 53: adultera��o conclu�da
+seed 54: adultera��o conclu�da
+seed 55: adultera��o conclu�da
+seed 56: adultera��o conclu�da
+seed 57: adultera��o conclu�da
+seed 58: adultera��o conclu�da
+seed 59: adultera��o conclu�da
+seed 60: adultera��o conclu�da
+seed 61: adultera��o conclu�da
+
+Mesma coleta, acur�cia balanceada:
+                 mean    std
+model                      
+CAMPOS         0.986  0.005
+GRU            0.946  0.015
+HIST_GB        0.964  0.013
+KNN_1          0.959  0.012
+KNN_5          0.943  0.015
+RANDOM_FOREST  0.951  0.012
+XGBOOST        0.963  0.010
+XGB_CAMPOS     0.985  0.008
+
+Campos na mesma coleta (Nadeau e Bengio, Holm):
+          a       b  mean_difference  ci_low  ci_high  p_corrected  seeds_a_better  p_holm
+XGB_CAMPOS  CAMPOS          -0.0016 -0.0082   0.0050       0.6242               6  0.6242
+XGB_CAMPOS XGBOOST           0.0215  0.0082   0.0348       0.0031              18  0.0062
+
+Bootstrap nos conjuntos fixos:
+           set                    item   value  ci_low  ci_high  p_bootstrap  p_holm
+         2024                 HIST_GB  0.8870  0.8527   0.9177          NaN     NaN
+         2024                 XGBOOST  0.8882  0.8509   0.9209          NaN     NaN
+         2024                   KNN_1  0.8765  0.8333   0.9185          NaN     NaN
+         2024                   KNN_5  0.8607  0.8182   0.8991          NaN     NaN
+         2024           RANDOM_FOREST  0.8659  0.8135   0.9114          NaN     NaN
+         2024                  CAMPOS  0.9444  0.9186   0.9676          NaN     NaN
+         2024              XGB_CAMPOS  0.9086  0.8722   0.9400          NaN     NaN
+         2024                     GRU  0.8301  0.7890   0.8672          NaN     NaN
+         2024 HIST_GB - RANDOM_FOREST  0.0211 -0.0062   0.0583       0.1520  0.4850
+         2024           HIST_GB - GRU  0.0569  0.0323   0.0848       0.0005  0.0055
+         2024 XGBOOST - RANDOM_FOREST  0.0223 -0.0034   0.0583       0.0970  0.4850
+         2024           XGBOOST - GRU  0.0581  0.0366   0.0820       0.0005  0.0055
+         2024   KNN_1 - RANDOM_FOREST  0.0106 -0.0280   0.0507       0.5540  1.0000
+         2024             KNN_1 - GRU  0.0464 -0.0026   0.0910       0.0640  0.3840
+         2024   KNN_5 - RANDOM_FOREST -0.0051 -0.0390   0.0353       0.7680  1.0000
+         2024             KNN_5 - GRU  0.0306  0.0032   0.0578       0.0310  0.2170
+         2024     XGB_CAMPOS - CAMPOS -0.0357 -0.0656  -0.0099       0.0005  0.0055
+         2024    XGB_CAMPOS - XGBOOST  0.0204 -0.0047   0.0472       0.1060  0.4850
+         2024        CAMPOS - XGBOOST  0.0562  0.0245   0.0897       0.0005  0.0055
+        rands                 HIST_GB  0.7203  0.6514   0.7571          NaN     NaN
+        rands                 XGBOOST  0.7171  0.6477   0.7607          NaN     NaN
+        rands                   KNN_1  0.6877  0.6614   0.7088          NaN     NaN
+        rands                   KNN_5  0.6891  0.6597   0.7134          NaN     NaN
+        rands           RANDOM_FOREST  0.6631  0.5877   0.7180          NaN     NaN
+        rands                  CAMPOS  0.8316  0.7836   0.8464          NaN     NaN
+        rands              XGB_CAMPOS  0.8449  0.7593   0.8758          NaN     NaN
+        rands                     GRU  0.7169  0.6946   0.7379          NaN     NaN
+        rands HIST_GB - RANDOM_FOREST  0.0571  0.0165   0.0753       0.0005  0.0055
+        rands           HIST_GB - GRU  0.0034 -0.0640   0.0487       0.8680  1.0000
+        rands XGBOOST - RANDOM_FOREST  0.0540  0.0285   0.0646       0.0005  0.0055
+        rands           XGBOOST - GRU  0.0002 -0.0692   0.0505       0.9260  1.0000
+        rands   KNN_1 - RANDOM_FOREST  0.0245 -0.0257   0.0874       0.6680  1.0000
+        rands             KNN_1 - GRU -0.0292 -0.0521  -0.0057       0.0220  0.1540
+        rands   KNN_5 - RANDOM_FOREST  0.0260 -0.0198   0.0797       0.5310  1.0000
+        rands             KNN_5 - GRU -0.0278 -0.0570   0.0041       0.0710  0.4260
+        rands     XGB_CAMPOS - CAMPOS  0.0133 -0.0300   0.0338       0.4590  1.0000
+        rands    XGB_CAMPOS - XGBOOST  0.1278  0.0357   0.1749       0.0110  0.0880
+        rands        CAMPOS - XGBOOST  0.1144  0.0551   0.1720       0.0005  0.0055
+outras_fontes                 HIST_GB  0.8204  0.8069   0.8327          NaN     NaN
+outras_fontes                 XGBOOST  0.8143  0.8008   0.8271          NaN     NaN
+outras_fontes                   KNN_1  0.8250  0.8105   0.8392          NaN     NaN
+outras_fontes                   KNN_5  0.8304  0.8156   0.8438          NaN     NaN
+outras_fontes           RANDOM_FOREST  0.8133  0.7977   0.8283          NaN     NaN
+outras_fontes                  CAMPOS  0.8658  0.8526   0.8787          NaN     NaN
+outras_fontes              XGB_CAMPOS  0.8087  0.7959   0.8226          NaN     NaN
+outras_fontes                     GRU  0.7660  0.7552   0.7760          NaN     NaN
+outras_fontes HIST_GB - RANDOM_FOREST  0.0071 -0.0020   0.0162       0.1050  0.3150
+outras_fontes           HIST_GB - GRU  0.0544  0.0424   0.0667       0.0005  0.0055
+outras_fontes XGBOOST - RANDOM_FOREST  0.0010 -0.0080   0.0109       0.8090  0.9080
+outras_fontes           XGBOOST - GRU  0.0483  0.0363   0.0603       0.0005  0.0055
+outras_fontes   KNN_1 - RANDOM_FOREST  0.0117  0.0006   0.0235       0.0400  0.1600
+outras_fontes             KNN_1 - GRU  0.0590  0.0458   0.0724       0.0005  0.0055
+outras_fontes   KNN_5 - RANDOM_FOREST  0.0171  0.0071   0.0268       0.0005  0.0055
+outras_fontes             KNN_5 - GRU  0.0644  0.0508   0.0768       0.0005  0.0055
+outras_fontes     XGB_CAMPOS - CAMPOS -0.0571 -0.0659  -0.0479       0.0005  0.0055
+outras_fontes    XGB_CAMPOS - XGBOOST -0.0056 -0.0199   0.0086       0.4540  0.9080
+outras_fontes        CAMPOS - XGBOOST  0.0515  0.0386   0.0646       0.0005  0.0055
+
+Adultera��o (todos os campos edit�veis):
+                                    recall        evasion       
+                                     mean    std    mean    std
+set     attack       model                                     
+externo copiar       CAMPOS         0.933  0.015   0.063  0.016
+                     GRU            0.580  0.179   0.370  0.181
+                     HIST_GB        0.835  0.033   0.124  0.027
+                     RANDOM_FOREST  0.703  0.040   0.227  0.048
+                     RNN            0.756  0.110   0.141  0.073
+                     XGBOOST        0.768  0.043   0.190  0.050
+                     XGB_CAMPOS     0.866  0.038   0.102  0.039
+        melhor_de_20 CAMPOS         0.790  0.070   0.206  0.071
+                     GRU            0.181  0.134   0.791  0.152
+                     HIST_GB        0.656  0.074   0.301  0.071
+                     RANDOM_FOREST  0.498  0.049   0.447  0.057
+                     RNN            0.499  0.169   0.418  0.159
+                     XGBOOST        0.541  0.062   0.421  0.068
+                     XGB_CAMPOS     0.683  0.085   0.285  0.091
+        nenhum       CAMPOS         0.995  0.003   0.000  0.000
+                     GRU            0.843  0.075   0.000  0.000
+                     HIST_GB        0.936  0.018   0.000  0.000
+                     RANDOM_FOREST  0.901  0.010   0.000  0.000
+                     RNN            0.842  0.090   0.000  0.000
+                     XGBOOST        0.934  0.016   0.000  0.000
+                     XGB_CAMPOS     0.955  0.017   0.000  0.000
+        zerar        CAMPOS         0.996  0.009   0.004  0.009
+                     GRU            0.939  0.079   0.050  0.076
+                     HIST_GB        0.971  0.033   0.019  0.026
+                     RANDOM_FOREST  0.999  0.004   0.000  0.001
+                     RNN            0.987  0.027   0.003  0.010
+                     XGBOOST        0.978  0.024   0.016  0.023
+                     XGB_CAMPOS     0.927  0.041   0.047  0.038
+interno copiar       CAMPOS         0.955  0.022   0.035  0.019
+                     GRU            0.610  0.147   0.365  0.148
+                     HIST_GB        0.896  0.041   0.082  0.037
+                     RANDOM_FOREST  0.817  0.036   0.144  0.031
+                     RNN            0.821  0.081   0.139  0.070
+                     XGBOOST        0.844  0.043   0.134  0.044
+                     XGB_CAMPOS     0.833  0.059   0.153  0.058
+        melhor_de_20 CAMPOS         0.826  0.070   0.163  0.070
+                     GRU            0.167  0.099   0.822  0.104
+                     HIST_GB        0.743  0.049   0.235  0.049
+                     RANDOM_FOREST  0.625  0.065   0.342  0.071
+                     RNN            0.533  0.179   0.434  0.185
+                     XGBOOST        0.573  0.065   0.407  0.068
+                     XGB_CAMPOS     0.623  0.104   0.365  0.105
+        nenhum       CAMPOS         0.987  0.012   0.000  0.000
+                     GRU            0.939  0.027   0.000  0.000
+                     HIST_GB        0.970  0.016   0.000  0.000
+                     RANDOM_FOREST  0.951  0.024   0.000  0.000
+                     RNN            0.940  0.030   0.000  0.000
+                     XGBOOST        0.968  0.012   0.000  0.000
+                     XGB_CAMPOS     0.982  0.014   0.000  0.000
+        zerar        CAMPOS         0.986  0.018   0.008  0.014
+                     GRU            0.967  0.051   0.022  0.040
+                     HIST_GB        0.996  0.006   0.001  0.003
+                     RANDOM_FOREST  0.999  0.004   0.000  0.000
+                     RNN            0.989  0.027   0.007  0.021
+                     XGBOOST        0.994  0.009   0.001  0.003
+                     XGB_CAMPOS     0.888  0.063   0.104  0.059
+
+Sa�das em results\analises\boosting_robustez

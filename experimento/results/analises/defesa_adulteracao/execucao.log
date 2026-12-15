@@ -1,0 +1,50 @@
+Conjunto novo: 518 linhas, cópias removidas {'do_original': 1, 'internas': 123}, ficam 394 (124 goodwares, 270 ransomwares)
+seed 42 concluída
+seed 43 concluída
+seed 44 concluída
+seed 45 concluída
+seed 46 concluída
+seed 47 concluída
+seed 48 concluída
+seed 49 concluída
+seed 50 concluída
+seed 51 concluída
+seed 52 concluída
+seed 53 concluída
+seed 54 concluída
+seed 55 concluída
+seed 56 concluída
+seed 57 concluída
+seed 58 concluída
+seed 59 concluída
+seed 60 concluída
+seed 61 concluída
+                                  balanced_accuracy  recall  specificity    auc  recall_fp_1  fpr_at_1
+set     model         condition                                                                       
+externo CAMPOS        com_campos              0.944   0.995        0.894  0.994        0.960     0.086
+                      sem_campos              0.918   0.962        0.874  0.986        0.897     0.067
+        GRU           com_campos              0.827   0.854        0.799  0.914        0.591     0.062
+                      sem_campos              0.841   0.928        0.754  0.936        0.681     0.065
+        RANDOM_FOREST com_campos              0.866   0.901        0.831  0.935        0.519     0.030
+                      sem_campos              0.867   0.885        0.850  0.941        0.660     0.044
+        RNN           com_campos              0.807   0.842        0.772  0.887        0.367     0.030
+                      sem_campos              0.802   0.871        0.734  0.896        0.573     0.079
+interno CAMPOS        com_campos              0.986   0.987        0.986  0.999        0.979     0.011
+                      sem_campos              0.985   0.987        0.983  0.999        0.969     0.011
+        GRU           com_campos              0.946   0.940        0.953  0.984        0.772     0.016
+                      sem_campos              0.964   0.968        0.961  0.991        0.763     0.012
+        RANDOM_FOREST com_campos              0.951   0.951        0.951  0.992        0.802     0.007
+                      sem_campos              0.958   0.961        0.954  0.993        0.840     0.013
+        RNN           com_campos              0.940   0.935        0.945  0.973        0.486     0.010
+                      sem_campos              0.950   0.950        0.951  0.982        0.669     0.013
+           metric         model  mean_difference  ci_low  ci_high  p_holm
+balanced_accuracy RANDOM_FOREST           0.0065 -0.0030   0.0159  1.0000
+balanced_accuracy        CAMPOS          -0.0016 -0.0090   0.0058  1.0000
+balanced_accuracy           RNN           0.0107 -0.0113   0.0326  1.0000
+balanced_accuracy           GRU           0.0181 -0.0003   0.0366  0.4303
+              auc RANDOM_FOREST           0.0012 -0.0007   0.0031  1.0000
+              auc        CAMPOS          -0.0005 -0.0013   0.0004  1.0000
+              auc           RNN           0.0092 -0.0067   0.0250  1.0000
+              auc           GRU           0.0070 -0.0011   0.0151  0.5965
+
+Saídas em results\analises\defesa_adulteracao

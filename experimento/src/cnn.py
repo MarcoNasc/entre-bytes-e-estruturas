@@ -150,3 +150,43 @@ class SmallColSeqCNN(nn.Module):
     def forward(self, x):
         image = self.colors[x].permute(0, 2, 1).reshape(-1, 3, IMAGE_SIDE, IMAGE_SIDE)
         return self.classifier(self.features(image).mean(dim=(2, 3))).squeeze(1)
+
+
+class GridCNN(nn.Module):
+    """A mesma CNN pequena em duas disposições dos bytes, para separar "imagem" de "convolução" (A46).
+
+    layout "2d": igual à SmallColSeqCNN, mas com length/32 linhas (32 x 32 para 1.024 bytes; 40 x 32 para os
+                 1.280 bytes alinhados): convoluções 3 x 3 e max pooling 2 x 2.
+    layout "1d": os mesmos bytes como uma sequência de comprimento length: convoluções de 9 bytes e max pooling
+                 de 4 (o mesmo número de pesos por filtro, e a mesma redução de 16 vezes nas posições).
+    As duas usam as mesmas cores por byte, os mesmos canais, a mesma média final e o mesmo número de parâmetros.
+    """
+
+    CHANNELS = SmallColSeqCNN.CHANNELS
+
+    def __init__(self, layout="2d", length=1024):
+        super().__init__()
+        if layout not in ("2d", "1d"):
+            raise ValueError("layout must be '2d' or '1d'")
+        if length % IMAGE_SIDE:
+            raise ValueError(f"length must be a multiple of {IMAGE_SIDE}")
+        self.layout, self.length = layout, length
+        self.register_buffer("colors", torch.tensor(spectral_table(), dtype=torch.float32))
+        conv, norm, pool = ((nn.Conv2d, nn.BatchNorm2d, nn.MaxPool2d) if layout == "2d"
+                            else (nn.Conv1d, nn.BatchNorm1d, nn.MaxPool1d))
+        kernel, padding, pooling = (3, 1, 2) if layout == "2d" else (9, 4, 4)
+        layers, inputs = [], 3
+        for i, outputs in enumerate(self.CHANNELS):
+            layers += [conv(inputs, outputs, kernel, padding=padding, bias=False), norm(outputs), nn.ReLU()]
+            if i in (1, 3):
+                layers.append(pool(pooling))
+            inputs = outputs
+        self.features = nn.Sequential(*layers)
+        self.classifier = nn.Linear(inputs, 1)
+
+    def forward(self, x):
+        colors = self.colors[x].permute(0, 2, 1)  # (B, 3, L)
+        if self.layout == "2d":
+            colors = colors.reshape(-1, 3, self.length // IMAGE_SIDE, IMAGE_SIDE)
+            return self.classifier(self.features(colors).mean(dim=(2, 3))).squeeze(1)
+        return self.classifier(self.features(colors).mean(dim=2)).squeeze(1)

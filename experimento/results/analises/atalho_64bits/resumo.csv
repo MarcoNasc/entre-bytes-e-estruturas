@@ -1,0 +1,14 @@
+,,,n,n,n_ransomware,n_ransomware,balanced_accuracy,balanced_accuracy,f1,f1,auc,auc
+,,,mean,std,mean,std,mean,std,mean,std,mean,std
+test,model,subset,,,,,,,,,,
+T0_referencia,LOGREG,todos,278.0,0.0,109.0,0.0,0.925,0.018,0.907,0.021,0.972,0.01
+T0_referencia,RANDOM_FOREST,todos,278.0,0.0,109.0,0.0,0.947,0.016,0.934,0.017,0.991,0.004
+T1_so_arquitetura,LOGREG_1_VAR,todos,278.0,0.0,109.0,0.0,0.685,0.012,0.668,0.008,0.685,0.012
+T2_por_arquitetura,LOGREG,32_bits,203.2,6.834,104.2,1.789,0.911,0.023,0.914,0.023,0.962,0.015
+T2_por_arquitetura,LOGREG,64_bits,74.8,6.834,4.8,1.789,0.914,0.067,0.775,0.158,0.981,0.025
+T2_por_arquitetura,RANDOM_FOREST,32_bits,203.2,6.834,104.2,1.789,0.939,0.015,0.941,0.014,0.989,0.003
+T2_por_arquitetura,RANDOM_FOREST,64_bits,74.8,6.834,4.8,1.789,0.858,0.095,0.773,0.166,0.974,0.027
+T3_so_32_bits,LOGREG,32_bits,203.2,6.834,104.2,1.789,0.92,0.024,0.924,0.023,0.97,0.015
+T3_so_32_bits,RANDOM_FOREST,32_bits,203.2,6.834,104.2,1.789,0.934,0.012,0.937,0.011,0.988,0.003
+T4_campos_zerados,LOGREG,todos,278.0,0.0,109.0,0.0,0.922,0.021,0.904,0.025,0.975,0.009
+T4_campos_zerados,RANDOM_FOREST,todos,278.0,0.0,109.0,0.0,0.945,0.017,0.932,0.018,0.992,0.003

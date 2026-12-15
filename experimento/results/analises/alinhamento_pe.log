@@ -1,0 +1,56 @@
+Conjunto novo: 518 linhas, c�pias removidas {'do_original': 1, 'internas': 123}, ficam 394 (124 goodwares, 270 ransomwares)
+seed 42: 7 s
+seed 43: 6 s
+seed 44: 5 s
+seed 45: 7 s
+seed 46: 8 s
+seed 47: 11 s
+seed 48: 11 s
+seed 49: 6 s
+seed 50: 6 s
+seed 51: 6 s
+seed 52: 6 s
+seed 53: 7 s
+seed 54: 6 s
+seed 55: 6 s
+seed 56: 6 s
+seed 57: 6 s
+seed 58: 7 s
+seed 59: 7 s
+seed 60: 7 s
+seed 61: 7 s
+
+Acur�cia balanceada m�dia:
+               mesma_coleta   2024  rands  outras_fontes
+RF_ALINHADO          0.976  0.905  0.798          0.875
+XGB_ALINHADO         0.981  0.911  0.887          0.833
+RF_SO_PE             0.982  0.901  0.827          0.877
+XGB_SO_PE            0.985  0.915  0.902          0.826
+RF_BYTES             0.951  0.866  0.663          0.813
+XGB_BYTES            0.963  0.888  0.717          0.814
+RF_CAMPOS            0.986  0.944  0.832          0.866
+
+Compara��es:
+      conjunto            a         b  diferenca  ic95_low  ic95_high      p  p_holm
+ mesma_coleta  RF_ALINHADO  RF_BYTES     0.0245    0.0142     0.0347 0.0001  0.0004
+ mesma_coleta XGB_ALINHADO XGB_BYTES     0.0180    0.0090     0.0269 0.0005  0.0014
+ mesma_coleta     RF_SO_PE  RF_BYTES     0.0308    0.0170     0.0446 0.0002  0.0007
+ mesma_coleta    XGB_SO_PE XGB_BYTES     0.0215    0.0101     0.0330 0.0009  0.0018
+ mesma_coleta  RF_ALINHADO RF_CAMPOS    -0.0110   -0.0204    -0.0015 0.0251  0.0251
+         2024  RF_ALINHADO  RF_BYTES     0.0391    0.0043     0.0830 0.0220  0.0880
+         2024 XGB_ALINHADO XGB_BYTES     0.0231   -0.0179     0.0562 0.2380  0.6630
+         2024     RF_SO_PE  RF_BYTES     0.0348   -0.0229     0.0958 0.2210  0.6630
+         2024    XGB_SO_PE XGB_BYTES     0.0265   -0.0246     0.0629 0.2330  0.6630
+         2024  RF_ALINHADO RF_CAMPOS    -0.0394   -0.0689    -0.0114 0.0030  0.0150
+        rands  RF_ALINHADO  RF_BYTES     0.1353    0.0704     0.2100 0.0005  0.0025
+        rands XGB_ALINHADO XGB_BYTES     0.1696    0.1057     0.2327 0.0005  0.0025
+        rands     RF_SO_PE  RF_BYTES     0.1638    0.0939     0.2393 0.0005  0.0025
+        rands    XGB_SO_PE XGB_BYTES     0.1847    0.1177     0.2479 0.0005  0.0025
+        rands  RF_ALINHADO RF_CAMPOS    -0.0332   -0.0459    -0.0078 0.0190  0.0190
+outras_fontes  RF_ALINHADO  RF_BYTES     0.0621    0.0486     0.0758 0.0005  0.0025
+outras_fontes XGB_ALINHADO XGB_BYTES     0.0184   -0.0020     0.0374 0.0850  0.2550
+outras_fontes     RF_SO_PE  RF_BYTES     0.0637    0.0480     0.0809 0.0005  0.0025
+outras_fontes    XGB_SO_PE XGB_BYTES     0.0119   -0.0099     0.0324 0.2700  0.3100
+outras_fontes  RF_ALINHADO RF_CAMPOS     0.0096   -0.0031     0.0224 0.1550  0.3100
+
+Sa�das em results\analises\alinhamento_pe

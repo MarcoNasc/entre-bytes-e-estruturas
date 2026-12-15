@@ -1,0 +1,86 @@
+Conjunto novo: 518 linhas, c�pias removidas {'do_original': 1, 'internas': 123}, ficam 394 (124 goodwares, 270 ransomwares)
+seed 42: 226 s
+seed 43: 220 s
+seed 44: 215 s
+seed 45: 215 s
+seed 46: 216 s
+seed 47: 210 s
+seed 48: 215 s
+seed 49: 239 s
+seed 50: 265 s
+seed 51: 208 s
+seed 52: 206 s
+seed 53: 216 s
+seed 54: 195 s
+seed 55: 160 s
+seed 56: 171 s
+seed 57: 164 s
+seed 58: 159 s
+seed 59: 166 s
+seed 60: 171 s
+seed 61: 174 s
+
+Acur�cia balanceada m�dia:
+                    mesma_coleta   2024  rands  outras_fontes
+campos_XGB_REG            0.985  0.912  0.856          0.824
+campos_HGB_REG            0.984  0.910  0.802          0.811
+campos_RF_REG             0.984  0.938  0.835          0.860
+bytes_XGB_REG             0.961  0.898  0.717          0.820
+bytes_HGB_REG             0.964  0.889  0.716          0.820
+bytes_RF_REG              0.953  0.857  0.670          0.808
+campos_XGB_PADRAO         0.985  0.909  0.845          0.809
+campos_RF_PADRAO          0.986  0.944  0.832          0.866
+
+Compara��es (pontos = x100):
+      conjunto representacao       a          b  diferenca  ic95_low  ic95_high      p  p_holm
+ mesma_coleta        campos XGB_REG     RF_REG     0.0005   -0.0066     0.0076 0.8850  1.0000
+ mesma_coleta        campos HGB_REG     RF_REG    -0.0000   -0.0089     0.0088 0.9916  1.0000
+ mesma_coleta        campos XGB_REG XGB_PADRAO    -0.0000   -0.0055     0.0054 0.9955  1.0000
+ mesma_coleta        campos  RF_REG  RF_PADRAO    -0.0021   -0.0068     0.0026 0.3682  1.0000
+ mesma_coleta         bytes XGB_REG     RF_REG     0.0079   -0.0054     0.0213 0.2297  1.0000
+ mesma_coleta         bytes HGB_REG     RF_REG     0.0104   -0.0005     0.0213 0.0609  0.3651
+         2024        campos XGB_REG     RF_REG    -0.0259   -0.0666     0.0018 0.0760  0.3040
+         2024        campos HGB_REG     RF_REG    -0.0270   -0.0714     0.0047 0.1090  0.3270
+         2024        campos XGB_REG XGB_PADRAO     0.0030   -0.0158     0.0193 0.6920  0.6920
+         2024        campos  RF_REG  RF_PADRAO    -0.0069   -0.0187     0.0043 0.2240  0.4480
+         2024         bytes XGB_REG     RF_REG     0.0405    0.0126     0.0762 0.0020  0.0120
+         2024         bytes HGB_REG     RF_REG     0.0314    0.0043     0.0660 0.0180  0.0900
+        rands        campos XGB_REG     RF_REG     0.0210   -0.0109     0.0397 0.1690  0.5070
+        rands        campos HGB_REG     RF_REG    -0.0332   -0.0834    -0.0018 0.0370  0.1480
+        rands        campos XGB_REG XGB_PADRAO     0.0108   -0.0060     0.0315 0.1970  0.5070
+        rands        campos  RF_REG  RF_PADRAO     0.0031   -0.0087     0.0129 0.5500  0.5500
+        rands         bytes XGB_REG     RF_REG     0.0479    0.0338     0.0608 0.0005  0.0030
+        rands         bytes HGB_REG     RF_REG     0.0469    0.0221     0.0648 0.0010  0.0050
+outras_fontes        campos XGB_REG     RF_REG    -0.0369   -0.0491    -0.0258 0.0005  0.0030
+outras_fontes        campos HGB_REG     RF_REG    -0.0491   -0.0631    -0.0359 0.0005  0.0030
+outras_fontes        campos XGB_REG XGB_PADRAO     0.0148    0.0047     0.0246 0.0040  0.0160
+outras_fontes        campos  RF_REG  RF_PADRAO    -0.0053   -0.0118     0.0010 0.1070  0.2370
+outras_fontes         bytes XGB_REG     RF_REG     0.0122   -0.0048     0.0284 0.1460  0.2370
+outras_fontes         bytes HGB_REG     RF_REG     0.0122   -0.0013     0.0258 0.0790  0.2370
+
+Configura��es escolhidas (frequ�ncia):
+Traceback (most recent call last):
+  File "analises\boosting_regularizado.py", line 187, in <module>
+    main()
+  File "analises\boosting_regularizado.py", line 182, in main
+    print(f"  {rep} {name}:", g[cols].astype(str).agg(" ".join, axis=1).value_counts().head(3).to_dict())
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<conda>\envs\torch\Lib\site-packages\pandas\core\frame.py", line 12046, in aggregate
+    result = op.agg()
+             ^^^^^^^^
+  File "<conda>\envs\torch\Lib\site-packages\pandas\core\apply.py", line 1036, in agg
+    result = self.obj.apply(self.func, axis, args=self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<conda>\envs\torch\Lib\site-packages\pandas\core\frame.py", line 12435, in apply
+    return op.apply().__finalize__(self, method="apply")
+           ^^^^^^^^^^
+  File "<conda>\envs\torch\Lib\site-packages\pandas\core\apply.py", line 1015, in apply
+    return self.apply_standard()
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "<conda>\envs\torch\Lib\site-packages\pandas\core\apply.py", line 1167, in apply_standard
+    results, res_index = self.apply_series_generator()
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<conda>\envs\torch\Lib\site-packages\pandas\core\apply.py", line 1183, in apply_series_generator
+    results[i] = self.func(v, *self.args, **self.kwargs)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: sequence item 1: expected str instance, float found

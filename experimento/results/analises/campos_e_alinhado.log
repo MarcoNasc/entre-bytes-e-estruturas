@@ -1,0 +1,51 @@
+Conjunto novo: 518 linhas, c�pias removidas {'do_original': 1, 'internas': 123}, ficam 394 (124 goodwares, 270 ransomwares)
+seed 42: 3 s
+seed 43: 2 s
+seed 44: 2 s
+seed 45: 2 s
+seed 46: 2 s
+seed 47: 2 s
+seed 48: 2 s
+seed 49: 2 s
+seed 50: 2 s
+seed 51: 2 s
+seed 52: 2 s
+seed 53: 2 s
+seed 54: 2 s
+seed 55: 2 s
+seed 56: 2 s
+seed 57: 2 s
+seed 58: 2 s
+seed 59: 2 s
+seed 60: 2 s
+seed 61: 2 s
+
+Acur�cia balanceada m�dia:
+                mesma_coleta   2024  rands  outras_fontes
+RF_CAMPOS_PE          0.984  0.922  0.843          0.885
+XGB_CAMPOS_PE         0.984  0.924  0.887          0.840
+RF_CAMPOS             0.986  0.944  0.832          0.866
+XGB_CAMPOS            0.985  0.909  0.845          0.809
+RF_SO_PE              0.982  0.901  0.827          0.877
+XGB_SO_PE             0.985  0.915  0.902          0.826
+
+Compara��es:
+      conjunto             a          b  diferenca  ic95_low  ic95_high      p  p_holm
+ mesma_coleta  RF_CAMPOS_PE  RF_CAMPOS    -0.0022   -0.0090     0.0046 0.5052   1.000
+ mesma_coleta  RF_CAMPOS_PE   RF_SO_PE     0.0024   -0.0022     0.0071 0.2877   1.000
+ mesma_coleta XGB_CAMPOS_PE XGB_CAMPOS    -0.0007   -0.0084     0.0070 0.8495   1.000
+ mesma_coleta XGB_CAMPOS_PE  XGB_SO_PE    -0.0007   -0.0069     0.0055 0.8143   1.000
+         2024  RF_CAMPOS_PE  RF_CAMPOS    -0.0225   -0.0393    -0.0055 0.0050   0.020
+         2024  RF_CAMPOS_PE   RF_SO_PE     0.0212   -0.0060     0.0509 0.1700   0.510
+         2024 XGB_CAMPOS_PE XGB_CAMPOS     0.0156   -0.0285     0.0527 0.4300   0.608
+         2024 XGB_CAMPOS_PE  XGB_SO_PE     0.0095   -0.0078     0.0312 0.3040   0.608
+        rands  RF_CAMPOS_PE  RF_CAMPOS     0.0111   -0.0007     0.0328 0.0630   0.063
+        rands  RF_CAMPOS_PE   RF_SO_PE     0.0157    0.0116     0.0210 0.0005   0.002
+        rands XGB_CAMPOS_PE XGB_CAMPOS     0.0416    0.0217     0.0748 0.0005   0.002
+        rands XGB_CAMPOS_PE  XGB_SO_PE    -0.0153   -0.0273    -0.0062 0.0005   0.002
+outras_fontes  RF_CAMPOS_PE  RF_CAMPOS     0.0195    0.0091     0.0299 0.0005   0.002
+outras_fontes  RF_CAMPOS_PE   RF_SO_PE     0.0083    0.0034     0.0133 0.0010   0.002
+outras_fontes XGB_CAMPOS_PE XGB_CAMPOS     0.0317    0.0190     0.0456 0.0005   0.002
+outras_fontes XGB_CAMPOS_PE  XGB_SO_PE     0.0142    0.0042     0.0253 0.0060   0.006
+
+Sa�das em results\analises\campos_e_alinhado

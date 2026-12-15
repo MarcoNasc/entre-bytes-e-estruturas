@@ -1,0 +1,103 @@
+ k  groups  largest_group  mixed_groups  goodware_with_neighbor  ransomware_with_neighbor  goodware_one_per_group  ransomware_one_per_group
+16    1429             60             0                   0.138                     0.510                     989                       440
+32    1340             67             0                   0.153                     0.626                     972                       368
+repetição 42 | aleatorio concluída
+repetição 42 | agrupado_16 concluída
+repetição 42 | um_por_grupo_16 concluída
+repetição 42 | agrupado_32 concluída
+repetição 42 | um_por_grupo_32 concluída
+repetição 43 | aleatorio concluída
+repetição 43 | agrupado_16 concluída
+repetição 43 | um_por_grupo_16 concluída
+repetição 43 | agrupado_32 concluída
+repetição 43 | um_por_grupo_32 concluída
+repetição 44 | aleatorio concluída
+repetição 44 | agrupado_16 concluída
+repetição 44 | um_por_grupo_16 concluída
+repetição 44 | agrupado_32 concluída
+repetição 44 | um_por_grupo_32 concluída
+repetição 45 | aleatorio concluída
+repetição 45 | agrupado_16 concluída
+repetição 45 | um_por_grupo_16 concluída
+repetição 45 | agrupado_32 concluída
+repetição 45 | um_por_grupo_32 concluída
+repetição 46 | aleatorio concluída
+repetição 46 | agrupado_16 concluída
+repetição 46 | um_por_grupo_16 concluída
+repetição 46 | agrupado_32 concluída
+repetição 46 | um_por_grupo_32 concluída
+                               balanced_accuracy  recall  specificity    auc
+model         protocol                                                      
+CAMPOS        agrupado_16                  0.981   0.984        0.977  0.999
+              agrupado_32                  0.972   0.987        0.957  0.998
+              aleatorio                    0.988   0.988        0.987  0.999
+              um_por_grupo_16              0.983   0.983        0.984  0.999
+              um_por_grupo_32              0.981   0.982        0.981  0.998
+GRU           agrupado_16                  0.907   0.896        0.919  0.957
+              agrupado_32                  0.872   0.855        0.889  0.930
+              aleatorio                    0.940   0.930        0.949  0.979
+              um_por_grupo_16              0.913   0.894        0.933  0.960
+              um_por_grupo_32              0.895   0.861        0.930  0.955
+RANDOM_FOREST agrupado_16                  0.934   0.920        0.949  0.982
+              agrupado_32                  0.859   0.860        0.858  0.942
+              aleatorio                    0.950   0.946        0.954  0.990
+              um_por_grupo_16              0.924   0.899        0.950  0.981
+              um_por_grupo_32              0.897   0.854        0.941  0.972
+RNN           agrupado_16                  0.899   0.890        0.907  0.934
+              agrupado_32                  0.837   0.821        0.854  0.888
+              aleatorio                    0.929   0.926        0.932  0.963
+              um_por_grupo_16              0.899   0.878        0.920  0.940
+              um_por_grupo_32              0.883   0.852        0.913  0.930
+ k            metric         model  mean_difference  ci_low  ci_high  p_holm
+16 balanced_accuracy RANDOM_FOREST          -0.0156 -0.0420   0.0109  1.0000
+16 balanced_accuracy        CAMPOS          -0.0073 -0.0206   0.0060  1.0000
+16 balanced_accuracy           RNN          -0.0301 -0.0878   0.0275  1.0000
+16 balanced_accuracy           GRU          -0.0327 -0.0792   0.0138  1.0000
+16               auc RANDOM_FOREST          -0.0080 -0.0194   0.0033  1.0000
+16               auc        CAMPOS          -0.0006 -0.0019   0.0008  1.0000
+16               auc           RNN          -0.0295 -0.0855   0.0264  1.0000
+16               auc           GRU          -0.0220 -0.0510   0.0070  1.0000
+32 balanced_accuracy RANDOM_FOREST          -0.0908 -0.1906   0.0089  0.4470
+32 balanced_accuracy        CAMPOS          -0.0159 -0.0391   0.0073  0.4470
+32 balanced_accuracy           RNN          -0.0913 -0.2106   0.0280  0.4470
+32 balanced_accuracy           GRU          -0.0679 -0.1439   0.0082  0.4470
+32               auc RANDOM_FOREST          -0.0485 -0.0966  -0.0004  0.3873
+32               auc        CAMPOS          -0.0017 -0.0039   0.0006  0.4470
+32               auc           RNN          -0.0749 -0.1545   0.0047  0.4470
+32               auc           GRU          -0.0498 -0.1074   0.0078  0.4470
+                                      mean  size
+k  model         label has_neighbor             
+16 CAMPOS        0     False         0.986  4910
+                       True          1.000   725
+                 1     False         0.979  1990
+                       True          1.000  1620
+   GRU           0     False         0.942  4910
+                       True          0.994   725
+                 1     False         0.881  1990
+                       True          0.991  1620
+   RANDOM_FOREST 0     False         0.947  4910
+                       True          1.000   725
+                 1     False         0.902  1990
+                       True          1.000  1620
+   RNN           0     False         0.924  4910
+                       True          0.982   725
+                 1     False         0.890  1990
+                       True          0.969  1620
+32 CAMPOS        0     False         0.985  4814
+                       True          1.000   821
+                 1     False         0.979  1599
+                       True          0.996  2011
+   GRU           0     False         0.945  4814
+                       True          0.976   821
+                 1     False         0.861  1599
+                       True          0.986  2011
+   RANDOM_FOREST 0     False         0.946  4814
+                       True          1.000   821
+                 1     False         0.884  1599
+                       True          0.996  2011
+   RNN           0     False         0.927  4814
+                       True          0.962   821
+                 1     False         0.878  1599
+                       True          0.963  2011
+
+Saídas em results\analises\quase_duplicatas

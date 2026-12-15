@@ -1,0 +1,126 @@
+Conjunto novo: 518 linhas, c�pias removidas {'do_original': 1, 'internas': 123}, ficam 394 (124 goodwares, 270 ransomwares)
+seed 42 classicos: 81 s
+seed 43 classicos: 74 s
+seed 44 classicos: 73 s
+seed 45 classicos: 76 s
+seed 46 classicos: 71 s
+seed 47 classicos: 73 s
+seed 48 classicos: 72 s
+seed 49 classicos: 70 s
+seed 50 classicos: 72 s
+seed 51 classicos: 75 s
+seed 52 classicos: 71 s
+seed 53 classicos: 70 s
+seed 54 classicos: 68 s
+seed 55 classicos: 72 s
+seed 56 classicos: 71 s
+seed 57 classicos: 71 s
+seed 58 classicos: 78 s
+seed 59 classicos: 83 s
+seed 60 classicos: 77 s
+seed 61 classicos: 73 s
+
+Mesma coleta, acur�cia balanceada:
+                    mean    std
+model                         
+CAMPOS            0.986  0.005
+CAMPOS_SO         0.979  0.008
+HGB_CAMPOS        0.985  0.008
+HGB_CAMPOS_SO     0.974  0.010
+KNN1_CAMPOS       0.985  0.006
+KNN1_CAMPOS_SO    0.969  0.010
+KNN5_CAMPOS       0.979  0.008
+KNN5_CAMPOS_SO    0.956  0.011
+LOGREG_CAMPOS     0.938  0.012
+LOGREG_CAMPOS_SO  0.887  0.023
+XGB_CAMPOS        0.985  0.008
+XGB_CAMPOS_SO     0.975  0.008
+
+Contra CAMPOS na mesma coleta (Nadeau e Bengio, Holm):
+             a      b  mean_difference  ci_low  ci_high  p_corrected  seeds_a_better  p_holm
+   XGB_CAMPOS CAMPOS          -0.0016 -0.0082   0.0050       0.6242               6  1.0000
+   HGB_CAMPOS CAMPOS          -0.0011 -0.0094   0.0071       0.7763               9  1.0000
+LOGREG_CAMPOS CAMPOS          -0.0484 -0.0614  -0.0354       0.0000               0  0.0000
+  KNN1_CAMPOS CAMPOS          -0.0013 -0.0086   0.0060       0.7140              10  1.0000
+  KNN5_CAMPOS CAMPOS          -0.0076 -0.0156   0.0003       0.0587               1  0.2349
+
+Bootstrap nos conjuntos fixos:
+           set     family                          item   value  ci_low  ci_high  p_bootstrap  p_holm
+         2024     modelo                        CAMPOS  0.9444  0.9186   0.9676          NaN     NaN
+         2024     modelo                    XGB_CAMPOS  0.9086  0.8722   0.9400          NaN     NaN
+         2024     modelo                    HGB_CAMPOS  0.8925  0.8170   0.9440          NaN     NaN
+         2024     modelo                 LOGREG_CAMPOS  0.8662  0.7747   0.9305          NaN     NaN
+         2024     modelo                   KNN1_CAMPOS  0.9327  0.9027   0.9596          NaN     NaN
+         2024     modelo                   KNN5_CAMPOS  0.9296  0.9024   0.9543          NaN     NaN
+         2024     modelo                     CAMPOS_SO  0.9309  0.8905   0.9636          NaN     NaN
+         2024     modelo                 XGB_CAMPOS_SO  0.9051  0.8613   0.9422          NaN     NaN
+         2024     modelo                 HGB_CAMPOS_SO  0.9125  0.8671   0.9477          NaN     NaN
+         2024     modelo              LOGREG_CAMPOS_SO  0.7949  0.6650   0.8832          NaN     NaN
+         2024     modelo                KNN1_CAMPOS_SO  0.9330  0.8786   0.9665          NaN     NaN
+         2024     modelo                KNN5_CAMPOS_SO  0.9164  0.8620   0.9503          NaN     NaN
+         2024 pergunta_1           XGB_CAMPOS - CAMPOS -0.0357 -0.0656  -0.0099       0.0005  0.0025
+         2024 pergunta_1           HGB_CAMPOS - CAMPOS -0.0519 -0.1206  -0.0053       0.0200  0.0600
+         2024 pergunta_1        LOGREG_CAMPOS - CAMPOS -0.0782 -0.1663  -0.0135       0.0140  0.0560
+         2024 pergunta_1          KNN1_CAMPOS - CAMPOS -0.0117 -0.0412   0.0175       0.4480  0.5680
+         2024 pergunta_1          KNN5_CAMPOS - CAMPOS -0.0148 -0.0417   0.0122       0.2840  0.5680
+         2024 pergunta_2 (XGB_SO - XGB) - (RF_SO - RF)  0.0100 -0.0194   0.0415       0.5370  0.6000
+         2024 pergunta_2 (HGB_SO - HGB) - (RF_SO - RF)  0.0335 -0.0144   0.1085       0.3000  0.6000
+         2024 pergunta_2                XGB_SO - RF_SO -0.0258 -0.0449  -0.0101       0.0005  0.0015
+        rands     modelo                        CAMPOS  0.8316  0.7836   0.8464          NaN     NaN
+        rands     modelo                    XGB_CAMPOS  0.8449  0.7593   0.8758          NaN     NaN
+        rands     modelo                    HGB_CAMPOS  0.7551  0.6843   0.7801          NaN     NaN
+        rands     modelo                 LOGREG_CAMPOS  0.7718  0.7240   0.7922          NaN     NaN
+        rands     modelo                   KNN1_CAMPOS  0.7797  0.7242   0.7963          NaN     NaN
+        rands     modelo                   KNN5_CAMPOS  0.7521  0.7018   0.7665          NaN     NaN
+        rands     modelo                     CAMPOS_SO  0.8250  0.7927   0.8519          NaN     NaN
+        rands     modelo                 XGB_CAMPOS_SO  0.8173  0.7834   0.8387          NaN     NaN
+        rands     modelo                 HGB_CAMPOS_SO  0.8264  0.7968   0.8488          NaN     NaN
+        rands     modelo              LOGREG_CAMPOS_SO  0.6052  0.5317   0.7427          NaN     NaN
+        rands     modelo                KNN1_CAMPOS_SO  0.6865  0.6324   0.7805          NaN     NaN
+        rands     modelo                KNN5_CAMPOS_SO  0.6631  0.6008   0.7762          NaN     NaN
+        rands pergunta_1           XGB_CAMPOS - CAMPOS  0.0133 -0.0300   0.0338       0.4590  0.4590
+        rands pergunta_1           HGB_CAMPOS - CAMPOS -0.0764 -0.1229  -0.0544       0.0005  0.0025
+        rands pergunta_1        LOGREG_CAMPOS - CAMPOS -0.0598 -0.0768  -0.0442       0.0005  0.0025
+        rands pergunta_1          KNN1_CAMPOS - CAMPOS -0.0519 -0.0678  -0.0417       0.0005  0.0025
+        rands pergunta_1          KNN5_CAMPOS - CAMPOS -0.0795 -0.0913  -0.0723       0.0005  0.0025
+        rands pergunta_2 (XGB_SO - XGB) - (RF_SO - RF) -0.0211 -0.0386   0.0100       0.1660  0.3320
+        rands pergunta_2 (HGB_SO - HGB) - (RF_SO - RF)  0.0778  0.0413   0.1268       0.0005  0.0015
+        rands pergunta_2                XGB_SO - RF_SO -0.0078 -0.0279   0.0060       0.2950  0.3320
+outras_fontes     modelo                        CAMPOS  0.8658  0.8526   0.8787          NaN     NaN
+outras_fontes     modelo                    XGB_CAMPOS  0.8087  0.7959   0.8226          NaN     NaN
+outras_fontes     modelo                    HGB_CAMPOS  0.8101  0.7965   0.8244          NaN     NaN
+outras_fontes     modelo                 LOGREG_CAMPOS  0.6249  0.6065   0.6439          NaN     NaN
+outras_fontes     modelo                   KNN1_CAMPOS  0.7857  0.7715   0.8001          NaN     NaN
+outras_fontes     modelo                   KNN5_CAMPOS  0.7623  0.7466   0.7781          NaN     NaN
+outras_fontes     modelo                     CAMPOS_SO  0.8822  0.8694   0.8947          NaN     NaN
+outras_fontes     modelo                 XGB_CAMPOS_SO  0.8358  0.8229   0.8496          NaN     NaN
+outras_fontes     modelo                 HGB_CAMPOS_SO  0.8518  0.8391   0.8649          NaN     NaN
+outras_fontes     modelo              LOGREG_CAMPOS_SO  0.7508  0.7343   0.7676          NaN     NaN
+outras_fontes     modelo                KNN1_CAMPOS_SO  0.7886  0.7742   0.8028          NaN     NaN
+outras_fontes     modelo                KNN5_CAMPOS_SO  0.7687  0.7541   0.7841          NaN     NaN
+outras_fontes pergunta_1           XGB_CAMPOS - CAMPOS -0.0571 -0.0659  -0.0479       0.0005  0.0025
+outras_fontes pergunta_1           HGB_CAMPOS - CAMPOS -0.0556 -0.0643  -0.0470       0.0005  0.0025
+outras_fontes pergunta_1        LOGREG_CAMPOS - CAMPOS -0.2409 -0.2604  -0.2197       0.0005  0.0025
+outras_fontes pergunta_1          KNN1_CAMPOS - CAMPOS -0.0801 -0.0944  -0.0656       0.0005  0.0025
+outras_fontes pergunta_1          KNN5_CAMPOS - CAMPOS -0.1034 -0.1197  -0.0878       0.0005  0.0025
+outras_fontes pergunta_2 (XGB_SO - XGB) - (RF_SO - RF)  0.0107  0.0000   0.0206       0.0490  0.0490
+outras_fontes pergunta_2 (HGB_SO - HGB) - (RF_SO - RF)  0.0252  0.0154   0.0344       0.0005  0.0015
+outras_fontes pergunta_2                XGB_SO - RF_SO -0.0464 -0.0557  -0.0378       0.0005  0.0015
+
+Fra��o da import�ncia nos campos de origem:
+                           mean    std
+set          model                   
+2024         CAMPOS      0.157  0.044
+             HGB_CAMPOS  0.133  0.037
+             XGB_CAMPOS  0.142  0.056
+mesma_coleta CAMPOS      0.469  0.194
+             HGB_CAMPOS  0.656  0.070
+             XGB_CAMPOS  0.624  0.090
+
+Seeds em que o boosting depende mais da origem que o Random Forest:
+               XGB_CAMPOS > CAMPOS  HGB_CAMPOS > CAMPOS
+set                                                   
+2024                            9                    7
+mesma_coleta                   17                   16
+
+Sa�das em results\analises\algoritmos_campos

@@ -1,0 +1,3 @@
+k,groups,largest_group,mixed_groups,goodware_with_neighbor,ransomware_with_neighbor,goodware_one_per_group,ransomware_one_per_group
+16,1429,60,0,0.13753327417923691,0.5096952908587258,989,440
+32,1340,67,0,0.1526175687666371,0.6260387811634349,972,368

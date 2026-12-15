@@ -1,0 +1,94 @@
+Conjunto novo: 518 linhas, cópias removidas {'do_original': 1, 'internas': 123}, ficam 394 (124 goodwares, 270 ransomwares)
+seed 42 concluída
+seed 43 concluída
+seed 44 concluída
+seed 45 concluída
+seed 46 concluída
+seed 47 concluída
+seed 48 concluída
+seed 49 concluída
+seed 50 concluída
+seed 51 concluída
+seed 52 concluída
+seed 53 concluída
+seed 54 concluída
+seed 55 concluída
+seed 56 concluída
+seed 57 concluída
+seed 58 concluída
+seed 59 concluída
+seed 60 concluída
+seed 61 concluída
+Recall:
+ model                           RANDOM_FOREST  CAMPOS    RNN    GRU
+set     attack       group                                         
+externo copiar       cab_dos            0.901   0.995  0.836  0.843
+                     checksum           0.894   0.979  0.815  0.783
+                     data               0.899   0.979  0.846  0.841
+                     linker             0.898   0.986  0.822  0.776
+                     secoes             0.887   0.994  0.835  0.830
+                     stub_rich          0.774   0.995  0.826  0.790
+                     tudo               0.703   0.933  0.756  0.580
+        melhor_de_20 tudo               0.498   0.790  0.499  0.181
+        nenhum       nenhum             0.901   0.995  0.842  0.843
+        zerar        cab_dos            0.901   0.995  0.899  0.848
+                     checksum           0.903   1.000  0.856  0.872
+                     data               0.894   0.969  0.847  0.836
+                     linker             0.895   0.977  0.820  0.813
+                     secoes             0.878   0.993  0.917  0.887
+                     stub_rich          0.998   0.998  0.781  0.758
+                     tudo               0.999   0.996  0.987  0.939
+interno copiar       cab_dos            0.951   0.987  0.939  0.939
+                     checksum           0.949   0.987  0.923  0.926
+                     data               0.950   0.983  0.924  0.930
+                     linker             0.950   0.990  0.929  0.919
+                     secoes             0.951   0.987  0.929  0.932
+                     stub_rich          0.857   0.989  0.891  0.772
+                     tudo               0.817   0.955  0.821  0.610
+        melhor_de_20 tudo               0.625   0.826  0.533  0.167
+        nenhum       nenhum             0.951   0.987  0.940  0.939
+        zerar        cab_dos            0.951   0.987  0.959  0.941
+                     checksum           0.953   0.991  0.946  0.948
+                     data               0.947   0.980  0.925  0.927
+                     linker             0.951   0.983  0.931  0.933
+                     secoes             0.948   0.988  0.952  0.950
+                     stub_rich          0.998   0.997  0.876  0.885
+                     tudo               0.999   0.986  0.989  0.967
+
+Evasão:
+ model                           RANDOM_FOREST  CAMPOS    RNN    GRU
+set     attack       group                                         
+externo copiar       cab_dos            0.000   0.000  0.007  0.000
+                     checksum           0.009   0.017  0.045  0.086
+                     data               0.003   0.017  0.021  0.033
+                     linker             0.005   0.010  0.031  0.092
+                     secoes             0.025   0.000  0.021  0.031
+                     stub_rich          0.148   0.000  0.039  0.126
+                     tudo               0.227   0.063  0.141  0.370
+        melhor_de_20 tudo               0.447   0.206  0.418  0.791
+        nenhum       nenhum             0.000   0.000  0.000  0.000
+        zerar        cab_dos            0.000   0.000  0.000  0.003
+                     checksum           0.000   0.000  0.003  0.000
+                     data               0.008   0.026  0.016  0.033
+                     linker             0.007   0.018  0.031  0.048
+                     secoes             0.040   0.002  0.000  0.001
+                     stub_rich          0.000   0.000  0.114  0.205
+                     tudo               0.000   0.004  0.003  0.050
+interno copiar       cab_dos            0.000   0.000  0.001  0.000
+                     checksum           0.002   0.003  0.022  0.019
+                     data               0.001   0.007  0.021  0.014
+                     linker             0.001   0.003  0.014  0.022
+                     secoes             0.004   0.000  0.014  0.009
+                     stub_rich          0.102   0.001  0.061  0.199
+                     tudo               0.144   0.035  0.139  0.365
+        melhor_de_20 tudo               0.342   0.163  0.434  0.822
+        nenhum       nenhum             0.000   0.000  0.000  0.000
+        zerar        cab_dos            0.000   0.000  0.000  0.000
+                     checksum           0.001   0.001  0.001  0.000
+                     data               0.004   0.008  0.018  0.017
+                     linker             0.000   0.005  0.013  0.007
+                     secoes             0.007   0.000  0.001  0.001
+                     stub_rich          0.000   0.000  0.084  0.090
+                     tudo               0.000   0.008  0.007  0.022
+
+Saídas em results\analises\adulteracao_cabecalho

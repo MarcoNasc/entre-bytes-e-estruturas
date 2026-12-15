@@ -1,0 +1,109 @@
+Conjunto novo: 518 linhas, cópias removidas {'do_original': 1, 'internas': 123}, ficam 394 (124 goodwares, 270 ransomwares)
+
+Acurácia balanceada e AUC (média e desvio entre seeds ou rodadas)
+                            balanced_accuracy           auc       
+                                         mean    std   mean    std
+protocol      model                                               
+2024          GRU                       0.830  0.048  0.915  0.032
+              HIST_GB                   0.887  0.024  0.959  0.013
+              KNN_1                     0.876  0.020  0.876  0.020
+              KNN_5                     0.861  0.023  0.928  0.012
+              RANDOM_FOREST             0.866  0.025  0.935  0.013
+              TABICL                    0.888  0.025  0.940  0.014
+              TABPFN                    0.891  0.018  0.943  0.010
+              XGBOOST                   0.888  0.018  0.958  0.010
+familias      GRU                       0.864  0.065  0.934  0.042
+              HIST_GB                   0.851  0.066  0.973  0.012
+              KNN_1                     0.843  0.076  0.843  0.076
+              KNN_5                     0.858  0.073  0.935  0.039
+              RANDOM_FOREST             0.812  0.092  0.961  0.023
+              TABICL                    0.816  0.065  0.971  0.016
+              TABPFN                    0.866  0.077  0.978  0.011
+              XGBOOST                   0.850  0.074  0.971  0.013
+mesma_coleta  GRU                       0.946  0.015  0.983  0.007
+              HIST_GB                   0.964  0.013  0.994  0.003
+              KNN_1                     0.959  0.012  0.959  0.012
+              KNN_5                     0.943  0.015  0.973  0.012
+              RANDOM_FOREST             0.951  0.012  0.992  0.003
+              TABICL                    0.959  0.012  0.995  0.002
+              TABPFN                    0.966  0.012  0.996  0.002
+              XGBOOST                   0.963  0.010  0.994  0.003
+outras_fontes GRU                       0.766  0.053  0.821  0.045
+              HIST_GB                   0.820  0.018  0.905  0.012
+              KNN_1                     0.825  0.009  0.825  0.009
+              KNN_5                     0.830  0.010  0.874  0.008
+              RANDOM_FOREST             0.813  0.008  0.885  0.011
+              TABICL                    0.802  0.027  0.887  0.010
+              TABPFN                    0.823  0.012  0.891  0.010
+              XGBOOST                   0.814  0.024  0.891  0.017
+rands         GRU                       0.717  0.046  0.775  0.048
+              HIST_GB                   0.720  0.022  0.813  0.031
+              KNN_1                     0.688  0.009  0.688  0.009
+              KNN_5                     0.689  0.013  0.707  0.009
+              RANDOM_FOREST             0.663  0.010  0.687  0.014
+              TABICL                    0.722  0.012  0.798  0.019
+              TABPFN                    0.720  0.012  0.828  0.016
+              XGBOOST                   0.717  0.018  0.792  0.031
+
+Diferença de acurácia balanceada, A - B (pontos = x100)
+     protocol       a             b  rounds  mean_difference  a_better  ci_low  ci_high  p_corrected     group  p_holm
+         2024 HIST_GB RANDOM_FOREST      20            0.021        16     NaN      NaN          NaN classicos     NaN
+         2024 HIST_GB           GRU      20            0.057        18     NaN      NaN          NaN classicos     NaN
+         2024 XGBOOST RANDOM_FOREST      20            0.022        19     NaN      NaN          NaN classicos     NaN
+         2024 XGBOOST           GRU      20            0.058        20     NaN      NaN          NaN classicos     NaN
+         2024   KNN_1 RANDOM_FOREST      20            0.011        13     NaN      NaN          NaN classicos     NaN
+         2024   KNN_1           GRU      20            0.046        18     NaN      NaN          NaN classicos     NaN
+         2024   KNN_5 RANDOM_FOREST      20           -0.005        10     NaN      NaN          NaN classicos     NaN
+         2024   KNN_5           GRU      20            0.031        16     NaN      NaN          NaN classicos     NaN
+         2024  TABPFN RANDOM_FOREST      20            0.025        19     NaN      NaN          NaN  fundacao     NaN
+         2024  TABPFN           GRU      20            0.061        19     NaN      NaN          NaN  fundacao     NaN
+         2024  TABICL RANDOM_FOREST      20            0.023        19     NaN      NaN          NaN  fundacao     NaN
+         2024  TABICL           GRU      20            0.058        19     NaN      NaN          NaN  fundacao     NaN
+     familias HIST_GB RANDOM_FOREST      25            0.040        21  -0.065    0.144        0.442 classicos   1.000
+     familias HIST_GB           GRU      25           -0.012        12  -0.110    0.085        0.799 classicos   1.000
+     familias XGBOOST RANDOM_FOREST      25            0.039        18  -0.052    0.129        0.385 classicos   1.000
+     familias XGBOOST           GRU      25           -0.013        11  -0.117    0.091        0.798 classicos   1.000
+     familias   KNN_1 RANDOM_FOREST      25            0.031        16  -0.042    0.104        0.385 classicos   1.000
+     familias   KNN_1           GRU      25           -0.020        11  -0.136    0.095        0.717 classicos   1.000
+     familias   KNN_5 RANDOM_FOREST      25            0.046        20  -0.042    0.135        0.293 classicos   1.000
+     familias   KNN_5           GRU      25           -0.005        12  -0.111    0.100        0.916 classicos   1.000
+     familias  TABPFN RANDOM_FOREST      25            0.055        24  -0.014    0.123        0.113  fundacao   0.452
+     familias  TABPFN           GRU      25            0.003        14  -0.113    0.118        0.960  fundacao   1.000
+     familias  TABICL RANDOM_FOREST      25            0.004        11  -0.079    0.087        0.927  fundacao   1.000
+     familias  TABICL           GRU      25           -0.048         6  -0.140    0.044        0.293  fundacao   0.879
+ mesma_coleta HIST_GB RANDOM_FOREST      20            0.013        17  -0.001    0.026        0.061 classicos   0.400
+ mesma_coleta HIST_GB           GRU      20            0.018        18  -0.001    0.036        0.057 classicos   0.400
+ mesma_coleta XGBOOST RANDOM_FOREST      20            0.012        17   0.001    0.023        0.028 classicos   0.223
+ mesma_coleta XGBOOST           GRU      20            0.017        17  -0.002    0.036        0.072 classicos   0.400
+ mesma_coleta   KNN_1 RANDOM_FOREST      20            0.008        15  -0.004    0.021        0.176 classicos   0.596
+ mesma_coleta   KNN_1           GRU      20            0.013        16  -0.005    0.031        0.149 classicos   0.596
+ mesma_coleta   KNN_5 RANDOM_FOREST      20           -0.008         6  -0.024    0.008        0.309 classicos   0.619
+ mesma_coleta   KNN_5           GRU      20           -0.003        11  -0.017    0.011        0.654 classicos   0.654
+ mesma_coleta  TABPFN RANDOM_FOREST      20            0.015        17  -0.001    0.030        0.058  fundacao   0.175
+ mesma_coleta  TABPFN           GRU      20            0.019        18   0.001    0.037        0.037  fundacao   0.147
+ mesma_coleta  TABICL RANDOM_FOREST      20            0.008        13  -0.004    0.020        0.175  fundacao   0.351
+ mesma_coleta  TABICL           GRU      20            0.013        16  -0.007    0.032        0.195  fundacao   0.351
+outras_fontes HIST_GB RANDOM_FOREST      20            0.007        13     NaN      NaN          NaN classicos     NaN
+outras_fontes HIST_GB           GRU      20            0.054        17     NaN      NaN          NaN classicos     NaN
+outras_fontes XGBOOST RANDOM_FOREST      20            0.001        11     NaN      NaN          NaN classicos     NaN
+outras_fontes XGBOOST           GRU      20            0.048        16     NaN      NaN          NaN classicos     NaN
+outras_fontes   KNN_1 RANDOM_FOREST      20            0.012        17     NaN      NaN          NaN classicos     NaN
+outras_fontes   KNN_1           GRU      20            0.059        18     NaN      NaN          NaN classicos     NaN
+outras_fontes   KNN_5 RANDOM_FOREST      20            0.017        17     NaN      NaN          NaN classicos     NaN
+outras_fontes   KNN_5           GRU      20            0.064        18     NaN      NaN          NaN classicos     NaN
+outras_fontes  TABPFN RANDOM_FOREST      20            0.010        14     NaN      NaN          NaN  fundacao     NaN
+outras_fontes  TABPFN           GRU      20            0.057        17     NaN      NaN          NaN  fundacao     NaN
+outras_fontes  TABICL RANDOM_FOREST      20           -0.011         9     NaN      NaN          NaN  fundacao     NaN
+outras_fontes  TABICL           GRU      20            0.036        14     NaN      NaN          NaN  fundacao     NaN
+        rands HIST_GB RANDOM_FOREST      20            0.057        20     NaN      NaN          NaN classicos     NaN
+        rands HIST_GB           GRU      20            0.003         9     NaN      NaN          NaN classicos     NaN
+        rands XGBOOST RANDOM_FOREST      20            0.054        20     NaN      NaN          NaN classicos     NaN
+        rands XGBOOST           GRU      20            0.000         7     NaN      NaN          NaN classicos     NaN
+        rands   KNN_1 RANDOM_FOREST      20            0.025        19     NaN      NaN          NaN classicos     NaN
+        rands   KNN_1           GRU      20           -0.029         4     NaN      NaN          NaN classicos     NaN
+        rands   KNN_5 RANDOM_FOREST      20            0.026        18     NaN      NaN          NaN classicos     NaN
+        rands   KNN_5           GRU      20           -0.028         5     NaN      NaN          NaN classicos     NaN
+        rands  TABPFN RANDOM_FOREST       5            0.059         5     NaN      NaN          NaN  fundacao     NaN
+        rands  TABPFN           GRU       5           -0.003         1     NaN      NaN          NaN  fundacao     NaN
+        rands  TABICL RANDOM_FOREST      20            0.059        20     NaN      NaN          NaN  fundacao     NaN
+        rands  TABICL           GRU      20            0.005         9     NaN      NaN          NaN  fundacao     NaN

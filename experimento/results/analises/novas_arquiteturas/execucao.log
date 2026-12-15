@@ -1,0 +1,155 @@
+Treinando sem_blocos: irnn, gru (20 seeds)
+src\evaluate.py:30: RuntimeWarning: overflow encountered in exp
+  probabilities = 1.0 / (1.0 + np.exp(-logits))
+src\evaluate.py:30: RuntimeWarning: overflow encountered in exp
+  probabilities = 1.0 / (1.0 + np.exp(-logits))
+src\evaluate.py:30: RuntimeWarning: overflow encountered in exp
+  probabilities = 1.0 / (1.0 + np.exp(-logits))
+src\evaluate.py:30: RuntimeWarning: overflow encountered in exp
+  probabilities = 1.0 / (1.0 + np.exp(-logits))
+src\evaluate.py:30: RuntimeWarning: overflow encountered in exp
+  probabilities = 1.0 / (1.0 + np.exp(-logits))
+src\evaluate.py:30: RuntimeWarning: overflow encountered in exp
+  probabilities = 1.0 / (1.0 + np.exp(-logits))
+src\evaluate.py:30: RuntimeWarning: overflow encountered in exp
+  probabilities = 1.0 / (1.0 + np.exp(-logits))
+src\evaluate.py:30: RuntimeWarning: overflow encountered in exp
+  probabilities = 1.0 / (1.0 + np.exp(-logits))
+src\evaluate.py:30: RuntimeWarning: overflow encountered in exp
+  probabilities = 1.0 / (1.0 + np.exp(-logits))
+src\evaluate.py:30: RuntimeWarning: overflow encountered in exp
+  probabilities = 1.0 / (1.0 + np.exp(-logits))
+src\evaluate.py:30: RuntimeWarning: overflow encountered in exp
+  probabilities = 1.0 / (1.0 + np.exp(-logits))
+src\evaluate.py:30: RuntimeWarning: overflow encountered in exp
+  probabilities = 1.0 / (1.0 + np.exp(-logits))
+src\evaluate.py:30: RuntimeWarning: overflow encountered in exp
+  probabilities = 1.0 / (1.0 + np.exp(-logits))
+src\evaluate.py:30: RuntimeWarning: overflow encountered in exp
+  probabilities = 1.0 / (1.0 + np.exp(-logits))
+src\evaluate.py:30: RuntimeWarning: overflow encountered in exp
+  probabilities = 1.0 / (1.0 + np.exp(-logits))
+src\evaluate.py:30: RuntimeWarning: overflow encountered in exp
+  probabilities = 1.0 / (1.0 + np.exp(-logits))
+src\evaluate.py:30: RuntimeWarning: overflow encountered in exp
+  probabilities = 1.0 / (1.0 + np.exp(-logits))
+src\evaluate.py:30: RuntimeWarning: overflow encountered in exp
+  probabilities = 1.0 / (1.0 + np.exp(-logits))
+repetição 42 | familia concluída
+repetição 42 | aleatoria concluída
+repetição 43 | familia concluída
+repetição 43 | aleatoria concluída
+repetição 44 | familia concluída
+repetição 44 | aleatoria concluída
+repetição 45 | familia concluída
+src\evaluate.py:30: RuntimeWarning: overflow encountered in exp
+  probabilities = 1.0 / (1.0 + np.exp(-logits))
+src\evaluate.py:30: RuntimeWarning: overflow encountered in exp
+  probabilities = 1.0 / (1.0 + np.exp(-logits))
+src\evaluate.py:30: RuntimeWarning: overflow encountered in exp
+  probabilities = 1.0 / (1.0 + np.exp(-logits))
+src\evaluate.py:30: RuntimeWarning: overflow encountered in exp
+  probabilities = 1.0 / (1.0 + np.exp(-logits))
+src\evaluate.py:30: RuntimeWarning: overflow encountered in exp
+  probabilities = 1.0 / (1.0 + np.exp(-logits))
+src\evaluate.py:30: RuntimeWarning: overflow encountered in exp
+  probabilities = 1.0 / (1.0 + np.exp(-logits))
+src\evaluate.py:30: RuntimeWarning: overflow encountered in exp
+  probabilities = 1.0 / (1.0 + np.exp(-logits))
+src\evaluate.py:30: RuntimeWarning: overflow encountered in exp
+  probabilities = 1.0 / (1.0 + np.exp(-logits))
+src\evaluate.py:30: RuntimeWarning: overflow encountered in exp
+  probabilities = 1.0 / (1.0 + np.exp(-logits))
+src\evaluate.py:30: RuntimeWarning: overflow encountered in exp
+  probabilities = 1.0 / (1.0 + np.exp(-logits))
+src\evaluate.py:30: RuntimeWarning: overflow encountered in exp
+  probabilities = 1.0 / (1.0 + np.exp(-logits))
+src\evaluate.py:30: RuntimeWarning: overflow encountered in exp
+  probabilities = 1.0 / (1.0 + np.exp(-logits))
+src\evaluate.py:30: RuntimeWarning: overflow encountered in exp
+  probabilities = 1.0 / (1.0 + np.exp(-logits))
+repetição 45 | aleatoria concluída
+repetição 46 | familia concluída
+repetição 46 | aleatoria concluída
+                         balanced_accuracy        recall           auc       
+                                      mean    std   mean    std   mean    std
+protocol   model                                                             
+familia    BIGRU                     0.830  0.070  0.726  0.152  0.943  0.030
+           BILSTM                    0.826  0.098  0.734  0.224  0.917  0.063
+           GRU                       0.864  0.065  0.801  0.132  0.934  0.042
+           IRNN                      0.775  0.080  0.703  0.188  0.860  0.073
+           LOGREG                    0.814  0.069  0.676  0.143  0.932  0.026
+           LSTM                      0.827  0.067  0.774  0.143  0.892  0.072
+           RANDOM_FOREST             0.812  0.092  0.659  0.184  0.961  0.023
+           RNN                       0.838  0.077  0.789  0.145  0.895  0.079
+           TRANSFORMER               0.830  0.076  0.747  0.164  0.920  0.038
+principal  BIGRU                     0.944  0.013  0.936  0.026  0.987  0.006
+           BILSTM                    0.940  0.014  0.928  0.028  0.986  0.008
+           GRU                       0.944  0.015  0.938  0.027  0.983  0.007
+           IRNN                      0.895  0.034  0.888  0.055  0.952  0.027
+           LOGREG                    0.927  0.012  0.911  0.022  0.974  0.008
+           LSTM                      0.938  0.015  0.931  0.029  0.975  0.012
+           MAJORITY                  0.500  0.000  0.000  0.000  0.500  0.000
+           RANDOM_FOREST             0.951  0.012  0.951  0.024  0.992  0.003
+           RNN                       0.941  0.022  0.940  0.030  0.972  0.014
+           TRANSFORMER               0.929  0.022  0.917  0.033  0.977  0.013
+sem_blocos GRU                       0.939  0.021  0.933  0.039  0.975  0.015
+           IRNN                      0.806  0.072  0.728  0.144  0.876  0.058
+           RNN                       0.819  0.047  0.748  0.082  0.906  0.039
+
+Família x aleatório, por repetição (como em A5)
+                        balanced_accuracy        recall        specificity           auc        recall_fpr_5       
+                                     mean    std   mean    std        mean    std   mean    std         mean    std
+protocol  model                                                                                                    
+aleatoria BIGRU                     0.941  0.004  0.928  0.009       0.955  0.003  0.988  0.002        0.939  0.013
+          BILSTM                    0.936  0.012  0.918  0.020       0.954  0.006  0.983  0.002        0.931  0.020
+          GRU                       0.943  0.009  0.941  0.015       0.945  0.006  0.980  0.003        0.940  0.017
+          IRNN                      0.887  0.022  0.888  0.010       0.887  0.037  0.946  0.014        0.758  0.043
+          LOGREG                    0.923  0.004  0.904  0.009       0.943  0.003  0.973  0.002        0.892  0.008
+          LSTM                      0.935  0.010  0.934  0.013       0.936  0.012  0.971  0.009        0.900  0.026
+          RANDOM_FOREST             0.952  0.001  0.950  0.003       0.954  0.001  0.990  0.001        0.959  0.003
+          RNN                       0.931  0.007  0.926  0.008       0.937  0.008  0.963  0.009        0.862  0.059
+          TRANSFORMER               0.930  0.011  0.913  0.020       0.946  0.004  0.978  0.004        0.907  0.027
+familia   BIGRU                     0.830  0.029  0.725  0.052       0.935  0.017  0.943  0.015        0.720  0.063
+          BILSTM                    0.823  0.065  0.729  0.148       0.917  0.020  0.917  0.029        0.660  0.063
+          GRU                       0.865  0.027  0.803  0.041       0.926  0.026  0.934  0.018        0.719  0.124
+          IRNN                      0.775  0.056  0.702  0.097       0.848  0.029  0.860  0.051        0.472  0.151
+          LOGREG                    0.813  0.014  0.674  0.030       0.952  0.005  0.932  0.004        0.670  0.068
+          LSTM                      0.827  0.037  0.774  0.078       0.880  0.052  0.892  0.039        0.599  0.137
+          RANDOM_FOREST             0.810  0.018  0.656  0.037       0.965  0.003  0.961  0.004        0.779  0.044
+          RNN                       0.838  0.041  0.790  0.058       0.886  0.037  0.895  0.041        0.511  0.135
+          TRANSFORMER               0.830  0.033  0.749  0.056       0.912  0.013  0.920  0.023        0.614  0.105
+
+Treinos que divergiram
+      model  diverged  seeds   protocol
+      BIGRU         0     20  principal
+     BILSTM         0     20  principal
+       IRNN         0     20  principal
+TRANSFORMER         0     20  principal
+        GRU         0     20 sem_blocos
+       IRNN         8     20 sem_blocos
+
+Comparações pareadas (A - B)
+  protocol            metric           a    b  rounds  mean_difference  std_difference  ci_low  ci_high  p_corrected  p_uncorrected_t  p_wilcoxon  rounds_a_better  p_holm  significant
+ principal balanced_accuracy      BILSTM LSTM      20           0.0024          0.0171 -0.0159   0.0208       0.7869           0.5360      0.9854                9  1.0000        False
+ principal balanced_accuracy       BIGRU  GRU      20           0.0003          0.0111 -0.0117   0.0123       0.9635           0.9161      0.7936               11  1.0000        False
+ principal balanced_accuracy        IRNN  RNN      20          -0.0459          0.0351 -0.0836  -0.0081       0.0198           0.0000      0.0000                2  0.1584        False
+ principal balanced_accuracy TRANSFORMER  GRU      20          -0.0151          0.0218 -0.0385   0.0084       0.1956           0.0061      0.0064                6  0.9695        False
+ principal               auc      BILSTM LSTM      20           0.0112          0.0136 -0.0034   0.0258       0.1256           0.0016      0.0007               16  0.8795        False
+ principal               auc       BIGRU  GRU      20           0.0045          0.0064 -0.0023   0.0114       0.1849           0.0051      0.0056               15  0.9695        False
+ principal               auc        IRNN  RNN      20          -0.0197          0.0264 -0.0481   0.0086       0.1616           0.0034      0.0019                5  0.9695        False
+ principal               auc TRANSFORMER  GRU      20          -0.0062          0.0097 -0.0166   0.0042       0.2299           0.0102      0.0100                6  0.9695        False
+sem_blocos balanced_accuracy        IRNN  RNN      20          -0.0136          0.0876 -0.1079   0.0806       0.7652           0.4946      0.5958               11  0.8197        False
+sem_blocos balanced_accuracy        IRNN  GRU      20          -0.1334          0.0751 -0.2141  -0.0526       0.0026           0.0000      0.0000                0  0.0106         True
+sem_blocos               auc        IRNN  RNN      20          -0.0298          0.0688 -0.1038   0.0442       0.4098           0.0677      0.0696                7  0.8197        False
+sem_blocos               auc        IRNN  GRU      20          -0.0990          0.0618 -0.1655  -0.0326       0.0057           0.0000      0.0000                0  0.0170         True
+   familia balanced_accuracy      BILSTM LSTM      25          -0.0011          0.0876 -0.1116   0.1093       0.9831           0.9483      0.8532               13  1.0000        False
+   familia balanced_accuracy       BIGRU  GRU      25          -0.0331          0.0710 -0.1227   0.0565       0.4535           0.0287      0.0667               11  1.0000        False
+   familia balanced_accuracy        IRNN  RNN      25          -0.0621          0.0799 -0.1629   0.0386       0.2152           0.0007      0.0006                3  1.0000        False
+   familia balanced_accuracy TRANSFORMER  GRU      25          -0.0340          0.0794 -0.1340   0.0661       0.4904           0.0427      0.0081                5  1.0000        False
+   familia               auc      BILSTM LSTM      25           0.0251          0.0654 -0.0574   0.1076       0.5359           0.0670      0.0236               19  1.0000        False
+   familia               auc       BIGRU  GRU      25           0.0090          0.0384 -0.0393   0.0574       0.7035           0.2509      0.0851               17  1.0000        False
+   familia               auc        IRNN  RNN      25          -0.0351          0.0787 -0.1344   0.0641       0.4721           0.0352      0.0187                7  1.0000        False
+   familia               auc TRANSFORMER  GRU      25          -0.0144          0.0501 -0.0775   0.0487       0.6414           0.1625      0.0626                7  1.0000        False
+
+Saídas em results\analises\novas_arquiteturas

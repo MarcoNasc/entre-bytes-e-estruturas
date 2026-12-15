@@ -1,0 +1,5 @@
+set,class,n,content_after_cut_pct,median_empty_final_steps
+original,goodware,1127,50.22182786157941,19.0
+original,ransomware,722,32.13296398891966,22.0
+novo,goodware,124,39.516129032258064,20.0
+novo,ransomware,270,47.40740740740741,20.0

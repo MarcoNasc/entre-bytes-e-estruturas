@@ -1,0 +1,67 @@
+Conjunto novo: 518 linhas, cópias removidas {'do_original': 1, 'internas': 123}, ficam 394 (124 goodwares, 270 ransomwares)
+seed 42 concluída
+seed 43 concluída
+seed 44 concluída
+seed 45 concluída
+seed 46 concluída
+seed 47 concluída
+seed 48 concluída
+seed 49 concluída
+seed 50 concluída
+seed 51 concluída
+seed 52 concluída
+seed 53 concluída
+seed 54 concluída
+seed 55 concluída
+seed 56 concluída
+seed 57 concluída
+seed 58 concluída
+seed 59 concluída
+seed 60 concluída
+seed 61 concluída
+                             recall    fpr
+set     rule  model                       
+externo 0,5   CAMPOS          0.995  0.106
+              GRU             0.843  0.183
+              RANDOM_FOREST   0.901  0.169
+              RNN             0.842  0.247
+        FP 1% CAMPOS          0.960  0.086
+              GRU             0.584  0.055
+              RANDOM_FOREST   0.519  0.030
+              RNN             0.375  0.033
+        FP 5% CAMPOS          1.000  0.446
+              GRU             0.891  0.253
+              RANDOM_FOREST   0.929  0.232
+              RNN             0.823  0.233
+interno 0,5   CAMPOS          0.987  0.014
+              GRU             0.939  0.046
+              RANDOM_FOREST   0.951  0.049
+              RNN             0.940  0.059
+        FP 1% CAMPOS          0.979  0.011
+              GRU             0.765  0.013
+              RANDOM_FOREST   0.802  0.007
+              RNN             0.510  0.012
+        FP 5% CAMPOS          1.000  0.058
+              GRU             0.953  0.065
+              RANDOM_FOREST   0.967  0.059
+              RNN             0.919  0.059
+                                  ece  brier
+set     model         version               
+externo CAMPOS        original  0.117  0.046
+                      platt     0.044  0.032
+        GRU           original  0.127  0.139
+                      platt     0.109  0.132
+        RANDOM_FOREST original  0.139  0.111
+                      platt     0.086  0.097
+        RNN           original  0.145  0.162
+                      platt     0.130  0.157
+interno CAMPOS        original  0.025  0.011
+                      platt     0.015  0.011
+        GRU           original  0.036  0.045
+                      platt     0.031  0.043
+        RANDOM_FOREST original  0.066  0.039
+                      platt     0.031  0.035
+        RNN           original  0.038  0.052
+                      platt     0.031  0.051
+
+Saídas em results\analises\falsos_positivos

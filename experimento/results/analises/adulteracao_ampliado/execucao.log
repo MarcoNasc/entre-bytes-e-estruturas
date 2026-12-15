@@ -1,0 +1,31 @@
+Conjunto novo: 518 linhas, cópias removidas {'do_original': 1, 'internas': 123}, ficam 394 (124 goodwares, 270 ransomwares)
+seed 42 antes concluído
+seed 42 depois concluído
+seed 43 antes concluído
+seed 43 depois concluído
+seed 44 antes concluído
+seed 44 depois concluído
+ataque                            nenhum  copiar  melhor_de_20
+set         model         fase                                
+interno     CAMPOS        antes    0.979   0.951         0.859
+                          depois   0.985   0.813         0.529
+            GRU           antes    0.942   0.740         0.269
+                          depois   0.936   0.749         0.269
+            RANDOM_FOREST antes    0.927   0.832         0.664
+                          depois   0.896   0.657         0.419
+            RNN           antes    0.945   0.872         0.676
+                          depois   0.939   0.768         0.425
+            XCEPTION      antes    0.924   0.820         0.587
+                          depois   0.979   0.905         0.560
+maraudermap CAMPOS        antes    0.813   0.845         0.684
+                          depois   0.822   0.843         0.691
+            GRU           antes    0.743   0.603         0.153
+                          depois   0.780   0.710         0.349
+            RANDOM_FOREST antes    0.802   0.736         0.628
+                          depois   0.709   0.626         0.539
+            RNN           antes    0.715   0.658         0.400
+                          depois   0.750   0.659         0.377
+            XCEPTION      antes    0.709   0.635         0.490
+                          depois   0.802   0.810         0.636
+
+Saídas em results\analises\adulteracao_ampliado

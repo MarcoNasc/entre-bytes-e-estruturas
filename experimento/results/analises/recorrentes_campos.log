@@ -1,0 +1,57 @@
+dispositivo: cuda
+Conjunto novo: 518 linhas, c�pias removidas {'do_original': 1, 'internas': 123}, ficam 394 (124 goodwares, 270 ransomwares)
+seed 42: 31 s
+seed 43: 41 s
+seed 44: 38 s
+seed 45: 45 s
+seed 46: 37 s
+seed 47: 40 s
+seed 48: 35 s
+seed 49: 48 s
+seed 50: 43 s
+seed 51: 45 s
+seed 52: 65 s
+seed 53: 59 s
+seed 54: 59 s
+seed 55: 59 s
+seed 56: 42 s
+seed 57: 41 s
+seed 58: 60 s
+seed 59: 46 s
+seed 60: 59 s
+seed 61: 55 s
+
+Acur�cia balanceada m�dia:
+                  mesma_coleta   2024  rands  outras_fontes
+RNN_CAMPOS              0.974  0.911  0.828          0.728
+GRU_CAMPOS              0.974  0.875  0.820          0.693
+RNN_EMBARALHADO         0.965  0.893  0.810          0.731
+GRU_EMBARALHADO         0.969  0.910  0.811          0.721
+MLP_CAMPOS              0.980  0.934  0.829          0.687
+CAMPOS                  0.986  0.944  0.832          0.866
+GRU                     0.946  0.830  0.717          0.766
+
+Compara��es:
+      conjunto          a               b  diferenca  ic95_low  ic95_high      p  p_holm
+ mesma_coleta GRU_CAMPOS GRU_EMBARALHADO     0.0049   -0.0120     0.0218 0.5529  0.8546
+ mesma_coleta RNN_CAMPOS RNN_EMBARALHADO     0.0090   -0.0051     0.0231 0.1984  0.5951
+ mesma_coleta GRU_CAMPOS      MLP_CAMPOS    -0.0054   -0.0193     0.0085 0.4273  0.8546
+ mesma_coleta GRU_CAMPOS          CAMPOS    -0.0122   -0.0208    -0.0036 0.0078  0.0312
+ mesma_coleta GRU_CAMPOS             GRU     0.0280    0.0100     0.0460 0.0041  0.0204
+         2024 GRU_CAMPOS GRU_EMBARALHADO    -0.0353   -0.0636    -0.0092 0.0090  0.0270
+         2024 RNN_CAMPOS RNN_EMBARALHADO     0.0181   -0.0072     0.0429 0.1490  0.1500
+         2024 GRU_CAMPOS      MLP_CAMPOS    -0.0596   -0.0923    -0.0328 0.0005  0.0025
+         2024 GRU_CAMPOS          CAMPOS    -0.0695   -0.1168    -0.0330 0.0005  0.0025
+         2024 GRU_CAMPOS             GRU     0.0447   -0.0050     0.0887 0.0750  0.1500
+        rands GRU_CAMPOS GRU_EMBARALHADO     0.0089   -0.0200     0.0505 0.6380  0.9150
+        rands RNN_CAMPOS RNN_EMBARALHADO     0.0185   -0.0169     0.0578 0.3700  0.9150
+        rands GRU_CAMPOS      MLP_CAMPOS    -0.0092   -0.0265     0.0132 0.3050  0.9150
+        rands GRU_CAMPOS          CAMPOS    -0.0116   -0.0268     0.0024 0.1120  0.4480
+        rands GRU_CAMPOS             GRU     0.1030    0.0584     0.1375 0.0005  0.0025
+outras_fontes GRU_CAMPOS GRU_EMBARALHADO    -0.0281   -0.0682     0.0090 0.1410  0.4230
+outras_fontes RNN_CAMPOS RNN_EMBARALHADO    -0.0028   -0.0373     0.0305 0.8970  1.0000
+outras_fontes GRU_CAMPOS      MLP_CAMPOS     0.0063   -0.0298     0.0459 0.7690  1.0000
+outras_fontes GRU_CAMPOS          CAMPOS    -0.1727   -0.2021    -0.1411 0.0005  0.0025
+outras_fontes GRU_CAMPOS             GRU    -0.0729   -0.1097    -0.0379 0.0005  0.0025
+
+Sa�das em results\analises\recorrentes_campos

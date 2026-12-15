@@ -1,0 +1,209 @@
+Conjunto novo: 518 linhas, cópias removidas {'do_original': 1, 'internas': 123}, ficam 394 (124 goodwares, 270 ransomwares)
+ampliado 42: treino 33922 (27% ransomware), validação 7270, teste: original 278, rands 6992, outro_malware 1453
+outro_malware 42: treino 40700 (23% ransomware), validação 8723, teste: original 278, rands 6992, outro_malware 1453
+tempo 42: treino 26390 (19% ransomware), validação 5655, teste: passado 5656, futuro 8912
+ampliado 43: treino 33922 (27% ransomware), validação 7270, teste: original 278, rands 6992, outro_malware 1453
+outro_malware 43: treino 40700 (23% ransomware), validação 8723, teste: original 278, rands 6992, outro_malware 1453
+tempo 43: treino 26390 (19% ransomware), validação 5655, teste: passado 5656, futuro 8912
+ampliado 44: treino 33922 (27% ransomware), validação 7270, teste: original 278, rands 6992, outro_malware 1453
+outro_malware 44: treino 40700 (23% ransomware), validação 8723, teste: original 278, rands 6992, outro_malware 1453
+tempo 44: treino 26390 (19% ransomware), validação 5655, teste: passado 5656, futuro 8912
+familias 0: treino 31231 (26% ransomware), validação 5512, teste: teste 9870
+familias 1: treino 31812 (27% ransomware), validação 5614, teste: teste 9187
+familias 2: treino 31812 (27% ransomware), validação 5615, teste: teste 9186
+familias 3: treino 31813 (27% ransomware), validação 5615, teste: teste 9185
+familias 4: treino 31813 (27% ransomware), validação 5615, teste: teste 9185
+aleatorio 0: treino 31696 (27% ransomware), validação 5594, teste: teste 9323
+aleatorio 1: treino 31696 (27% ransomware), validação 5594, teste: teste 9323
+aleatorio 2: treino 31696 (27% ransomware), validação 5594, teste: teste 9323
+aleatorio 3: treino 31697 (27% ransomware), validação 5594, teste: teste 9322
+aleatorio 4: treino 31697 (27% ransomware), validação 5594, teste: teste 9322
+antes 42: pronto
+antes 43: pronto
+antes 44: pronto
+ampliado 42 LOGREG: 3 s
+ampliado 42 RANDOM_FOREST: 13 s
+ampliado 42 CAMPOS: 3 s
+ampliado 42 CAMPOS_SEM_ORIGEM: 2 s
+ampliado 42 RNN: 87 s, 24 épocas (melhor 9)
+ampliado 42 LSTM: 75 s, 19 épocas (melhor 4)
+ampliado 42 GRU: 76 s, 20 épocas (melhor 5)
+src\evaluate.py:30: RuntimeWarning: overflow encountered in exp
+  probabilities = 1.0 / (1.0 + np.exp(-logits))
+src\evaluate.py:30: RuntimeWarning: overflow encountered in exp
+  probabilities = 1.0 / (1.0 + np.exp(-logits))
+src\evaluate.py:30: RuntimeWarning: overflow encountered in exp
+  probabilities = 1.0 / (1.0 + np.exp(-logits))
+src\evaluate.py:30: RuntimeWarning: overflow encountered in exp
+  probabilities = 1.0 / (1.0 + np.exp(-logits))
+src\evaluate.py:30: RuntimeWarning: overflow encountered in exp
+  probabilities = 1.0 / (1.0 + np.exp(-logits))
+src\evaluate.py:30: RuntimeWarning: overflow encountered in exp
+  probabilities = 1.0 / (1.0 + np.exp(-logits))
+src\evaluate.py:30: RuntimeWarning: overflow encountered in exp
+  probabilities = 1.0 / (1.0 + np.exp(-logits))
+ampliado 42 IRNN: 85 s, 23 épocas (melhor 8)
+ampliado 42 BILSTM: 98 s, 23 épocas (melhor 8)
+ampliado 42 BIGRU: 90 s, 21 épocas (melhor 6)
+ampliado 42 TRANSFORMER: 127 s, 21 épocas (melhor 6)
+ampliado 42 CONV_RNN: 141 s, 30 épocas (melhor 15)
+ampliado 42 CONV_LSTM: 105 s, 22 épocas (melhor 7)
+ampliado 42 CONV_GRU: 109 s, 23 épocas (melhor 8)
+ampliado 42 CNN_PEQUENA: 129 s, 22 épocas (melhor 7)
+ampliado 43 LOGREG: 2 s
+ampliado 43 RANDOM_FOREST: 12 s
+ampliado 43 CAMPOS: 2 s
+ampliado 43 CAMPOS_SEM_ORIGEM: 2 s
+ampliado 43 RNN: 127 s, 33 épocas (melhor 18)
+ampliado 43 LSTM: 76 s, 19 épocas (melhor 4)
+ampliado 43 GRU: 81 s, 21 épocas (melhor 6)
+ampliado 43 IRNN: 83 s, 22 épocas (melhor 7)
+ampliado 43 BILSTM: 86 s, 20 épocas (melhor 5)
+ampliado 43 BIGRU: 79 s, 19 épocas (melhor 4)
+ampliado 43 TRANSFORMER: 133 s, 23 épocas (melhor 8)
+ampliado 43 CONV_RNN: 112 s, 24 épocas (melhor 9)
+ampliado 43 CONV_LSTM: 113 s, 24 épocas (melhor 9)
+ampliado 43 CONV_GRU: 96 s, 20 épocas (melhor 5)
+ampliado 43 CNN_PEQUENA: 115 s, 20 épocas (melhor 5)
+ampliado 44 LOGREG: 2 s
+ampliado 44 RANDOM_FOREST: 13 s
+ampliado 44 CAMPOS: 2 s
+ampliado 44 CAMPOS_SEM_ORIGEM: 2 s
+ampliado 44 RNN: 97 s, 26 épocas (melhor 11)
+ampliado 44 LSTM: 84 s, 22 épocas (melhor 7)
+ampliado 44 GRU: 69 s, 19 épocas (melhor 4)
+src\evaluate.py:30: RuntimeWarning: overflow encountered in exp
+  probabilities = 1.0 / (1.0 + np.exp(-logits))
+src\evaluate.py:30: RuntimeWarning: overflow encountered in exp
+  probabilities = 1.0 / (1.0 + np.exp(-logits))
+src\evaluate.py:30: RuntimeWarning: overflow encountered in exp
+  probabilities = 1.0 / (1.0 + np.exp(-logits))
+ampliado 44 IRNN: 110 s, 29 épocas (melhor 14)
+ampliado 44 BILSTM: 80 s, 19 épocas (melhor 4)
+ampliado 44 BIGRU: 75 s, 18 épocas (melhor 3)
+ampliado 44 TRANSFORMER: 137 s, 23 épocas (melhor 8)
+ampliado 44 CONV_RNN: 118 s, 25 épocas (melhor 10)
+ampliado 44 CONV_LSTM: 128 s, 27 épocas (melhor 12)
+ampliado 44 CONV_GRU: 89 s, 19 épocas (melhor 4)
+ampliado 44 CNN_PEQUENA: 138 s, 24 épocas (melhor 9)
+== ampliado concluído
+outro_malware 42 RANDOM_FOREST: 17 s
+outro_malware 42 CAMPOS: 3 s
+outro_malware 42 CAMPOS_SEM_ORIGEM: 3 s
+outro_malware 42 RNN: 138 s, 30 épocas (melhor 15)
+outro_malware 42 GRU: 98 s, 22 épocas (melhor 7)
+outro_malware 42 CONV_LSTM: 142 s, 25 épocas (melhor 10)
+outro_malware 42 CNN_PEQUENA: 144 s, 21 épocas (melhor 6)
+outro_malware 43 RANDOM_FOREST: 17 s
+outro_malware 43 CAMPOS: 3 s
+outro_malware 43 CAMPOS_SEM_ORIGEM: 3 s
+outro_malware 43 RNN: 154 s, 34 épocas (melhor 19)
+outro_malware 43 GRU: 80 s, 18 épocas (melhor 3)
+outro_malware 43 CONV_LSTM: 154 s, 27 épocas (melhor 12)
+outro_malware 43 CNN_PEQUENA: 142 s, 21 épocas (melhor 6)
+outro_malware 44 RANDOM_FOREST: 16 s
+outro_malware 44 CAMPOS: 3 s
+outro_malware 44 CAMPOS_SEM_ORIGEM: 3 s
+outro_malware 44 RNN: 143 s, 33 épocas (melhor 18)
+outro_malware 44 GRU: 85 s, 19 épocas (melhor 4)
+outro_malware 44 CONV_LSTM: 119 s, 21 épocas (melhor 6)
+outro_malware 44 CNN_PEQUENA: 169 s, 24 épocas (melhor 9)
+== outro_malware concluído
+tempo 42 RANDOM_FOREST: 11 s
+tempo 42 CAMPOS: 2 s
+tempo 42 CAMPOS_SEM_ORIGEM: 2 s
+tempo 42 RNN: 90 s, 31 épocas (melhor 16)
+tempo 42 GRU: 66 s, 21 épocas (melhor 6)
+tempo 42 CONV_LSTM: 92 s, 23 épocas (melhor 8)
+tempo 42 CNN_PEQUENA: 130 s, 27 épocas (melhor 12)
+tempo 43 RANDOM_FOREST: 11 s
+tempo 43 CAMPOS: 2 s
+tempo 43 CAMPOS_SEM_ORIGEM: 2 s
+tempo 43 RNN: 89 s, 30 épocas (melhor 15)
+tempo 43 GRU: 61 s, 19 épocas (melhor 4)
+tempo 43 CONV_LSTM: 100 s, 25 épocas (melhor 10)
+tempo 43 CNN_PEQUENA: 97 s, 20 épocas (melhor 5)
+tempo 44 RANDOM_FOREST: 11 s
+tempo 44 CAMPOS: 2 s
+tempo 44 CAMPOS_SEM_ORIGEM: 2 s
+tempo 44 RNN: 131 s, 42 épocas (melhor 27)
+tempo 44 GRU: 60 s, 19 épocas (melhor 4)
+tempo 44 CONV_LSTM: 102 s, 27 épocas (melhor 12)
+tempo 44 CNN_PEQUENA: 102 s, 22 épocas (melhor 7)
+== tempo concluído
+familias 0 RANDOM_FOREST: 12 s
+familias 0 CAMPOS: 2 s
+familias 0 CAMPOS_SEM_ORIGEM: 2 s
+familias 0 RNN: 100 s, 30 épocas (melhor 15)
+familias 0 GRU: 73 s, 21 épocas (melhor 6)
+familias 0 CONV_LSTM: 88 s, 20 épocas (melhor 5)
+familias 0 CNN_PEQUENA: 116 s, 22 épocas (melhor 7)
+familias 1 RANDOM_FOREST: 12 s
+familias 1 CAMPOS: 3 s
+familias 1 CAMPOS_SEM_ORIGEM: 2 s
+familias 1 RNN: 109 s, 31 épocas (melhor 16)
+familias 1 GRU: 63 s, 18 épocas (melhor 3)
+familias 1 CONV_LSTM: 105 s, 23 épocas (melhor 8)
+familias 1 CNN_PEQUENA: 124 s, 23 épocas (melhor 8)
+familias 2 RANDOM_FOREST: 11 s
+familias 2 CAMPOS: 3 s
+familias 2 CAMPOS_SEM_ORIGEM: 3 s
+familias 2 RNN: 115 s, 33 épocas (melhor 18)
+familias 2 GRU: 68 s, 19 épocas (melhor 4)
+familias 2 CONV_LSTM: 110 s, 24 épocas (melhor 9)
+familias 2 CNN_PEQUENA: 144 s, 26 épocas (melhor 11)
+familias 3 RANDOM_FOREST: 12 s
+familias 3 CAMPOS: 3 s
+familias 3 CAMPOS_SEM_ORIGEM: 2 s
+familias 3 RNN: 113 s, 33 épocas (melhor 18)
+familias 3 GRU: 68 s, 19 épocas (melhor 4)
+familias 3 CONV_LSTM: 130 s, 29 épocas (melhor 14)
+familias 3 CNN_PEQUENA: 113 s, 21 épocas (melhor 6)
+familias 4 RANDOM_FOREST: 13 s
+familias 4 CAMPOS: 3 s
+familias 4 CAMPOS_SEM_ORIGEM: 2 s
+familias 4 RNN: 113 s, 32 épocas (melhor 17)
+familias 4 GRU: 70 s, 19 épocas (melhor 4)
+familias 4 CONV_LSTM: 100 s, 22 épocas (melhor 7)
+familias 4 CNN_PEQUENA: 106 s, 19 épocas (melhor 4)
+== familias concluído
+aleatorio 0 RANDOM_FOREST: 12 s
+aleatorio 0 CAMPOS: 3 s
+aleatorio 0 CAMPOS_SEM_ORIGEM: 2 s
+aleatorio 0 RNN: 135 s, 38 épocas (melhor 23)
+aleatorio 0 GRU: 72 s, 20 épocas (melhor 5)
+aleatorio 0 CONV_LSTM: 106 s, 23 épocas (melhor 8)
+aleatorio 0 CNN_PEQUENA: 122 s, 22 épocas (melhor 7)
+aleatorio 1 RANDOM_FOREST: 12 s
+aleatorio 1 CAMPOS: 3 s
+aleatorio 1 CAMPOS_SEM_ORIGEM: 2 s
+aleatorio 1 RNN: 129 s, 36 épocas (melhor 21)
+aleatorio 1 GRU: 71 s, 19 épocas (melhor 4)
+aleatorio 1 CONV_LSTM: 111 s, 24 épocas (melhor 9)
+aleatorio 1 CNN_PEQUENA: 108 s, 20 épocas (melhor 5)
+aleatorio 2 RANDOM_FOREST: 12 s
+aleatorio 2 CAMPOS: 3 s
+aleatorio 2 CAMPOS_SEM_ORIGEM: 2 s
+aleatorio 2 RNN: 125 s, 35 épocas (melhor 20)
+aleatorio 2 GRU: 85 s, 24 épocas (melhor 9)
+aleatorio 2 CONV_LSTM: 115 s, 25 épocas (melhor 10)
+aleatorio 2 CNN_PEQUENA: 142 s, 26 épocas (melhor 11)
+aleatorio 3 RANDOM_FOREST: 12 s
+aleatorio 3 CAMPOS: 3 s
+aleatorio 3 CAMPOS_SEM_ORIGEM: 3 s
+aleatorio 3 RNN: 143 s, 41 épocas (melhor 26)
+aleatorio 3 GRU: 67 s, 19 épocas (melhor 4)
+aleatorio 3 CONV_LSTM: 97 s, 21 épocas (melhor 6)
+aleatorio 3 CNN_PEQUENA: 112 s, 20 épocas (melhor 5)
+aleatorio 4 RANDOM_FOREST: 12 s
+aleatorio 4 CAMPOS: 3 s
+aleatorio 4 CAMPOS_SEM_ORIGEM: 3 s
+aleatorio 4 RNN: 131 s, 37 épocas (melhor 22)
+aleatorio 4 GRU: 80 s, 22 épocas (melhor 7)
+aleatorio 4 CONV_LSTM: 99 s, 21 épocas (melhor 6)
+aleatorio 4 CNN_PEQUENA: 133 s, 24 épocas (melhor 9)
+== aleatorio concluído
+ampliado 42 XCEPTION: 4368 s, 28 épocas (melhor 13)
+ampliado 43 XCEPTION: 2995 s, 19 épocas (melhor 4)
+ampliado 44 XCEPTION: 3455 s, 22 épocas (melhor 7)
+== tudo concluído

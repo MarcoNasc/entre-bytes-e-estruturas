@@ -1,0 +1,16 @@
+{
+  "python": "3.12.13 | packaged by Anaconda, Inc. | (main, Mar 19 2026, 20:16:45) [MSC v.1942 64 bit (AMD64)]",
+  "sistema": "Windows-11-10.0.26300-SP0",
+  "processador": "Intel64 Family 6 Model 170 Stepping 4, GenuineIntel",
+  "numpy": "2.5.0",
+  "pandas": "3.0.3",
+  "scipy": "1.18.0",
+  "sklearn": "1.9.0",
+  "torch": "2.14.1+cu130",
+  "xgboost": "3.4.1",
+  "tabpfn": "10.3.0",
+  "tabicl": "2.2.1",
+  "cuda_do_torch": "13.0",
+  "gpu": "NVIDIA GeForce RTX 4070 Laptop GPU",
+  "driver_nvidia": "621.47"
+}
