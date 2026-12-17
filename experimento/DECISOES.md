@@ -3585,8 +3585,10 @@ execute o notebook. Exportadas em 10/12/2026 (PDF e PNG), já com o termo "mesma
 | `testes_externos` | Acurácia balanceada no teste na mesma coleta, no RanDS e nas outras fontes (A21) | Treino só no dataset original; pontos claros: as 20 divisões; barra: desvio-padrão |
 | `treino_ampliado` | Antes e depois de treinar com o RanDS, em dados fora do treino (A24) | Círculo vazio: só o dataset original; cheio: com o RanDS; média de 3 divisões |
 
-O notebook também resume a A14 à A17 nas seções 7 (CNN do grupo) e 8 (arquivo inteiro), com tabelas e testes, as A21, A22 e
-A24 a A28 nas seções 9 (dados de outros grupos) e 10 (treino ampliado), e as A18 a A20 e A23 na seção 11 (uso mais exigente).
+O notebook organiza todas as análises em quatro partes, uma por pergunta: I, a RNN e o que a fez funcionar (seções 2 a 4);
+II, modelo ou representação (seções 5 a 9, com a CNN do grupo na seção 8 e o arquivo inteiro na 9); III, o resultado fora da
+coleta (seções 10 a 14, com os dados de outros grupos na 11 e o treino ampliado na 12); e IV, os limites (seções 15 a 18, com a
+adulteração na 15 e os falsos positivos na 16). Em cada parte, as análises de apoio ficam numa seção final de outras análises.
 
 As barras de desvio-padrão descrevem a variação entre rodadas e não servem para julgar significância; para isso, ver os testes
 pareados.
