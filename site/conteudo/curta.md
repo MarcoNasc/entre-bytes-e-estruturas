@@ -1,5 +1,6 @@
 ---
 frase: a forma de representar o início do arquivo pesou mais que a escolha do modelo; e os testes mais duros mostram que parte do que os modelos aprendem é a origem dos arquivos, e não o que torna um programa um ransomware.
+aviso: Esta é a versão curta: as quatro perguntas, as respostas e os números principais. A <a href="completo.html">versão completa</a> traz as 50 análises, os testes estatísticos e os cuidados de cada resultado.
 destaques:
   - 0,941 | da RNN na mesma coleta, depois de mudar só a forma de entregar os bytes
   - 0,986 | do Random Forest com 41 campos lidos do cabeçalho, no mesmo teste

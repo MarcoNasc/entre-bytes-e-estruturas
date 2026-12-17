@@ -83,3 +83,37 @@ td.melhor { background: rgba(63, 185, 80, 0.2); }
   .destaques { grid-template-columns: 1fr 1fr; }
   .destaque .valor { font-size: 1.6rem; }
 }
+
+/* ---------------------------------------------------------------- versão completa */
+h1.parte { margin: 3.2rem 0 1.2rem; padding-top: 2.2rem; border-top: 2px solid var(--borda); font-size: clamp(1.8rem, 4.5vw, 2.4rem); }
+.parte-rotulo { display: block; margin-bottom: 0.3rem; color: var(--laranja); font: 700 0.85rem/1.2 var(--fonte); letter-spacing: 0.08em; text-transform: uppercase; }
+main > h2 { margin-top: 2.6rem; }
+h3 { margin: 1.8rem 0 0.7rem; color: var(--titulo); font: 650 1.2rem/1.35 var(--fonte); }
+h4 { margin: 1.4rem 0 0.6rem; color: var(--titulo); font-size: 1.02rem; }
+main > table, .detalhe-corpo > table { display: block; overflow-x: auto; margin: 1rem 0 1.4rem; }
+.tabela { margin: 1rem 0 1.4rem; }
+details.numeros.solta { margin: 0 0 1.4rem; }
+.rolagem-grafico { overflow-x: auto; }
+
+/* análises de apoio, recolhidas */
+details.detalhe { margin: 0.8rem 0; border: 1px solid var(--borda); border-radius: 10px; background: rgba(22, 27, 34, 0.5); }
+details.detalhe > summary { cursor: pointer; list-style: none; padding: 0.8rem 1rem; display: flex; gap: 0.6rem; align-items: baseline; color: var(--titulo); font-weight: 600; }
+details.detalhe > summary::-webkit-details-marker { display: none; }
+details.detalhe > summary::before { content: "▸"; color: var(--texto-fraco); }
+details.detalhe[open] > summary::before { content: "▾"; }
+details.detalhe > summary:hover { background: var(--fundo-2); border-radius: 10px; }
+.detalhe-corpo { padding: 0 1rem 0.6rem; }
+.detalhe-corpo > :first-child { margin-top: 0.2rem; }
+
+/* sumário lateral, só em telas largas */
+.sumario { display: none; }
+@media (min-width: 1280px) {
+  .sumario { display: block; position: fixed; top: 4.6rem; bottom: 1rem; overflow-y: auto; width: 230px;
+    left: max(1rem, calc(50% - var(--coluna) / 2 - 290px)); font-size: 0.82rem; line-height: 1.35; padding-right: 0.5rem; }
+  .sumario p { margin: 0 0 0.6rem; color: var(--texto-fraco); font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; font-size: 0.75rem; }
+  .sumario a { display: block; padding: 0.22rem 0 0.22rem 0.7rem; border-left: 2px solid var(--borda); color: var(--texto-fraco); }
+  .sumario a.nivel-parte { margin-top: 0.7rem; color: var(--texto); font-weight: 600; }
+  .sumario a.ativo { color: var(--titulo); border-left-color: var(--laranja); }
+  .sumario a:hover { color: var(--titulo); text-decoration: none; }
+}
+.grafico-cabecalho { margin: 0 0 0.4rem; color: var(--texto-fraco); font-size: 0.85rem; font-weight: 600; }

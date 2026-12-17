@@ -6,7 +6,7 @@
   <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
    <cc:Work>
     <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
-    <dc:date>2026-12-17T03:09:08.621105</dc:date>
+    <dc:date>2026-12-17T03:26:00.126331</dc:date>
     <dc:format>image/svg+xml</dc:format>
     <dc:creator>
      <cc:Agent>
@@ -43,7 +43,7 @@ L 92.89127 54.413592
 L 92.89127 26.733544 
 L 55.05064 26.733544 
 z
-" clip-path="url(#p178563318e)" style="fill: #9db4ce; stroke: #333333; stroke-width: 0.7; stroke-linejoin: miter"/>
+" clip-path="url(#p3603c23c7e)" style="fill: #9db4ce; stroke: #333333; stroke-width: 0.7; stroke-linejoin: miter"/>
    </g>
    <g id="patch_4">
     <path d="M 92.89127 54.413592 
@@ -51,7 +51,7 @@ L 319.935049 54.413592
 L 319.935049 26.733544 
 L 92.89127 26.733544 
 z
-" clip-path="url(#p178563318e)" style="fill: #dce6c8; stroke: #333333; stroke-width: 0.7; stroke-linejoin: miter"/>
+" clip-path="url(#p3603c23c7e)" style="fill: #dce6c8; stroke: #333333; stroke-width: 0.7; stroke-linejoin: miter"/>
    </g>
    <g id="patch_5">
     <path d="M 319.935049 54.413592 
@@ -59,7 +59,7 @@ L 357.775678 54.413592
 L 357.775678 26.733544 
 L 319.935049 26.733544 
 z
-" clip-path="url(#p178563318e)" style="fill: url(#h4e56baa236); stroke: #333333; stroke-width: 0.7; stroke-linejoin: miter"/>
+" clip-path="url(#p3603c23c7e)" style="fill: url(#h61f2a38e39); stroke: #333333; stroke-width: 0.7; stroke-linejoin: miter"/>
    </g>
    <g id="patch_6">
     <path d="M 55.05064 99.05883 
@@ -67,7 +67,7 @@ L 126.001821 99.05883
 L 126.001821 71.378782 
 L 55.05064 71.378782 
 z
-" clip-path="url(#p178563318e)" style="fill: #9db4ce; stroke: #333333; stroke-width: 0.7; stroke-linejoin: miter"/>
+" clip-path="url(#p3603c23c7e)" style="fill: #9db4ce; stroke: #333333; stroke-width: 0.7; stroke-linejoin: miter"/>
    </g>
    <g id="patch_7">
     <path d="M 126.001821 99.05883 
@@ -75,7 +75,7 @@ L 353.0456 99.05883
 L 353.0456 71.378782 
 L 126.001821 71.378782 
 z
-" clip-path="url(#p178563318e)" style="fill: #dce6c8; stroke: #333333; stroke-width: 0.7; stroke-linejoin: miter"/>
+" clip-path="url(#p3603c23c7e)" style="fill: #dce6c8; stroke: #333333; stroke-width: 0.7; stroke-linejoin: miter"/>
    </g>
    <g id="patch_8">
     <path d="M 353.0456 99.05883 
@@ -83,7 +83,7 @@ L 357.775678 99.05883
 L 357.775678 71.378782 
 L 353.0456 71.378782 
 z
-" clip-path="url(#p178563318e)" style="fill: url(#h4e56baa236); stroke: #333333; stroke-width: 0.7; stroke-linejoin: miter"/>
+" clip-path="url(#p3603c23c7e)" style="fill: url(#h61f2a38e39); stroke: #333333; stroke-width: 0.7; stroke-linejoin: miter"/>
    </g>
    <g id="matplotlib.axis_1"/>
    <g id="matplotlib.axis_2">
@@ -1094,7 +1094,7 @@ L 107.672766 54.413592
 L 107.672766 26.733544 
 L 104.716466 26.733544 
 z
-" clip-path="url(#p178563318e)" style="fill: #c0392b"/>
+" clip-path="url(#p3603c23c7e)" style="fill: #c0392b"/>
    </g>
    <g id="text_6">
     <!-- área DOS -->
@@ -1182,7 +1182,7 @@ L 140.783317 99.05883
 L 140.783317 71.378782 
 L 137.827018 71.378782 
 z
-" clip-path="url(#p178563318e)" style="fill: #c0392b"/>
+" clip-path="url(#p3603c23c7e)" style="fill: #c0392b"/>
    </g>
    <g id="text_9">
     <!-- ponto de entrada na posição 168 -->
@@ -1484,7 +1484,7 @@ L 92.89127 176.573592
 L 92.89127 148.893544 
 L 55.05064 148.893544 
 z
-" clip-path="url(#p3e27049568)" style="fill: #9db4ce; stroke: #333333; stroke-width: 0.7; stroke-linejoin: miter"/>
+" clip-path="url(#pac676f22b9)" style="fill: #9db4ce; stroke: #333333; stroke-width: 0.7; stroke-linejoin: miter"/>
    </g>
    <g id="patch_13">
     <path d="M 92.89127 176.573592 
@@ -1492,7 +1492,7 @@ L 206.413159 176.573592
 L 206.413159 148.893544 
 L 92.89127 148.893544 
 z
-" clip-path="url(#p3e27049568)" style="fill: #ffffff; stroke: #333333; stroke-width: 0.7; stroke-linejoin: miter"/>
+" clip-path="url(#pac676f22b9)" style="fill: #ffffff; stroke: #333333; stroke-width: 0.7; stroke-linejoin: miter"/>
    </g>
    <g id="patch_14">
     <path d="M 206.413159 176.573592 
@@ -1500,7 +1500,7 @@ L 433.456938 176.573592
 L 433.456938 148.893544 
 L 206.413159 148.893544 
 z
-" clip-path="url(#p3e27049568)" style="fill: #dce6c8; stroke: #333333; stroke-width: 0.7; stroke-linejoin: miter"/>
+" clip-path="url(#pac676f22b9)" style="fill: #dce6c8; stroke: #333333; stroke-width: 0.7; stroke-linejoin: miter"/>
    </g>
    <g id="patch_15">
     <path d="M 55.05064 221.21883 
@@ -1508,7 +1508,7 @@ L 126.001821 221.21883
 L 126.001821 193.538782 
 L 55.05064 193.538782 
 z
-" clip-path="url(#p3e27049568)" style="fill: #9db4ce; stroke: #333333; stroke-width: 0.7; stroke-linejoin: miter"/>
+" clip-path="url(#pac676f22b9)" style="fill: #9db4ce; stroke: #333333; stroke-width: 0.7; stroke-linejoin: miter"/>
    </g>
    <g id="patch_16">
     <path d="M 126.001821 221.21883 
@@ -1516,7 +1516,7 @@ L 206.413159 221.21883
 L 206.413159 193.538782 
 L 126.001821 193.538782 
 z
-" clip-path="url(#p3e27049568)" style="fill: #ffffff; stroke: #333333; stroke-width: 0.7; stroke-linejoin: miter"/>
+" clip-path="url(#pac676f22b9)" style="fill: #ffffff; stroke: #333333; stroke-width: 0.7; stroke-linejoin: miter"/>
    </g>
    <g id="patch_17">
     <path d="M 206.413159 221.21883 
@@ -1524,7 +1524,7 @@ L 433.456938 221.21883
 L 433.456938 193.538782 
 L 206.413159 193.538782 
 z
-" clip-path="url(#p3e27049568)" style="fill: #dce6c8; stroke: #333333; stroke-width: 0.7; stroke-linejoin: miter"/>
+" clip-path="url(#pac676f22b9)" style="fill: #dce6c8; stroke: #333333; stroke-width: 0.7; stroke-linejoin: miter"/>
    </g>
    <g id="matplotlib.axis_3"/>
    <g id="matplotlib.axis_4">
@@ -1715,7 +1715,7 @@ L 221.194655 176.573592
 L 221.194655 148.893544 
 L 218.238356 148.893544 
 z
-" clip-path="url(#p3e27049568)" style="fill: #c0392b"/>
+" clip-path="url(#pac676f22b9)" style="fill: #c0392b"/>
    </g>
    <g id="text_19">
     <!-- área DOS -->
@@ -1790,7 +1790,7 @@ L 221.194655 221.21883
 L 221.194655 193.538782 
 L 218.238356 193.538782 
 z
-" clip-path="url(#p3e27049568)" style="fill: #c0392b"/>
+" clip-path="url(#pac676f22b9)" style="fill: #c0392b"/>
    </g>
    <g id="text_22">
     <!-- ponto de entrada na posição 552 nos dois arquivos -->
@@ -1969,20 +1969,20 @@ z
    <g id="line2d_5">
     <path d="M 219.716505 176.573592 
 L 219.716505 193.538782 
-" clip-path="url(#p3e27049568)" style="fill: none; stroke-dasharray: 3.33,1.44; stroke-dashoffset: 0; stroke: #c0392b; stroke-width: 0.9"/>
+" clip-path="url(#pac676f22b9)" style="fill: none; stroke-dasharray: 3.33,1.44; stroke-dashoffset: 0; stroke: #c0392b; stroke-width: 0.9"/>
    </g>
   </g>
  </g>
  <defs>
-  <clipPath id="p178563318e">
+  <clipPath id="p3603c23c7e">
    <rect x="54.16375" y="24.947734" width="380.180078" height="93.755"/>
   </clipPath>
-  <clipPath id="p3e27049568">
+  <clipPath id="pac676f22b9">
    <rect x="54.16375" y="147.107734" width="380.180078" height="93.755"/>
   </clipPath>
  </defs>
  <defs>
-  <pattern id="h4e56baa236" patternUnits="userSpaceOnUse" x="0" y="0" width="72" height="72">
+  <pattern id="h61f2a38e39" patternUnits="userSpaceOnUse" x="0" y="0" width="72" height="72">
    <rect x="0" y="0" width="73" height="73" fill="#ffffff"/>
    <path d="M -36 36 
 L 36 -36 
