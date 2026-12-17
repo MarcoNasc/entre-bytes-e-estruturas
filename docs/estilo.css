@@ -28,6 +28,12 @@ strong { color: var(--titulo); }
 .topo-links { display: flex; gap: 1.1rem; flex-wrap: wrap; font-size: 0.9rem; }
 .topo-links a { color: var(--texto-fraco); }
 .topo-links a:hover { color: var(--titulo); text-decoration: none; }
+.topo-links a.lingua { padding: 0 0.45rem; border: 1px solid var(--borda); border-radius: 6px; font-size: 0.8rem; font-weight: 600; letter-spacing: 0.04em; }
+.topo-links .curto { display: none; }
+@media (max-width: 560px) {
+  .topo-links .longo { display: none; }
+  .topo-links .curto { display: inline; }
+}
 
 main { max-width: calc(var(--coluna) + 2.5rem); margin: 0 auto; padding: 0 1.25rem 3rem; }
 

@@ -1,5 +1,7 @@
 # Entre bytes e estruturas: uma investigação experimental sobre representações para detecção estática de ransomwares
 
+🇧🇷 Português · [🇬🇧 English](README.en.md)
+
 Código, resultados e registro de decisões do meu Trabalho de Conclusão de Curso em Ciência da Computação na UFPA,
 orientado pelo Prof. Claudomiro de Souza de Sales Júnior.
 
@@ -9,8 +11,6 @@ Dá para saber se um programa é ransomware **sem executá-lo**, olhando só os 
 > quatro perguntas do trabalho e as respostas em poucos minutos de leitura; a
 > [versão completa](https://marconasc.github.io/entre-bytes-e-estruturas/completo.html) organiza as 50 análises por essas
 > perguntas, com cada uma explicada em linguagem direta.
-
-*English summary [below](#in-english).*
 
 ## Escopo
 
@@ -169,27 +169,6 @@ exatas das bibliotecas e da GPU usadas estão em `experimento/ambiente/`.
   [10.17632/yzhcvn7sj5.3](https://doi.org/10.17632/yzhcvn7sj5.3), CC BY 4.0.
 - RanDS, [MarauderMap](https://github.com/THU-WingTecher/MarauderMap) e
   [Goodware Dataset](https://data.mendeley.com/datasets/cv3v9szdn7/3), usados na validação externa e no treino ampliado.
-
-## In English
-
-**Between bytes and structures: an experimental investigation of representations for static ransomware detection.**
-Undergraduate thesis in Computer Science, Federal University of Pará (UFPA), Brazil, 2026.
-
-Can a program be identified as ransomware without running it, using only the first 1,024 bytes of the file? The work
-started as a study of recurrent neural networks (RNN, LSTM, GRU) reading those bytes as a sequence. The plain RNN went
-from near chance (0.634 balanced accuracy) to 0.941 once each byte was represented by an embedding, the bytes were read in
-blocks of 16 and the decision averaged the outputs of all steps, but it did not outperform a Random Forest on the same
-bytes (0.951). The question then shifted from the model to the representation of the input: raw bytes, bytes as an image,
-bytes aligned at the PE signature, 41 parsed header fields, and those fields as a sequence, compared across recurrent
-and convolutional networks, a Transformer, tree ensembles, boosting, nearest neighbors and tabular foundation models.
-
-Main findings: the representation mattered more than the architecture (Random Forest on parsed fields: 0.986); much of the
-advantage of the fields comes from each one always being in the same position, and aligning the bytes closes most of the
-gap for tree models; neither field order nor the 2D image layout explains the results. Performance dropped on unseen
-families and on data from other research groups, and when the origin of the legitimate programs was also held out of
-training, the Random Forest on fields fell from 0.962 to 0.641: part of what the models learn is the toolchain that built
-the program. Copying header fields that Windows ignores from legitimate programs evades the models (GRU detection: 94% to
-17%). The text of the repository is in Portuguese; the code, results and figures are documented in the links above.
 
 ## Como citar
 

@@ -1,10 +1,11 @@
 """Gera as imagens do README (docs/imagens/*.png) a partir das ilustrações e dos gráficos da página, e a imagem de
-prévia que aparece quando o link da página é compartilhado (docs/imagens/compartilhar.png, 1200 × 630).
+prévia que aparece quando o link da página é compartilhado (docs/imagens/compartilhar.png, 1200 × 630). As versões em
+inglês, para o README.en.md e a página em inglês, vão para docs/imagens/en/ e docs/imagens/share.png.
 
 O README não roda JavaScript, então cada figura é desenhada como na página (mesmo CSS, mesmo Plotly) e fotografada num
 navegador sem janela. Precisa do Playwright (`pip install playwright`) e do Microsoft Edge instalado.
 
-Uso (da raiz do repositório):  python site/imagens_readme.py
+Uso (da raiz do repositório):  python site/imagens_readme.py [pt] [en]     (sem argumento, as duas línguas)
 """
 import json
 import sys
@@ -16,6 +17,7 @@ SITE = Path(__file__).resolve().parent
 sys.path.insert(0, str(SITE))
 from gerar import GRAFICOS, PLOTLY  # noqa: E402
 from ilustracoes import ILUSTRACOES  # noqa: E402
+from traducao import traduzir, traduzir_figura  # noqa: E402
 
 DESTINO = SITE.parent / "docs" / "imagens"
 LARGURA = 780          # a largura da coluna de texto da página
@@ -32,18 +34,20 @@ IMAGENS = {
 }
 
 
-def pagina():
+def pagina(lingua):
+    tr = traduzir if lingua == "en" else (lambda x: x)
     blocos, figuras = [], {}
     for arquivo, (tipo, nome) in IMAGENS.items():
         if tipo == "ilustracao":
-            blocos.append(f'<div class="foto" id="{arquivo}">{ILUSTRACOES[nome]()}</div>')
+            blocos.append(f'<div class="foto" id="{arquivo}">{tr(ILUSTRACOES[nome]())}</div>')
         else:
             fig = GRAFICOS[nome]()["figura"]
+            fig = traduzir_figura(fig) if lingua == "en" else fig
             figuras[arquivo] = fig
             blocos.append(f'<div class="foto" id="{arquivo}"><figure class="grafico">'
                           f'<div class="grafico-plotly" style="height:{fig["layout"]["height"]}px"></div></figure></div>')
     css = (SITE / "estilo.css").read_text(encoding="utf-8")
-    return f"""<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8">
+    return f"""<!DOCTYPE html><html><head><meta charset="utf-8">
 <style>{css}
 html, body {{ background: transparent !important; }}
 main {{ width: {LARGURA}px; max-width: none; padding: 0; }}
@@ -59,12 +63,26 @@ window.prontas = Promise.all(Object.entries(FIGURAS).map(([id, f]) =>
 </script></body></html>"""
 
 
-def cartao():
+CARTAO = {
+    "pt": dict(rotulo="TCC · Ciência da Computação · UFPA · 2026", titulo="Entre bytes e estruturas",
+               subtitulo="Representações para detecção estática de ransomwares pelos primeiros 1.024 bytes do arquivo",
+               numeros=[("0,941", "a RNN, depois de mudar só a forma de entregar os bytes"),
+                        ("0,986", "o Random Forest com 41 campos lidos do cabeçalho"),
+                        ("0,641", "o mesmo modelo quando a origem dos programas legítimos é nova")]),
+    "en": dict(rotulo="Undergraduate thesis · Computer Science · UFPA, Brazil · 2026",
+               titulo="Between bytes and structures",
+               subtitulo="Representations for static ransomware detection from the first 1,024 bytes of a file",
+               numeros=[("0.941", "the RNN, after changing only how the bytes are fed to it"),
+                        ("0.986", "a Random Forest on 41 fields parsed from the header"),
+                        ("0.641", "the same model when the origin of the legitimate programs is new")]),
+}
+
+
+def cartao(lingua):
     """A imagem de prévia do link: título, subtítulo e três números do trabalho, no tema da página."""
     css = (SITE / "estilo.css").read_text(encoding="utf-8")
-    numeros = [("0,941", "a RNN, depois de mudar só a forma de entregar os bytes"),
-               ("0,986", "o Random Forest com 41 campos lidos do cabeçalho"),
-               ("0,641", "o mesmo modelo quando a origem dos programas legítimos é nova")]
+    c = CARTAO[lingua]
+    numeros = c["numeros"]
     caixas = "".join(f'<div class="n"><b>{v}</b><span>{t}</span></div>' for v, t in numeros)
     return f"""<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><style>{css}
 body {{ margin: 0; width: 1200px; height: 630px; overflow: hidden; background: #0e1116; }}
@@ -78,28 +96,32 @@ h1 {{ margin: 22px 0 10px; color: #f0f3f6; font: 700 76px/1.05 var(--fonte); let
 .n b {{ display: block; color: #7cc4fa; font: 700 44px/1.1 var(--fonte); }}
 .n span {{ display: block; margin-top: 6px; color: #8b949e; font: 400 18px/1.35 var(--fonte); }}
 </style></head><body><div class="c">
-<div class="r">TCC · Ciência da Computação · UFPA · 2026</div>
-<h1>Entre bytes e estruturas</h1>
-<p class="s">Representações para detecção estática de ransomwares pelos primeiros 1.024 bytes do arquivo</p>
+<div class="r">{c["rotulo"]}</div>
+<h1>{c["titulo"]}</h1>
+<p class="s">{c["subtitulo"]}</p>
 <div class="ns">{caixas}</div></div></body></html>"""
 
 
-def main():
-    DESTINO.mkdir(parents=True, exist_ok=True)
+def main(linguas):
     with sync_playwright() as p:
         navegador = p.chromium.launch(channel="msedge")
-        aba = navegador.new_page(viewport={"width": LARGURA + 40, "height": 900}, device_scale_factor=2)
-        aba.set_content(pagina(), wait_until="networkidle")
-        aba.evaluate("window.prontas")
-        for arquivo in IMAGENS:
-            aba.locator(f"#{arquivo}").screenshot(path=DESTINO / f"{arquivo}.png", omit_background=True)
-            print(f"docs/imagens/{arquivo}.png: {(DESTINO / f'{arquivo}.png').stat().st_size / 1e3:.0f} KB")
-        aba = navegador.new_page(viewport={"width": 1200, "height": 630}, device_scale_factor=1)
-        aba.set_content(cartao())
-        aba.screenshot(path=DESTINO / "compartilhar.png")
-        print(f"docs/imagens/compartilhar.png: {(DESTINO / 'compartilhar.png').stat().st_size / 1e3:.0f} KB")
+        for lingua in linguas:
+            destino = DESTINO / "en" if lingua == "en" else DESTINO
+            destino.mkdir(parents=True, exist_ok=True)
+            aba = navegador.new_page(viewport={"width": LARGURA + 40, "height": 900}, device_scale_factor=2)
+            aba.set_content(pagina(lingua), wait_until="networkidle")
+            aba.evaluate("window.prontas")
+            for arquivo in IMAGENS:
+                caminho = destino / f"{arquivo}.png"
+                aba.locator(f"#{arquivo}").screenshot(path=caminho, omit_background=True)
+                print(f"{caminho.relative_to(SITE.parent).as_posix()}: {caminho.stat().st_size / 1e3:.0f} KB")
+            aba = navegador.new_page(viewport={"width": 1200, "height": 630}, device_scale_factor=1)
+            aba.set_content(cartao(lingua))
+            caminho = DESTINO / ("share.png" if lingua == "en" else "compartilhar.png")
+            aba.screenshot(path=caminho)
+            print(f"{caminho.relative_to(SITE.parent).as_posix()}: {caminho.stat().st_size / 1e3:.0f} KB")
         navegador.close()
 
 
 if __name__ == "__main__":
-    main()
+    main([a for a in sys.argv[1:] if a in ("pt", "en")] or ["pt", "en"])

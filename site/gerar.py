@@ -24,6 +24,7 @@ from graficos import GRAFICOS  # noqa: E402
 from graficos_figuras import FIGURAS_NOTEBOOK  # noqa: E402
 from graficos_tabelas import GRAFICOS_TABELA  # noqa: E402
 from ilustracoes import ILUSTRACOES  # noqa: E402
+from traducao import traduzir, traduzir_figura  # noqa: E402
 
 GRAFICOS = GRAFICOS | FIGURAS_NOTEBOOK
 
@@ -35,6 +36,49 @@ TITULO = "Entre bytes e estruturas"
 SUBTITULO = "Uma investigação experimental sobre representações para detecção estática de ransomwares"
 DESCRICAO = (f"{SUBTITULO}. Trabalho de Conclusão de Curso em Ciência da Computação, UFPA, 2026: "
              "resultados, gráficos interativos e código.")
+# Textos fixos da página em cada língua. A versão em inglês (docs/en/) tem só a versão curta.
+TEXTOS = {
+    "pt": dict(
+        lang="pt-BR", og_locale="pt_BR", titulo=TITULO, subtitulo=SUBTITULO, descricao=DESCRICAO,
+        rotulo="Trabalho de Conclusão de Curso · Ciência da Computação · UFPA · 2026",
+        autoria="Marco Aurélio Lima do Nascimento Jr. · Orientador: Prof. Dr. Claudomiro de Souza de Sales Júnior",
+        frase="Em uma frase:", mouse="Nos gráficos, passe o mouse ou toque num ponto para ver o número exato.",
+        secoes="Seções", topo="Voltar ao topo", codigo=("Código no GitHub", "GitHub"), completa=("Versão completa", "Completa"),
+        curta=("Versão curta", "Curta"),
+        outra_lingua='<a class="lingua" href="{raiz}en/" hreflang="en" lang="en" title="English version">EN</a>',
+        rodape=("Marco Aurélio Lima do Nascimento Júnior · Trabalho de Conclusão de Curso, Ciência da Computação, "
+                "Universidade Federal do Pará, 2026 · <a href=\"{repo}\">código, configurações e resultados no GitHub</a> · "
+                "registro: <a href=\"{notebook}\">notebook de resultados</a> e "
+                "<a href=\"{repo}/blob/main/experimento/DECISOES.md\">decisões</a> · texto e figuras sob "
+                "<a href=\"https://creativecommons.org/licenses/by/4.0/deed.pt-br\" rel=\"license\">CC BY 4.0</a>, "
+                "código sob <a href=\"{repo}/blob/main/LICENSE\">MIT</a>"),
+    ),
+    "en": dict(
+        lang="en", og_locale="en_US", titulo="Between bytes and structures",
+        subtitulo="An experimental investigation of representations for static ransomware detection",
+        descricao=("An experimental investigation of representations for static ransomware detection. Undergraduate "
+                   "thesis in Computer Science, Federal University of Pará (UFPA), Brazil, 2026: results, interactive "
+                   "charts and code."),
+        rotulo="Undergraduate thesis · Computer Science · UFPA, Brazil · 2026",
+        autoria="Marco Aurélio Lima do Nascimento Jr. · Advisor: Prof. Claudomiro de Souza de Sales Júnior",
+        frase="In one sentence:", mouse="In the charts, hover over or tap a point to see the exact number.",
+        secoes="Sections", topo="Back to top", codigo=("Code on GitHub", "GitHub"),
+        completa=("Full version (Portuguese)", "Full version (PT)"), curta=("Short version", "Short"),
+        outra_lingua='<a class="lingua" href="{raiz}" hreflang="pt-BR" lang="pt-BR" title="Versão em português">PT</a>',
+        rodape=("Marco Aurélio Lima do Nascimento Júnior · Undergraduate thesis, Computer Science, Federal University "
+                "of Pará, Brazil, 2026 · <a href=\"{repo}\">code, configurations and results on GitHub</a> · text and "
+                "figures under <a href=\"https://creativecommons.org/licenses/by/4.0/\" rel=\"license\">CC BY 4.0</a>, "
+                "code under <a href=\"{repo}/blob/main/LICENSE\">MIT</a>"),
+    ),
+}
+LINGUA = "pt"   # língua da página sendo montada (main troca)
+
+
+def tr(texto):
+    """Texto gerado em Python, na língua da página."""
+    return traduzir(texto) if LINGUA == "en" else texto
+
+
 TABELAS = json.loads((SITE / "dados" / "tabelas.json").read_text(encoding="utf-8"))
 
 
@@ -65,11 +109,13 @@ def id_de(titulo):
 
 # ----------------------------------------------------------------------------------------------------- blocos de saída
 def _plotly(fig, descricao, tabela_html=""):
+    if LINGUA == "en":
+        fig, descricao, tabela_html = traduzir_figura(fig), traduzir(descricao), traduzir(tabela_html)
     dados = json.dumps(fig, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     lay = fig["layout"]
     minimo = (lay.get("meta") or {}).get("largura_minima")
     estilo = f"height:{lay['height']}px" + (f";min-width:{minimo}px" if minimo else "")
-    tabela = (f'<details class="numeros"><summary>Ver a tabela com os números</summary>'
+    tabela = (f'<details class="numeros"><summary>{tr("Ver a tabela com os números")}</summary>'
               f'<div class="rolagem">{tabela_html}</div></details>') if tabela_html else ""
     cabecalho = (lay.get("meta") or {}).get("cabecalho")
     topo = f'<p class="grafico-cabecalho">{html.escape(cabecalho)}</p>' if cabecalho else ""
@@ -103,13 +149,13 @@ def bloco_tabela(n):
                      "halteres": "Gráfico de halteres, antes e depois"}[t["grafico"]]
         return _plotly(fig, descricao, tabela_html(t))
     if t["recolher"]:
-        return (f'<details class="numeros solta"><summary>Ver a tabela com os números</summary>'
+        return (f'<details class="numeros solta"><summary>{tr("Ver a tabela com os números")}</summary>'
                 f'<div class="rolagem">{tabela_html(t)}</div></details>')
     return f'<div class="tabela rolagem">{tabela_html(t)}</div>'
 
 
 def bloco_figura(nome):
-    return ILUSTRACOES[nome]()
+    return tr(ILUSTRACOES[nome]())
 
 
 def saidas(h):
@@ -173,66 +219,82 @@ def corpo(texto, secoes=False):
     return titulos(h, secoes)
 
 
-def sumario(itens):
+def sumario(itens, rotulo):
     links = "".join(f'<a class="{"nivel-parte" if tipo == "parte" else "nivel-secao"}" href="#{i}">{t}</a>'
                     for tipo, i, t in itens)
-    return f'<nav class="sumario" id="sumario" aria-label="Seções"><p>Seções</p>{links}</nav>'
+    return f'<nav class="sumario" id="sumario" aria-label="{rotulo}"><p>{rotulo}</p>{links}</nav>'
 
 
-def pagina(meta, conteudo, itens, titulo_aba, atual):
+def rotulo(par):
+    """Rótulo de link com uma forma longa e uma curta (a curta aparece no celular)."""
+    longo, curto = par
+    return f'<span class="longo">{longo}</span><span class="curto">{curto}</span>'
+
+
+def pagina(meta, conteudo, itens, titulo_aba, atual, lingua="pt"):
+    """atual: caminho da página dentro de docs/ (index.html, completo.html ou en/index.html)."""
+    x = TEXTOS[lingua]
+    raiz = "../" if "/" in atual else ""          # caminho de volta a docs/
     destaques = "".join(
         f'<div class="destaque"><span class="valor">{v.strip()}</span><span class="legenda">{l.strip()}</span></div>'
         for v, l in (d.split("|", 1) for d in meta.get("destaques", [])))
     destaques = f'<div class="destaques">{destaques}</div>' if destaques else ""
-    frase = f'<p class="frase"><strong>Em uma frase:</strong> {meta["frase"]}</p>' if meta.get("frase") else ""
-    outra = ('<a href="completo.html">Versão completa</a>' if atual == "index.html"
-             else '<a href="index.html">Versão curta</a>')
-    nav = sumario(itens) if meta.get("sumario") else ""
-    botao = ('<button class="botao-secoes" type="button" aria-controls="sumario" aria-expanded="false">Seções</button>'
-             if nav else "")
+    frase = f'<p class="frase"><strong>{x["frase"]}</strong> {meta["frase"]}</p>' if meta.get("frase") else ""
+    if atual == "completo.html":
+        outra = f'<a href="index.html">{rotulo(x["curta"])}</a>'
+    else:
+        outra = f'<a href="{raiz}completo.html"{' hreflang="pt-BR"' if lingua != "pt" else ""}>{rotulo(x["completa"])}</a>'
+    nav = sumario(itens, x["secoes"]) if meta.get("sumario") else ""
+    botao = (f'<button class="botao-secoes" type="button" aria-controls="sumario" aria-expanded="false">{x["secoes"]}'
+             '</button>' if nav else "")
+    lingua_link = x["outra_lingua"].format(raiz=raiz if lingua == "en" else "")
+    url = SITE_URL + ("" if atual == "index.html" else atual.removesuffix("index.html"))
+    alternativas = (f'<link rel="alternate" hreflang="pt-BR" href="{SITE_URL}">\n'
+                    f'<link rel="alternate" hreflang="en" href="{SITE_URL}en/">\n') if atual.endswith("index.html") else ""
+    rodape = x["rodape"].format(repo=REPO, notebook=NOTEBOOK)
     return f"""<!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="{x["lang"]}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{TITULO}: {titulo_aba}</title>
-<meta name="description" content="{DESCRICAO}">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<title>{x["titulo"]}: {titulo_aba}</title>
+<meta name="description" content="{x["descricao"]}">
+{alternativas}<link rel="icon" href="{raiz}favicon.svg" type="image/svg+xml">
 <meta property="og:type" content="website">
-<meta property="og:locale" content="pt_BR">
-<meta property="og:site_name" content="{TITULO}">
-<meta property="og:title" content="{TITULO}: {titulo_aba}">
-<meta property="og:description" content="{DESCRICAO}">
-<meta property="og:url" content="{SITE_URL}{"" if atual == "index.html" else atual}">
-<meta property="og:image" content="{SITE_URL}imagens/compartilhar.png">
+<meta property="og:locale" content="{x["og_locale"]}">
+<meta property="og:site_name" content="{x["titulo"]}">
+<meta property="og:title" content="{x["titulo"]}: {titulo_aba}">
+<meta property="og:description" content="{x["descricao"]}">
+<meta property="og:url" content="{url}">
+<meta property="og:image" content="{SITE_URL}imagens/{"compartilhar" if lingua == "pt" else "share"}.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="{TITULO}: {SUBTITULO}">
+<meta property="og:image:alt" content="{x["titulo"]}: {x["subtitulo"]}">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="estilo.css">
+<link rel="stylesheet" href="{raiz}estilo.css">
 <script src="{PLOTLY}" defer></script>
-<script src="pagina.js" defer></script>
+<script src="{raiz}pagina.js" defer></script>
 </head>
 <body>
 <header class="topo"><div class="topo-dentro">
-<a class="topo-nome" href="index.html">{TITULO}</a>
-<nav class="topo-links">{botao}{outra}<a href="{REPO}">Código no GitHub</a></nav>
+<a class="topo-nome" href="{"index.html" if lingua == "pt" else "./"}">{x["titulo"]}</a>
+<nav class="topo-links">{botao}{outra}<a href="{REPO}">{rotulo(x["codigo"])}</a>{lingua_link}</nav>
 </div></header>
 {nav}
 <main>
 <div class="abertura">
-<p class="rotulo">Trabalho de Conclusão de Curso · Ciência da Computação · UFPA · 2026</p>
-<h1>{TITULO}</h1>
-<p class="subtitulo">{SUBTITULO}</p>
-<p class="autoria">Marco Aurélio Lima do Nascimento Jr. · Orientador: Prof. Dr. Claudomiro de Souza de Sales Júnior</p>
+<p class="rotulo">{x["rotulo"]}</p>
+<h1>{x["titulo"]}</h1>
+<p class="subtitulo">{x["subtitulo"]}</p>
+<p class="autoria">{x["autoria"]}</p>
 {frase}
 {destaques}
-<p class="aviso">{meta.get("aviso", "")} Nos gráficos, passe o mouse ou toque num ponto para ver o número exato.</p>
+<p class="aviso">{meta.get("aviso", "")} {x["mouse"]}</p>
 </div>
 {conteudo}
 </main>
-<footer class="rodape">Marco Aurélio Lima do Nascimento Júnior · Trabalho de Conclusão de Curso, Ciência da Computação, Universidade Federal do Pará, 2026 · <a href="{REPO}">código, configurações e resultados no GitHub</a> · registro: <a href="{NOTEBOOK}">notebook de resultados</a> e <a href="{REPO}/blob/main/experimento/DECISOES.md">decisões</a> · texto e figuras sob <a href="https://creativecommons.org/licenses/by/4.0/deed.pt-br" rel="license">CC BY 4.0</a>, código sob <a href="{REPO}/blob/main/LICENSE">MIT</a></footer>
-<button class="voltar-topo" type="button" aria-label="Voltar ao topo" title="Voltar ao topo">↑</button>
+<footer class="rodape">{rodape}</footer>
+<button class="voltar-topo" type="button" aria-label="{x["topo"]}" title="{x["topo"]}">↑</button>
 </body>
 </html>
 """
@@ -242,13 +304,19 @@ def main():
     DOCS.mkdir(exist_ok=True)
     for arquivo in ("estilo.css", "pagina.js", "favicon.svg"):
         shutil.copy(SITE / arquivo, DOCS / arquivo)
-    for fonte, saida, curta in [("curta.md", "index.html", True), ("completo.md", "completo.html", False)]:
+    global LINGUA
+    paginas = [("curta.md", "index.html", True, "pt"), ("completo.md", "completo.html", False, "pt"),
+               ("en/curta.md", "en/index.html", True, "en")]
+    for fonte, saida, curta, lingua in paginas:
+        LINGUA = lingua
         meta, texto = ler(fonte)
         conteudo, itens = corpo(texto, secoes=curta)
-        aba = "resultados em resumo" if curta else meta.get("titulo_aba", "resultados completos")
-        (DOCS / saida).write_text(pagina(meta, conteudo, itens, aba, saida), encoding="utf-8")
+        aba = meta.get("titulo_aba") or ("resultados em resumo" if curta else "resultados completos")
+        (DOCS / saida).parent.mkdir(exist_ok=True)
+        (DOCS / saida).write_text(pagina(meta, conteudo, itens, aba, saida, lingua), encoding="utf-8")
+    LINGUA = "pt"
     (DOCS / ".nojekyll").touch()
-    for f in ("index.html", "completo.html", "estilo.css", "pagina.js"):
+    for f in ("index.html", "completo.html", "en/index.html", "estilo.css", "pagina.js"):
         print(f"docs/{f}: {(DOCS / f).stat().st_size / 1e3:.0f} KB")
 
 
