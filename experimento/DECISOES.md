@@ -11,6 +11,75 @@ versão anterior). As decisões são numeradas (D1, D2…) e citadas nos coment�
 > 97,5%), então a falha era de representação e otimização, não de dificuldade da tarefa.
 > O mesmo diagnóstico encontrou **amostras duplicadas vazando do treino para o teste**.
 
+## Índice
+
+**Decisões do experimento** (o que mudou em relação à configuração original):
+
+| Código | Decisão |
+|---|---|
+| [D1](#d1-remover-amostras-duplicadas-antes-da-divisão) | Remover amostras duplicadas antes da divisão |
+| [D2](#d2-representar-cada-byte-por-embedding-não-por-valor-normalizado) | Representar cada byte por *embedding*, não por valor normalizado |
+| [D3](#d3-agrupar-os-bytes-em-blocos-de-16-por-passo-recorrente) | Agrupar os bytes em blocos de 16 por passo recorrente |
+| [D4](#d4-manter-a-média-dos-passos-mean-pooling--decisão-revista-pela-validação) | Manter a média dos passos (*mean pooling*) — decisão revista pela validação |
+| [D5](#d5-treino-clipping-de-gradiente-mais-épocas-early-stopping-e-melhor-modelo) | Treino: clipping de gradiente, mais épocas, early stopping e melhor modelo |
+| [D6](#d6-modelos-de-referência-baselines-na-mesma-divisão) | Modelos de referência (*baselines*) na mesma divisão |
+| [D7](#d7-avaliação-cinco-seeds-auc-acurácia-balanceada-e-limiar-opcional-pela-validação) | Avaliação: cinco seeds, AUC, acurácia balanceada e limiar opcional pela validação |
+
+**Análises** (cada uma com motivação, método, resultado, leitura e limitações):
+
+| Código | Pergunta |
+|---|---|
+| [A1](#a1-o-random-forest-acerta-por-causa-da-arquitetura-32--64-bits) | O Random Forest acerta por causa da arquitetura (32 × 64 bits)? |
+| [A2](#a2-o-random-forest-acerta-por-reconhecer-os-componentes-do-windows-p10) | O Random Forest acerta por reconhecer os componentes do Windows? |
+| [A3](#a3-as-redes-têm-os-mesmos-vieses-p9) | As redes têm os mesmos vieses? |
+| [A4](#a4-quais-decisões-melhoram-a-rnn-além-do-ruído-p4-parcial) | Quais decisões melhoram a RNN além do ruído? |
+| [A5](#a5-os-modelos-reconhecem-famílias-nunca-vistas-p1) | Os modelos reconhecem famílias nunca vistas? |
+| [A6](#a6-as-diferenças-entre-rnn-gru-e-random-forest-são-maiores-que-o-ruído-p4) | As diferenças entre RNN, GRU e Random Forest são maiores que o ruído? |
+| [A7](#a7-outras-arquiteturas-melhoram-o-resultado-irnn-bilstm-bigru-e-transformer) | Outras arquiteturas melhoram o resultado? (IRNN, BiLSTM, BiGRU e Transformer) |
+| [A8](#a8-o-transformer-e-a-irnn-ficaram-atrás-por-falta-de-ajuste-p3-parcial) | O Transformer e a IRNN ficaram atrás por falta de ajuste? |
+| [A9](#a9-os-modelos-funcionam-no-conjunto-de-teste-novo-do-grupo-2024) | Os modelos funcionam no conjunto de teste novo do grupo (2024)? |
+| [A10](#a10-os-zeros-do-fim-da-janela-atrapalham-as-redes-704--1024-bytes) | Os zeros do fim da janela atrapalham as redes? (704 × 1.024 bytes) |
+| [A11](#a11-vale-mais-dar-ao-modelo-os-campos-do-cabeçalho-do-que-os-bytes-crus-p11) | Vale mais dar ao modelo os campos do cabeçalho do que os bytes crus? |
+| [A12](#a12-em-que-partes-do-cabeçalho-os-modelos-se-apoiam-p6) | Em que partes do cabeçalho os modelos se apoiam? |
+| [A13](#a13-o-ganho-do-embedding-vem-da-representação-ou-de-ter-mais-parâmetros-p6b) | O ganho do *embedding* vem da representação ou de ter mais parâmetros? |
+| [A14](#a14-a-cnn-do-grupo-supera-as-redes-recorrentes-p13) | A CNN do grupo supera as redes recorrentes? |
+| [A15](#a15-combinar-a-cnn-com-as-redes-recorrentes-melhora-o-resultado-p14) | Combinar a CNN com as redes recorrentes melhora o resultado? |
+| [A16](#a16-a-vantagem-da-cnn-vem-da-imagem-ou-do-tamanho-p15) | A vantagem da CNN vem da imagem ou do tamanho? |
+| [A17](#a17-quanto-se-perde-por-olhar-só-o-cabeçalho-características-do-arquivo-inteiro-p16) | Quanto se perde por olhar só o cabeçalho? Características do arquivo inteiro |
+| [A18](#a18-um-atacante-escapa-da-detecção-editando-o-cabeçalho) | Um atacante escapa da detecção editando o cabeçalho? |
+| [A19](#a19-quanto-se-detecta-com-poucos-falsos-positivos-as-probabilidades-são-confiáveis) | Quanto se detecta com poucos falsos positivos? As probabilidades são confiáveis? |
+| [A20](#a20-quanto-do-desempenho-vem-de-arquivos-quase-iguais-no-treino-e-no-teste) | Quanto do desempenho vem de arquivos quase iguais no treino e no teste? |
+| [A21](#a21-os-modelos-funcionam-em-dados-coletados-por-outros-grupos-p12) | Os modelos funcionam em dados coletados por outros grupos? |
+| [A22](#a22-os-modelos-também-acusam-outros-tipos-de-malware) | Os modelos também acusam outros tipos de malware? |
+| [A23](#a23-treinar-sem-os-campos-editáveis-protege-contra-a-adulteração-p17) | Treinar sem os campos editáveis protege contra a adulteração? |
+| [A24](#a24-treinar-com-o-rands-melhora-o-desempenho-fora-do-dataset) | Treinar com o RanDS melhora o desempenho fora do dataset? |
+| [A25](#a25-o-cabeçalho-permite-separar-ransomware-de-outro-malware) | O cabeçalho permite separar ransomware de outro malware? |
+| [A26](#a26-os-modelos-reconhecem-famílias-de-ransomware-que-nunca-viram-com-131-famílias) | Os modelos reconhecem famílias de ransomware que nunca viram, com 131 famílias? |
+| [A27](#a27-um-modelo-treinado-no-passado-funciona-no-futuro) | Um modelo treinado no passado funciona no futuro? |
+| [A28](#a28-dá-para-reduzir-o-alarme-falso-fora-do-dataset-só-mudando-o-limiar) | Dá para reduzir o alarme falso fora do dataset só mudando o limiar? |
+| [A29](#a29-quantos-dados-de-treino-bastam-curva-de-aprendizado) | Quantos dados de treino bastam? (curva de aprendizado) |
+| [A30](#a30-treinar-com-mais-dados-torna-o-modelo-mais-difícil-de-enganar) | Treinar com mais dados torna o modelo mais difícil de enganar? |
+| [A31](#a31-treinar-com-o-rands-corrige-o-ponto-fraco-em-64-bits-e-em-arquivos-compactados) | Treinar com o RanDS corrige o ponto fraco em 64 bits e em arquivos compactados? |
+| [A32](#a32-juntar-o-random-forest-com-campos-e-a-cnn-melhora-o-resultado) | Juntar o Random Forest com campos e a CNN melhora o resultado? |
+| [A33](#a33-outros-modelos-clássicos-boosting-e-vizinho-mais-próximo) | Outros modelos clássicos: boosting e vizinho mais próximo |
+| [A34](#a34-boosting-incerteza-fora-da-coleta-campos-interpretados-e-adulteração) | Boosting: incerteza fora da coleta, campos interpretados e adulteração |
+| [A35](#a35-outros-algoritmos-sobre-os-campos-e-o-papel-dos-campos-de-origem) | Outros algoritmos sobre os campos e o papel dos campos de origem |
+| [A36](#a36-o-que-os-números-significam-quando-ransomware-é-raro) | O que os números significam quando ransomware é raro? |
+| [A37](#a37-equivalência-tost-e-bootstrap-em-dois-níveis) | Equivalência (TOST) e bootstrap em dois níveis |
+| [A38](#a38-com-o-mesmo-orçamento-de-ajuste-o-boosting-alcança-o-random-forest-fora-da-coleta) | Com o mesmo orçamento de ajuste, o boosting alcança o Random Forest fora da coleta? |
+| [A39](#a39-alinhar-os-bytes-pela-assinatura-pe-aproxima-os-bytes-dos-campos) | Alinhar os bytes pela assinatura PE aproxima os bytes dos campos? |
+| [A40](#a40-uma-rede-neural-sobre-os-campos-alcança-o-random-forest) | Uma rede neural sobre os campos alcança o Random Forest? |
+| [A41](#a41-um-atacante-que-conhece-a-defesa-da-a23-ainda-escapa) | Um atacante que conhece a defesa da A23 ainda escapa? |
+| [A42](#a42-os-bytes-alinhados-trazem-informação-que-os-41-campos-não-têm) | Os bytes alinhados trazem informação que os 41 campos não têm? |
+| [A43](#a43-as-redes-recorrentes-também-ganham-com-os-bytes-alinhados) | As redes recorrentes também ganham com os bytes alinhados? |
+| [A44](#a44-uma-rede-recorrente-sobre-os-campos-acrescenta-algo-além-da-mlp) | Uma rede recorrente sobre os campos acrescenta algo além da MLP? |
+| [A45](#a45-o-que-muda-nos-modelos-que-faltavam-quando-o-treino-inclui-o-rands) | O que muda nos modelos que faltavam quando o treino inclui o RanDS? |
+| [A46](#a46-a-vantagem-da-cnn-vem-da-imagem-da-convolução-ou-do-formato-dos-dados) | A vantagem da CNN vem da imagem, da convolução ou do formato dos dados? |
+| [A47](#a47-os-resultados-com-campos-alinhamento-e-cnn-valem-com-famílias-nunca-vistas) | Os resultados com campos, alinhamento e CNN valem com famílias nunca vistas? |
+| [A48](#a48-o-ganho-do-alinhamento-vem-dos-bytes-que-ele-descarta) | O ganho do alinhamento vem dos bytes que ele descarta? |
+| [A49](#a49-quanto-do-desempenho-depende-de-o-modelo-já-conhecer-a-origem-dos-programas-legítimos) | Quanto do desempenho depende de o modelo já conhecer a origem dos programas legítimos? |
+| [A50](#a50-a-dependência-da-origem-dos-programas-legítimos-se-repete-no-rands-que-tem-mais-origens) | A dependência da origem dos programas legítimos se repete no RanDS, que tem mais origens? |
+
 ## Resultado em uma tabela
 
 Teste, média ± desvio-padrão em 5 seeds (42–46), dados deduplicados (D1), limiar 0,5.

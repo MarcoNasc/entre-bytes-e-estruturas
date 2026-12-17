@@ -1,0 +1,33 @@
+cff-version: 1.2.0
+message: "Se usar este código ou estes resultados, cite o trabalho como indicado abaixo."
+title: "Entre bytes e estruturas: uma investigação experimental sobre representações para detecção estática de ransomwares"
+type: software
+authors:
+  - given-names: "Marco Aurélio Lima"
+    name-particle: "do"
+    family-names: "Nascimento"
+    name-suffix: "Jr."
+repository-code: "https://github.com/MarcoNasc/deteccao-ransomware-rnn"
+license: MIT
+keywords:
+  - ransomware
+  - static analysis
+  - PE header
+  - recurrent neural networks
+  - data representation
+  - machine learning
+preferred-citation:
+  type: thesis
+  thesis-type: "Trabalho de Conclusão de Curso (Bacharelado em Ciência da Computação)"
+  title: "Entre bytes e estruturas: uma investigação experimental sobre representações para detecção estática de ransomwares"
+  authors:
+    - given-names: "Marco Aurélio Lima"
+      name-particle: "do"
+      family-names: "Nascimento"
+      name-suffix: "Jr."
+  institution:
+    name: "Universidade Federal do Pará"
+    city: "Belém"
+    country: BR
+  year: 2026
+  url: "https://github.com/MarcoNasc/deteccao-ransomware-rnn"

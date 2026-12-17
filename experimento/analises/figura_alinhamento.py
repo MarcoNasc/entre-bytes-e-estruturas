@@ -82,7 +82,7 @@ def _desenhar():
 
 def main(path):
     with plt.rc_context(ESTILO):
-        desenhar().savefig(path, bbox_inches="tight", pad_inches=0.03)
+        desenhar().savefig(path, bbox_inches="tight", pad_inches=0.03, dpi=200)
 
 
 if __name__ == "__main__":
