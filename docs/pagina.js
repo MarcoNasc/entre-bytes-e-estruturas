@@ -11,6 +11,9 @@
       if (lay.xaxis && lay.xaxis.title && lay.xaxis.title.text) lay.xaxis.title.text = meta.titulo_curto;
       (lay.annotations || []).forEach(function (a) { if (a.name === "titulo_x") a.text = meta.titulo_curto; });
     }
+    // Legenda no topo que quebra em várias linhas na tela estreita: mais espaço acima dos painéis.
+    if (estreita && lay.legend && lay.legend.yref === "container" && fig.data.filter(function (t) { return t.showlegend !== false && t.name; }).length > 2)
+      lay.margin.t = (lay.margin.t || 50) + 34;
     var acima = estreita && meta.rotulos;
     if (acima) {
       Object.keys(lay).forEach(function (k) { if (/^yaxis\d*$/.test(k)) lay[k].showticklabels = false; });

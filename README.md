@@ -20,7 +20,7 @@ legítimos. A primeira versão da RNN ficou perto do acaso (0,634 de acurácia b
 escolhas sobre como entregar os bytes à rede: representar cada byte por um *embedding*, lê-los em blocos de 16 e decidir
 pela média das saídas de todos os passos.
 
-![Caminho de um arquivo pela rede recorrente, com o tamanho dos dados depois de cada etapa](docs/figuras/pipeline.png)
+![Caminho de um arquivo pela rede recorrente, com o tamanho dos dados depois de cada etapa](docs/imagens/pipeline.png)
 
 *Caminho de um arquivo pela rede recorrente. Embaixo de cada etapa, o tamanho dos dados depois dela.*
 
@@ -52,7 +52,8 @@ que os modelos aprendem é a origem dos programas, e editar o cabeçalho engana 
 ## O que descobri
 
 *Acurácia balanceada é a média entre a fração de ransomwares detectados e a fração de programas legítimos reconhecidos:
-0,5 é o acaso e 1,0 é acertar tudo.*
+0,5 é o acaso e 1,0 é acertar tudo. As figuras são as da [página de resultados](https://marconasc.github.io/entre-bytes-e-estruturas/),
+onde dá para passar o mouse e ver cada número.*
 
 ### 1. Dá para detectar só pelo cabeçalho?
 
@@ -75,7 +76,7 @@ bytes. Uma série de testes mostrou de onde vem essa vantagem:
 - **A imagem também não.** A vantagem da CNN que trata os bytes como imagem não vem da imagem: a mesma rede em uma
   dimensão rende o mesmo. O que a ajuda é a convolução, que tolera o deslocamento dos campos.
 
-![Posição de um mesmo campo em dois arquivos, antes e depois do alinhamento](docs/figuras/alinhamento_pe.png)
+![Posição de um mesmo campo em dois arquivos, antes e depois do alinhamento](docs/imagens/alinhamento.png)
 
 *O traço vermelho é o mesmo campo em dois arquivos. Nos bytes crus, ele cai na posição 168 num e na 280 no outro; depois
 do alinhamento, na 552 nos dois.*
@@ -92,7 +93,9 @@ que os modelos aprendem é a marca da ferramenta, e não o que torna um programa
 de programas legítimos, a queda é menor e não significativa, e a variedade de origens no treino pesa mais que a quantidade
 de arquivos.
 
-![Acurácia na mesma coleta, com famílias nunca vistas e no conjunto de 2024](docs/figuras/comparacao_protocolos.png)
+![Acurácia na mesma coleta, com famílias nunca vistas e no conjunto de 2024](docs/imagens/comparacao_protocolos.png)
+
+*Cada ponto claro é uma rodada; o ponto cheio e a barra são a média e o desvio-padrão.*
 
 ### 4. Funciona com dados de outros grupos?
 
@@ -100,20 +103,20 @@ Pior. Em três bases de outros autores, todos os modelos perdem desempenho. O Ra
 com 0,83 e 0,87. Os modelos também acusam outros tipos de malware e não os separam de ransomware: descrevem melhor
 "executável suspeito" do que "ransomware".
 
-![Acurácia em dados de outros grupos](docs/figuras/testes_externos.png)
+![Acurácia em dados de outros grupos](docs/imagens/testes_externos.png)
 
 ### 5. Mais dados resolvem?
 
 Ajudam, mas não resolvem. Treinar também com o RanDS leva a RNN de 0,65 para 0,84 em fontes fora do treino. Famílias novas
 continuam bem mais difíceis.
 
-![Efeito de treinar com mais dados](docs/figuras/treino_ampliado.png)
+![Efeito de treinar com mais dados](docs/imagens/treino_ampliado.png)
 
-*Círculo vazio: treino só com o dataset original. Círculo cheio: com o RanDS também.*
+*Em cinza, o treino só com o dataset original; em laranja, com o RanDS também.*
 
 O ganho de acrescentar arquivos diminui rápido: de 15 mil para 34 mil, é de no máximo 4 pontos em fontes fora do treino.
 
-![Acurácia conforme o tamanho do treino](docs/figuras/curva_aprendizado.png)
+![Acurácia conforme o tamanho do treino](docs/imagens/curva_aprendizado.png)
 
 ### 6. Dá para enganar o modelo?
 
@@ -121,7 +124,7 @@ Sim. O Windows ignora vários campos do cabeçalho; copiando-os de um programa l
 Apagar esses campos da entrada anula o ataque quase sem custo, mas não um atacante que conheça essa defesa: copiando
 versões e tamanhos, a detecção do Random Forest com campos defendido cai para 69%. Treinar com mais dados não protege.
 
-![Detecção antes e depois do ataque ao cabeçalho](docs/figuras/adulteracao.png)
+![Detecção antes e depois do ataque ao cabeçalho](docs/imagens/adulteracao.png)
 
 ## Onde ver mais
 

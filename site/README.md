@@ -18,6 +18,8 @@ Fonte da página publicada no GitHub Pages (pasta `docs/`), com duas versões: a
 - `ilustracoes.py`: as duas ilustrações (caminho pela rede e alinhamento), em HTML e CSS.
 - `estilo.css` e `pagina.js`: tema, sumário lateral e desenho dos gráficos no navegador.
 - `gerar.py`: monta as duas páginas. Uso, da raiz do repositório: `python site/gerar.py`
+- `imagens_readme.py`: fotografa as ilustrações e alguns gráficos da página para as imagens do README
+  (`docs/imagens/`). Precisa do Playwright e do Microsoft Edge. Uso: `python site/imagens_readme.py`
 
 Os textos, as tabelas e os números das figuras da versão completa foram extraídos uma vez do
 [notebook de resultados](../experimento/analises/resultados_TCC_ransomwares.ipynb), que fica no repositório como registro do código.

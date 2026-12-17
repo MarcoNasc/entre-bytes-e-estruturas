@@ -70,7 +70,7 @@ def _pontos(paineis, titulo_x, unidade="divisão", separador=None, largura_rotul
     fig.update_xaxes(range=[lo - folga, hi + folga], nticks=5)
     _y(fig, rotulos, largura_rotulo, k)
     d = _figura(fig, int(44 * len(rotulos) + 120), rotulos, titulo_x, largura_minima=(170 + 140 * k) if k > 1 else None,
-                margin=dict(l=10, r=15, t=60 if k > 1 else 20, b=60))
+                margin=dict(l=10, r=15, t=40 if k > 1 else 20, b=60))
     if separador is not None:
         d["layout"]["shapes"] = [dict(type="line", xref="paper", x0=0, x1=1, yref="y", y0=separador + 0.5,
                                       y1=separador + 0.5, line=dict(color="#4a5361", width=1, dash="dot"))]
@@ -258,8 +258,8 @@ def treino_ampliado():
                         marker=dict(size=11, color=LARANJA, line=dict(width=1.5, color=FUNDO)))
     fig.update_xaxes(range=[0.58, 1.04], dtick=0.1)
     _y(fig, rotulos, 26, 2)
-    d = _figura(fig, int(40 * len(rotulos) + 150), rotulos, "Acurácia balanceada", largura_minima=500,
-                margin=dict(l=10, r=15, t=95, b=60))
+    d = _figura(fig, int(40 * len(rotulos) + 130), rotulos, "Acurácia balanceada", largura_minima=500,
+                margin=dict(l=10, r=15, t=72, b=60))
     d["layout"]["annotations"] += anot
     return dict(figura=d, descricao="Acurácia balanceada de nove modelos antes e depois de acrescentar o RanDS ao "
                                     "treino, em dados fora do treino.")
@@ -278,7 +278,7 @@ def curva_aprendizado():
                             line=dict(color=CORES[m["chave"]], width=2), marker=dict(size=7, symbol=s),
                             hovertemplate=f"<b>{m['nome']}</b><br>{t}<br>%{{customdata}} arquivos: %{{y:.3f}}<extra></extra>")
     fig.update_xaxes(type="log", tickvals=dados["tamanhos"], ticktext=dados["rotulos"])
-    d = _grade_y(_figura(fig, 380, None, "Arquivos no treino", margin=dict(l=10, r=15, t=95, b=60)))
+    d = _grade_y(_figura(fig, 380, None, "Arquivos no treino", margin=dict(l=10, r=15, t=72, b=60)))
     d["layout"]["yaxis"]["title"] = dict(text="Acurácia balanceada", font=dict(size=12, color=FRACO))
     return dict(figura=d, descricao="Acurácia balanceada de cinco modelos conforme o tamanho do treino, em dados fora "
                                     "do treino.")
