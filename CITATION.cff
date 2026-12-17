@@ -7,7 +7,7 @@ authors:
     name-particle: "do"
     family-names: "Nascimento"
     name-suffix: "Jr."
-repository-code: "https://github.com/MarcoNasc/deteccao-ransomware-rnn"
+repository-code: "https://github.com/MarcoNasc/entre-bytes-e-estruturas"
 license: MIT
 keywords:
   - ransomware
@@ -30,4 +30,4 @@ preferred-citation:
     city: "Belém"
     country: BR
   year: 2026
-  url: "https://github.com/MarcoNasc/deteccao-ransomware-rnn"
+  url: "https://github.com/MarcoNasc/entre-bytes-e-estruturas"

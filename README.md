@@ -5,7 +5,7 @@ orientado pelo Prof. Claudomiro de Souza de Sales Júnior.
 
 Dá para saber se um programa é ransomware **sem executá-lo**, olhando só os primeiros 1.024 bytes do arquivo?
 
-> 📖 **Para ler os resultados sem código:** [versão em página](https://marconasc.github.io/deteccao-ransomware-rnn/),
+> 📖 **Para ler os resultados sem código:** [versão em página](https://marconasc.github.io/entre-bytes-e-estruturas/),
 > com cada análise explicada em linguagem direta. A mesma página está em [`docs/index.html`](docs/index.html), e a versão
 > com o código é o [notebook de resultados](experimento/analises/resultados_TCC_ransomwares.ipynb).
 
@@ -126,7 +126,7 @@ versões e tamanhos, a detecção do Random Forest com campos defendido cai para
 
 | O quê | Onde |
 |---|---|
-| Os resultados explicados, com tabelas e gráficos, sem código | [página de resultados](https://marconasc.github.io/deteccao-ransomware-rnn/) ([`docs/index.html`](docs/index.html)) |
+| Os resultados explicados, com tabelas e gráficos, sem código | [página de resultados](https://marconasc.github.io/entre-bytes-e-estruturas/) ([`docs/index.html`](docs/index.html)) |
 | Os mesmos resultados com o código que gera cada tabela e figura | [notebook de resultados](experimento/analises/resultados_TCC_ransomwares.ipynb) |
 | Registro completo das decisões e das 50 análises, com índice, testes estatísticos e limitações | [experimento/DECISOES.md](experimento/DECISOES.md) |
 | Código, como rodar, índice das análises e ordem de execução | [experimento/](experimento/README.md) |
