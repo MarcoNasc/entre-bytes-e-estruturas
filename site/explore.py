@@ -80,18 +80,43 @@ VIAGEM = {"timestamp": ("timestamp", "data"), "linker": ("linker", "versao"), "n
           "checksum": ("checksum", "num"), "dll_characteristics": ("dll_characteristics", "protecoes")}   # campo: (nome em byte_map, formato)
 
 
-def pagina_viagem(g, meta, texto, base):
+def pacote_viagem(nomes):
+    """Os dois arquivos da viagem e os campos pedidos, {campo: nome}: posição de cada campo e valor já formatado."""
     lidos, onde, floresta = dados.leituras()["arquivos"], ler_json("viagem"), dados.leitura("floresta")
-    nomes = [campos(x, 2) for x in meta["campos"]]
-    assert [k for k, _ in nomes] == list(VIAGEM)
     valores = {a: dict(zip(floresta["campos"], floresta["arquivos"][a]["valores"])) for a in lidos}
     linhas = [{"nome": n, **{a: {"em": onde[a]["campos"][VIAGEM[k][0]], "valor": FORMATOS[VIAGEM[k][1]](valores[a][k])} for a in lidos}}
-              for k, n in nomes]
+              for k, n in nomes.items()]
+    return {"cores": dados.leitura("cnn")["cores"], "campos": linhas,
+            "arquivos": {a: {"bytes": lidos[a]["bytes"], "pe": onde[a]["pe"]} for a in lidos}}
+
+
+def previa(g, meta):
+    """Abertura da página inicial: a viagem do arquivo em quatro etapas, que passam sozinhas uma vez (viagem.js)."""
+    viagem, _ = g.ler(idioma.fonte("explore/viagem.md"))
+    nomes = dict(campos(x, 2) for x in viagem["campos"])
+    pacote = pacote_viagem({k: nomes[k] for k in meta["previa_campos"].split()})
+    etapas = [campos(x, 3) for x in meta["previa"]]
+    valores = "; ".join(f'{l["nome"]}: {l["ransomware"]["valor"]} | {l["legitimo"]["valor"]}' for l in pacote["campos"])
+    botoes = "".join(f'<button type="button" data-etapa="{sid}" data-descricao="{html.escape(legenda + (f" {valores}." if sid == "campos" else ""))}" '
+                     f'aria-pressed="{"true" if i == 0 else "false"}">{nome}</button>' for i, (sid, nome, legenda) in enumerate(etapas))
+    legendas = "".join(f'<p{" class=\"ativa\"" if i == 0 else ""}>{legenda}</p>' for i, (_, _, legenda) in enumerate(etapas))
+    return f'''<div class="previa" role="group" aria-label="{viagem["titulo"]}">
+<div class="previa-nomes" aria-hidden="true"><span class="ransomware">Ransomware</span><span class="legitimo">{t("Programa legítimo")}</span></div>
+<canvas role="img"></canvas>
+<div class="previa-controles">{botoes}<button type="button" class="previa-tocar" data-pausar="{t("Pausar")}" data-continuar="{t("Continuar")}" data-repetir="{t("Repetir")}"></button></div>
+<div class="previa-pe"><div class="previa-legendas">{legendas}</div><a href="explore/{idioma.slug("viagem")}.html">{meta["previa_link"]}</a></div>
+{pacote_json(pacote)}
+</div>'''
+
+
+def pagina_viagem(g, meta, texto, base):
+    nomes = [campos(x, 2) for x in meta["campos"]]
+    assert [k for k, _ in nomes] == list(VIAGEM)
+    pacote = pacote_viagem(dict(nomes))
+    linhas = pacote["campos"]
     passos = re.split(r"^## (\w+): (.+)$", texto, flags=re.M)[1:]
     h = "".join(f'<section class="viagem-passo" data-passo="{sid}"><h2 id="{sid}">{titulo}</h2>{g.markdown(corpo)}</section>'
                 for sid, titulo, corpo in zip(passos[::3], passos[1::3], passos[2::3]) if sid != "fim")
-    pacote = {"cores": dados.leitura("cnn")["cores"], "campos": linhas,
-              "arquivos": {a: {"bytes": lidos[a]["bytes"], "pe": onde[a]["pe"]} for a in lidos}}
     tab = tabela([t("Campo"), "Ransomware", t("Programa legítimo")],
                [[l["nome"]] + [f'{l[a]["valor"]} <small>(byte {l[a]["em"][0]})</small>' for a in ("ransomware", "legitimo")] for l in linhas],
                t("Ver os oito campos em tabela"))
@@ -264,7 +289,7 @@ def cabeca(indice=False):
     estilos = ["modelos/modelos.css"] + (["modelos/miniaturas.css"] if indice else []) + ["explore/explore.css"]
     h = "".join(f'<link rel="stylesheet" href="{raiz}{e}">\n' for e in estilos)
     return h if indice else (h + f'<script>document.documentElement.classList.add("js")</script>\n{idioma.script_textos()}'
-                             f'<script src="{raiz}explore/explore.js" defer></script>\n')
+                             f'<script src="{raiz}explore/viagem.js" defer></script>\n<script src="{raiz}explore/explore.js" defer></script>\n')
 
 
 def abertura(meta, volta=True):
@@ -345,7 +370,7 @@ def gerar_explore(g):
     saida = (g.DOCS / idioma.arquivo("explore", "index")).parent
     saida.mkdir(exist_ok=True, parents=True)
     if idioma.atual == "pt":
-        for arquivo in ("explore.css", "explore.js"):
+        for arquivo in ("explore.css", "viagem.js", "explore.js"):
             shutil.copy(g.SITE / arquivo, saida / arquivo)
     (saida / "index.html").write_text(indice(g), encoding="utf-8")
     for slug in PAGINAS:

@@ -1,6 +1,13 @@
 ---
 frase: a forma de representar o início do arquivo pesou mais que a escolha do modelo; e os testes mais duros mostram que parte do que os modelos aprendem é a origem dos arquivos, e não o que torna um programa um ransomware.
 aviso: Esta é a versão curta: as quatro perguntas, as respostas e os números principais. A <a href="completo.html">versão completa</a> traz as 50 análises, os testes estatísticos e os cuidados de cada resultado.
+previa:
+  - fila | Fila | Os 1.024 primeiros bytes de dois programas reais, na ordem em que aparecem. É assim que uma rede feita para sequências recebe o arquivo.
+  - imagem | Imagem | Os mesmos bytes em 32 linhas de 32, com uma cor para cada valor. É assim que uma rede feita para imagens recebe o arquivo.
+  - alinhado | Alinhados | Só mudam de posição: agora cada campo do cabeçalho, em azul, cai no mesmo lugar nos dois programas.
+  - campos | Campos | Já interpretados: em vez de bytes soltos, valores com significado. Aqui estão quatro dos 41.
+previa_campos: linker entry_point size_of_image dll_characteristics
+previa_link: Ver a viagem completa →
 destaques:
   - 0,941 | da RNN na mesma coleta, depois de mudar só a forma de entregar os bytes
   - 0,986 | do Random Forest com 41 campos lidos do cabeçalho, no mesmo teste

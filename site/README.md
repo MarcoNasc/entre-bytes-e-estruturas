@@ -27,6 +27,8 @@ Fonte da página publicada no GitHub Pages (pasta `docs/`), com duas versões: a
   `experimento/analises/dados_site_modelos.py`.
 - `explore.py`, `explore.js` e `explore.css`: as páginas interativas (`docs/explore/`), com os textos em `conteudo/explore/`. Os dados
   vêm de `experimento/analises/dados_site_explore.py`.
+- `viagem.js`: o desenho da viagem do arquivo, usado na página da viagem e na abertura da página inicial, que passa uma vez pelas
+  quatro etapas. Os textos da abertura ficam no cabeçalho de `conteudo/curta.md` e de `conteudo/en/curta.md` (`previa`).
 - `idioma.py`: as duas línguas dessas páginas. Os textos longos em inglês ficam em `conteudo/en/modelos/` e `conteudo/en/explore/`; os
   curtos, escritos em português no Python (`t("...")`) e nos scripts (`T("...")`), têm a tradução em `TEXTOS`. Uma frase sem tradução
   interrompe a geração. As duas línguas usam os mesmos scripts e estilos; `docs/en/textos.js` é gerado.

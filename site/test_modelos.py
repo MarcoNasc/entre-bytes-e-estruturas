@@ -233,7 +233,7 @@ class Ingles(unittest.TestCase):
 
     def test_scripts_sem_frase_fora_do_T(self):
         """Uma frase com acento fora de T(...) ficaria em português nas duas línguas."""
-        for nome in ("modelos.js", "explore.js"):
+        for nome in ("modelos.js", "explore.js", "viagem.js"):
             codigo = re.sub(r"(?m)(?:^|\s)//.*$", "", (gerar.SITE / nome).read_text(encoding="utf-8"))
             codigo = re.sub(r'\bT\("(?:[^"\\]|\\.)*"', "", codigo)
             self.assertEqual(re.findall(r'"[^"\n]*[ãõçáéíóúâêô][^"\n]*"', codigo), [], nome)

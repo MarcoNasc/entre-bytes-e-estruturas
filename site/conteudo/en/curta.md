@@ -2,6 +2,13 @@
 titulo_aba: results in brief
 frase: how the start of the file was represented mattered more than the choice of model; and the hardest tests show that part of what the models learn is where the files came from, not what makes a program ransomware.
 aviso: This is the short version in English: the four questions, the answers and the main numbers. The <a href="../completo.html">full version</a> covers all 50 analyses, the statistical tests and the caveats of each result. The original title is <i lang="pt-BR">Entre bytes e estruturas: uma investigação experimental sobre representações para detecção estática de ransomwares</i>.
+previa:
+  - fila | Sequence | The first 1,024 bytes of two real programs, in the order they appear. This is how a network made for sequences receives the file.
+  - imagem | Image | The same bytes in 32 rows of 32, with one color for each value. This is how a network made for images receives the file.
+  - alinhado | Aligned | Only their position changes: now each header field, in blue, lands in the same place in both programs.
+  - campos | Fields | Already interpreted: values with a meaning instead of loose bytes. Here are four of the 41.
+previa_campos: linker entry_point size_of_image dll_characteristics
+previa_link: See the full journey →
 destaques:
   - 0.941 | for the RNN on the same collection, after changing only how the bytes were fed to it
   - 0.986 | for a Random Forest on 41 fields parsed from the header, in the same test

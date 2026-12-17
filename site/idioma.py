@@ -72,7 +72,7 @@ TEXTOS = {
     "Arquivo lido": "File being read",
     "Voltar ao começo": "Back to the start",
     "Tocar": "Play",
-    "Pausar": "Pause",
+    "Pausar": "Pause", "Continuar": "Continue", "Repetir": "Replay",
     "Tocar de novo": "Play again",
     "Um bloco para trás": "One block back",
     "Um bloco para frente": "One block forward",

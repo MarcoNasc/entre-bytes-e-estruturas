@@ -301,6 +301,8 @@ def pagina(meta, conteudo, itens, titulo_aba, atual, lingua="pt", cabeca=""):
         f'<div class="destaque"><span class="valor">{v.strip()}</span><span class="legenda">{l.strip()}</span></div>'
         for v, l in (d.split("|", 1) for d in meta.get("destaques", [])))
     destaques = f'<div class="destaques">{destaques}</div>' if destaques else ""
+    from explore import previa as fazer_previa  # aqui porque explore usa as funções deste arquivo
+    previa = fazer_previa(sys.modules[__name__], meta) if meta.get("previa") else ""
     frase = f'<p class="frase"><strong>{x["frase"]}</strong> {meta["frase"]}</p>' if meta.get("frase") else ""
     miolo = f"""<div class="abertura">
 <p class="rotulo">{x["rotulo"]}</p>
@@ -308,6 +310,7 @@ def pagina(meta, conteudo, itens, titulo_aba, atual, lingua="pt", cabeca=""):
 <p class="subtitulo">{x["subtitulo"]}</p>
 <p class="autoria">{x["autoria"]}</p>
 {frase}
+{previa}
 {destaques}
 <p class="aviso">{meta.get("aviso", "")} {x["mouse"]}</p>
 </div>
@@ -336,6 +339,9 @@ def main():
             raiz = "../" * saida.count("/")
             cabeca = (f'<link rel="stylesheet" href="{raiz}modelos/miniaturas.css">\n'
                       f'<script src="{raiz}modelos/miniaturas.js" defer></script>\n')
+        if meta.get("previa"):
+            cabeca += (f'<script>document.documentElement.classList.add("js")</script>\n'
+                       f'<script src="{"../" * saida.count("/")}explore/viagem.js" defer></script>\n')
         aba = meta.get("titulo_aba") or ("resultados em resumo" if curta else "resultados completos")
         (DOCS / saida).parent.mkdir(exist_ok=True)
         (DOCS / saida).write_text(pagina(meta, conteudo, itens, aba, saida, lingua, cabeca), encoding="utf-8")

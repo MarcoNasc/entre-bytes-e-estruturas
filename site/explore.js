@@ -51,117 +51,20 @@
   }
 
   // ------------------------------------------------------------------------------------------------ a viagem do arquivo
-  // Cada byte tem posição, cor e opacidade em cada etapa. Ao trocar de etapa, todos partem de onde estão.
+  // O desenho está em viagem.js; aqui, a etapa acompanha a rolagem do texto.
   painel("viagem", function (caixa, d, el) {
-    var lados = ["ransomware", "legitimo"], N = 1024, ESPACO = 512, passos = todos(".viagem-passo", caixa), tela = el.quadro;
-    var dados = lados.map(function (k) { return { v: bytes(d.arquivos[k].bytes), pe: d.arquivos[k].pe }; });
-    var campoDe = lados.map(function (k) {
-      var m = {};
-      d.campos.forEach(function (c, i) { for (var b = 0; b < c[k].em[1]; b++) m[c[k].em[0] + b] = [i, b]; });
-      return m;
-    });
-    var atual = -1, de = null, para = null, agora = null, inicio = 0, quadro = 0, L = 0, A = 0;
-    var DURACAO = 900, destaque = cor("--destaque"), texto = cor("--texto"), fraco = cor("--texto-fraco"), titulo = cor("--titulo"), borda = cor("--borda");
+    var passos = todos(".viagem-passo", caixa), tela = el.quadro, quadro = window.quadroViagem(tela, d), atual = -1;
     passos.forEach(function () { el.pontos.appendChild(document.createElement("i")); });
-
-    function cinza(v) { var t = v / 255; return [52 + 150 * t, 62 + 150 * t, 76 + 150 * t]; }
-    function rgb(hex) { return [1, 3, 5].map(function (i) { return parseInt(hex.substr(i, 2), 16); }); }
-    var azul = rgb(destaque);
-
-    // [x, y, lado do quadrado, r, g, b, opacidade] de cada byte
-    function arranjo(nome) {
-      var meio = L < 420 ? 14 : 26, larg = (L - meio) / 2, saida = new Float32Array(2 * N * 7);
-      for (var s = 0; s < 2; s++) {
-        var x0 = s * (larg + meio), f = dados[s];
-        for (var i = 0; i < N; i++) {
-          var v = f.v[i], c = cinza(v), op = 1, x, y, q, passo, campo = campoDe[s][i];
-          if (nome === "fila") {                                // blocos de 16, 4 por linha
-            passo = (larg - 9) / 64; q = passo * 0.82;
-            x = (i % 64) * passo + Math.floor((i % 64) / 16) * 3; y = A / 2 + (Math.floor(i / 64) - 8) * Math.min(A / 16.5, passo * 4.2);
-          } else if (nome === "alinhado") {                     // espaço fixo de 512 bytes antes da assinatura PE
-            var p = i < f.pe ? i : ESPACO + i - f.pe;
-            passo = Math.min(larg / 32, A / 40); q = passo * 0.86;
-            x = (larg - 32 * passo) / 2 + (p % 32) * passo; y = (A - 40 * passo) / 2 + Math.floor(p / 32) * passo;
-            if (p >= 1280) op = 0;
-          } else {
-            passo = Math.min(larg, A) / 32; q = passo * (nome === "imagem" ? 1.02 : 0.86);
-            x = (larg - 32 * passo) / 2 + (i % 32) * passo; y = (A - 32 * passo) / 2 + Math.floor(i / 32) * passo;
-          }
-          if (nome === "imagem") c = d.cores[v];
-          if (nome === "problema" || nome === "alinhado") { if (campo) c = azul; else op *= 0.3; }
-          if (nome === "campos") {
-            if (campo) { var h = A / d.campos.length; c = azul; q = 7; x = campo[1] * 9; y = campo[0] * h + h * 0.18; }
-            else op = 0;
-          }
-          saida.set([x0 + x, y, q, c[0], c[1], c[2], op], 7 * (s * N + i));
-        }
-      }
-      return saida;
-    }
-    function centro(s, i, est) {
-      var b = 7 * (s * N + d.campos[i][lados[s]].em[0]), q = est[b + 2];
-      return [est[b] + (s ? 0 : q * d.campos[i][lados[s]].em[1]), est[b + 1] + q / 2];
-    }
-    function desenhar(t) {                                      // t: de 0 a 1, quanto a troca já andou
-      var ctx = preparar(tela, L, A), nome = passos[atual].dataset.passo, i, b;
-      for (i = 0; i < 2 * N; i++) {
-        b = 7 * i;
-        if (agora[b + 6] < 0.01) continue;
-        ctx.globalAlpha = agora[b + 6];
-        ctx.fillStyle = "rgb(" + (agora[b + 3] | 0) + "," + (agora[b + 4] | 0) + "," + (agora[b + 5] | 0) + ")";
-        ctx.fillRect(agora[b], agora[b + 1], agora[b + 2], agora[b + 2]);
-      }
-      var surge = Math.max(0, (t - 0.6) / 0.4);
-      ctx.globalAlpha = surge;
-      if (nome === "problema" || nome === "alinhado") {
-        ctx.strokeStyle = titulo; ctx.lineWidth = 1;
-        d.campos.forEach(function (_, k) {
-          var p = centro(0, k, agora), q = centro(1, k, agora);
-          ctx.beginPath(); ctx.moveTo(p[0], p[1]); ctx.lineTo(q[0], q[1]); ctx.stroke();
-        });
-      }
-      if (nome === "campos") {
-        var h = A / d.campos.length, meio = L < 420 ? 14 : 26, larg = (L - meio) / 2, fonte = cor("--fonte") || "sans-serif";
-        d.campos.forEach(function (c, k) {
-          lados.forEach(function (lado, s) {
-            var x = s * (larg + meio), y = k * h + h * 0.18;
-            ctx.textBaseline = "top";
-            ctx.fillStyle = fraco; ctx.font = (L < 420 ? 10 : 11.5) + "px " + fonte;
-            ctx.fillText(c.nome, x + 42, y - 2, larg - 42);
-            ctx.fillStyle = titulo; ctx.font = "600 " + (L < 420 ? 12 : 14) + "px " + fonte;
-            ctx.fillText(c[lado].valor, x, y + 12, larg);
-            ctx.strokeStyle = borda; ctx.beginPath(); ctx.moveTo(x, (k + 1) * h - 1); ctx.lineTo(x + larg, (k + 1) * h - 1); ctx.stroke();
-          });
-        });
-      }
-      ctx.globalAlpha = 1;
-    }
-    function andar(hora) {
-      var t = semMovimento.matches ? 1 : Math.min(1, (hora - inicio) / DURACAO), e = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(2 - 2 * t, 3) / 2;
-      for (var i = 0; i < agora.length; i++) agora[i] = de[i] + (para[i] - de[i]) * e;
-      desenhar(t);
-      quadro = t < 1 ? requestAnimationFrame(andar) : 0;
-    }
     function ir(n) {
-      if (n === atual || !L) return;
+      if (n === atual) return;
       atual = n;
-      para = arranjo(passos[n].dataset.passo);
-      de = agora ? agora.slice() : para;
-      agora = agora || para.slice();
-      inicio = performance.now();
-      cancelAnimationFrame(quadro);
-      quadro = requestAnimationFrame(andar);
+      quadro.ir(passos[n].dataset.passo);
       passos.forEach(function (p, i) { p.classList.toggle("ativo", i === n); el.pontos.children[i].classList.toggle("ativo", i === n); });
       tela.setAttribute("aria-label", T("Os bytes dos dois arquivos na etapa: {0}", um("h2", passos[n]).textContent));
     }
     function medir() {
       caixa.style.setProperty("--topo", um(".topo").offsetHeight + "px");   // no celular a figura para logo abaixo da barra
-      var r = tela.getBoundingClientRect();
-      if (!r.width || (Math.abs(r.width - L) < 1 && Math.abs(r.height - A) < 1)) return;
-      L = r.width; A = r.height;
-      var n = atual < 0 ? 0 : atual;
-      atual = -1; agora = null;                                 // sem animação ao mudar de tamanho
-      ir(n);
+      quadro.medir();
     }
     // A etapa é a do último texto que passou da linha de leitura: o meio da tela ou, no celular, logo abaixo da figura.
     function acompanhar() {
