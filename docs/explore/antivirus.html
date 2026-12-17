@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Entre bytes e estruturas: Simulador de antivírus</title>
+<meta name="description" content="Um modelo que acerta bastante no teste ainda pode ser inútil num computador de verdade. Parte interativa do TCC sobre detecção estática de ransomwares.">
+<link rel="alternate" hreflang="pt-BR" href="https://marconasc.github.io/entre-bytes-e-estruturas/explore/antivirus.html">
+<link rel="alternate" hreflang="en" href="https://marconasc.github.io/entre-bytes-e-estruturas/en/explore/antivirus.html">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Entre bytes e estruturas">
+<meta property="og:title" content="Entre bytes e estruturas: Simulador de antivírus">
+<meta property="og:description" content="Um modelo que acerta bastante no teste ainda pode ser inútil num computador de verdade. Parte interativa do TCC sobre detecção estática de ransomwares.">
+<meta property="og:url" content="https://marconasc.github.io/entre-bytes-e-estruturas/explore/antivirus.html">
+<meta property="og:image" content="https://marconasc.github.io/entre-bytes-e-estruturas/imagens/compartilhar.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Entre bytes e estruturas: Uma investigação experimental sobre representações para detecção estática de ransomwares">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../estilo.css">
+<script src="../pagina.js" defer></script>
+<link rel="stylesheet" href="../modelos/modelos.css">
+<link rel="stylesheet" href="../explore/explore.css">
+<script>document.documentElement.classList.add("js")</script>
+<script src="../explore/explore.js" defer></script>
+</head>
+<body>
+<header class="topo"><div class="topo-dentro">
+<a class="topo-nome" href="../index.html">Entre bytes e estruturas</a>
+<nav class="topo-links"><a href="../modelos/index.html">Modelos</a><a href="../explore/index.html">Explore</a><a href="../completo.html"><span class="longo">Versão completa</span><span class="curto">Completa</span></a><a class="so-tela-larga" href="https://github.com/MarcoNasc/entre-bytes-e-estruturas"><span class="longo">Código no GitHub</span><span class="curto">GitHub</span></a><a class="lingua" href="../en/explore/antivirus.html" hreflang="en" lang="en" title="English version">EN</a></nav>
+</div></header>
+
+<main>
+<div class="abertura modelo-abertura"><p class="rotulo"><a href="index.html">Explore</a></p><h1>Simulador de antivírus</h1><p class="subtitulo">Um modelo que acerta bastante no teste ainda pode ser inútil num computador de verdade.</p></div>
+<p>Nos testes, ransomwares e programas legítimos pesam igual. Num computador comum, quase tudo é legítimo. Cada quadrado abaixo é um
+programa, de um total de mil. Diminua a presença de ransomware e veja o que sobra no meio dos alarmes.</p>
+<div class="painel so-js" data-painel="antivirus">
+<div class="filtro"><span class="filtro-nome">Quantos programas são ransomware?</span><div class="escolha" role="group" aria-label="Presença de ransomware" data-escolha="raro"><button type="button" data-valor="0.5" aria-pressed="true">1 em cada 2</button><button type="button" data-valor="0.1" aria-pressed="false">1 em 10</button><button type="button" data-valor="0.01" aria-pressed="false">1 em 100</button><button type="button" data-valor="0.001" aria-pressed="false">1 em 1.000</button></div></div>
+<div class="filtros antivirus-filtros"><label class="filtro"><span class="filtro-nome">Modelo</span><select data-d="modelo"><option value="CAMPOS">Random Forest, 41 campos</option><option value="CAMPOS_SEM_ORIGEM">Random Forest, campos sem os da origem</option><option value="RANDOM_FOREST">Random Forest, bytes crus</option><option value="XGBOOST">XGBoost, bytes crus</option><option value="HIST_GB">HistGradientBoosting, bytes crus</option><option value="XCEPTION">CNN do grupo, bytes crus</option><option value="GRU">GRU, bytes crus</option><option value="RNN">RNN, bytes crus</option></select></label>
+<div class="filtro"><span class="filtro-nome">Arquivos de</span><div class="escolha" role="group" aria-label="Base dos arquivos" data-escolha="base"><button type="button" data-valor="rands" aria-pressed="true">RanDS</button><button type="button" data-valor="outras_fontes" aria-pressed="false">MarauderMap + Goodware</button></div></div>
+<div class="filtro"><span class="filtro-nome">Rigor</span><div class="escolha" role="group" aria-label="Rigor do antivírus" data-escolha="rigor"><button type="button" data-valor="comum" aria-pressed="true">Comum</button><button type="button" data-valor="rigido" aria-pressed="false">Rígido</button></div></div></div>
+<p class="antivirus-manchete" aria-live="polite"><strong data-l="razao"></strong> <span data-l="razao-texto"></span></p>
+<canvas class="mil" data-l="mil" aria-hidden="true"></canvas>
+<ul class="mil-legenda">
+<li class="k-detectado">Ransomware detectado: <b data-l="detectado"></b></li><li class="k-escapou">Ransomware que escapou: <b data-l="escapou"></b></li>
+<li class="k-falso">Alarme falso: <b data-l="falso"></b></li><li class="k-livre">Legítimo liberado: <b data-l="livre"></b></li></ul>
+<p class="passo-texto" data-l="texto"></p>
+<script type="application/json">{"taxas":{"rands":{"comum":{"CAMPOS":[0.9391625419128214,0.27603191832663476],"CAMPOS_SEM_ORIGEM":[0.8662022992176274,0.21616158652858863],"GRU":[0.757600191601469,0.3237627247924429],"HIST_GB":[0.8617994571291714,0.42120896529468715],"RANDOM_FOREST":[0.76629410825483,0.43999471939449053],"RNN":[0.8356658151045824,0.33949159503623083],"XCEPTION":[0.8304247165894939,0.2909980344412826],"XGBOOST":[0.824976049816382,0.3907046674685364]},"rigido":{"CAMPOS":[0.2710681781893661,0.001023820699366346],"CAMPOS_SEM_ORIGEM":[0.05540874980041514,0.0009270124383947431],"GRU":[0.013072808558198945,0.0009006101854024878],"HIST_GB":[0.05207169088296344,0.001144097629664398],"RANDOM_FOREST":[0.0199465112565863,0.0009622154423844168],"RNN":[0.004187290435893342,0.0010296878666979582],"XCEPTION":[0.054929746128053646,0.0011352968786669795],"XGBOOST":[0.03443238064825164,0.0010150199483689275]}},"outras_fontes":{"comum":{"CAMPOS":[0.821948608137045,0.09040322580645162],"CAMPOS_SEM_ORIGEM":[0.8339400428265524,0.0694758064516129],"GRU":[0.7011241970021413,0.1691532258064516],"HIST_GB":[0.8153104925053534,0.17455645161290323],"RANDOM_FOREST":[0.8230192719486082,0.19649193548387095],"RNN":[0.6583511777301927,0.26221774193548386],"XCEPTION":[0.7773554603854389,0.10116935483870967],"XGBOOST":[0.8036937901498928,0.17508064516129032]},"rigido":{"CAMPOS":[0.09470021413276232,0.0015322580645161289],"CAMPOS_SEM_ORIGEM":[0.03790149892933618,0.0016532258064516129],"GRU":[0.004764453961456102,0.0004435483870967742],"HIST_GB":[0.028586723768736617,0.0005241935483870969],"RANDOM_FOREST":[0.007334047109207709,0.0007661290322580644],"RNN":[0.0022483940042826553,0.00016129032258064516],"XCEPTION":[0.022002141327623126,0.00020161290322580645],"XGBOOST":[0.012473233404710921,0.00028225806451612906]}}},"nomes":{"CAMPOS":"Random Forest, 41 campos","CAMPOS_SEM_ORIGEM":"Random Forest, campos sem os da origem","RANDOM_FOREST":"Random Forest, bytes crus","XGBOOST":"XGBoost, bytes crus","HIST_GB":"HistGradientBoosting, bytes crus","XCEPTION":"CNN do grupo, bytes crus","GRU":"GRU, bytes crus","RNN":"RNN, bytes crus"}}</script>
+</div>
+<details class="numeros"><summary>Ver em tabela, com o limiar comum</summary><div class="rolagem"><table><thead><tr><th>Modelo</th><th>Base</th><th>Ransomwares detectados</th><th>Legítimos acusados</th><th>Alarmes por detecção, 1 em 100</th><th>Alarmes por detecção, 1 em 1.000</th></tr></thead><tbody><tr><th scope="row">Random Forest, 41 campos</th><td>RanDS</td><td>93,9%</td><td>27,6%</td><td>29</td><td>294</td></tr><tr><th scope="row">Random Forest, campos sem os da origem</th><td>RanDS</td><td>86,6%</td><td>21,6%</td><td>25</td><td>249</td></tr><tr><th scope="row">Random Forest, bytes crus</th><td>RanDS</td><td>76,6%</td><td>44,0%</td><td>57</td><td>574</td></tr><tr><th scope="row">XGBoost, bytes crus</th><td>RanDS</td><td>82,5%</td><td>39,1%</td><td>47</td><td>473</td></tr><tr><th scope="row">HistGradientBoosting, bytes crus</th><td>RanDS</td><td>86,2%</td><td>42,1%</td><td>48</td><td>488</td></tr><tr><th scope="row">CNN do grupo, bytes crus</th><td>RanDS</td><td>83,0%</td><td>29,1%</td><td>35</td><td>350</td></tr><tr><th scope="row">GRU, bytes crus</th><td>RanDS</td><td>75,8%</td><td>32,4%</td><td>42</td><td>427</td></tr><tr><th scope="row">RNN, bytes crus</th><td>RanDS</td><td>83,6%</td><td>33,9%</td><td>40</td><td>406</td></tr><tr><th scope="row">Random Forest, 41 campos</th><td>MarauderMap + Goodware</td><td>82,2%</td><td>9,0%</td><td>11</td><td>110</td></tr><tr><th scope="row">Random Forest, campos sem os da origem</th><td>MarauderMap + Goodware</td><td>83,4%</td><td>6,9%</td><td>8</td><td>83</td></tr><tr><th scope="row">Random Forest, bytes crus</th><td>MarauderMap + Goodware</td><td>82,3%</td><td>19,6%</td><td>24</td><td>239</td></tr><tr><th scope="row">XGBoost, bytes crus</th><td>MarauderMap + Goodware</td><td>80,4%</td><td>17,5%</td><td>22</td><td>218</td></tr><tr><th scope="row">HistGradientBoosting, bytes crus</th><td>MarauderMap + Goodware</td><td>81,5%</td><td>17,5%</td><td>21</td><td>214</td></tr><tr><th scope="row">CNN do grupo, bytes crus</th><td>MarauderMap + Goodware</td><td>77,7%</td><td>10,1%</td><td>13</td><td>130</td></tr><tr><th scope="row">GRU, bytes crus</th><td>MarauderMap + Goodware</td><td>70,1%</td><td>16,9%</td><td>24</td><td>241</td></tr><tr><th scope="row">RNN, bytes crus</th><td>MarauderMap + Goodware</td><td>65,8%</td><td>26,2%</td><td>39</td><td>398</td></tr></tbody></table></div></details>
+<p><strong>O que observar.</strong> A taxa de alarme falso não muda quando o ransomware fica raro, mas os alarmes certos viram uma minoria. Com 1 ransomware
+em cada mil programas, todos os modelos dão mais de 80 alarmes falsos para cada detecção. No modo rígido, os alarmes falsos quase somem,
+e a detecção some junto.</p>
+<p><strong>Cuidados.</strong> A conta usa a detecção e o alarme falso médios das 20 rodadas, medidos em arquivos de outros grupos. Os quadrados são
+arredondados para programas inteiros; a razão entre alarmes usa os valores exatos. No modo rígido, o limiar foi escolhido nos programas
+legítimos do RanDS para dar 0,1% de alarme falso. <a href="../completo.html#ransomware-raro">Os números na versão completa →</a></p>
+
+<nav class="vizinhas" aria-label="Outras páginas"><a class="antes" href="ataque.html"><small>Anterior</small>Laboratório do ataque</a><a class="depois" href="jogo.html"><small>Próxima</small>Você acerta?</a></nav>
+</main>
+<footer class="rodape">Marco Aurélio Lima do Nascimento Júnior · Trabalho de Conclusão de Curso, Ciência da Computação, Universidade Federal do Pará, 2026 · <a href="https://github.com/MarcoNasc/entre-bytes-e-estruturas">código, configurações e resultados no GitHub</a> · registro: <a href="https://github.com/MarcoNasc/entre-bytes-e-estruturas/blob/main/experimento/analises/resultados_TCC_ransomwares.ipynb">notebook de resultados</a> e <a href="https://github.com/MarcoNasc/entre-bytes-e-estruturas/blob/main/experimento/DECISOES.md">decisões</a> · texto e figuras sob <a href="https://creativecommons.org/licenses/by/4.0/deed.pt-br" rel="license">CC BY 4.0</a>, código sob <a href="https://github.com/MarcoNasc/entre-bytes-e-estruturas/blob/main/LICENSE">MIT</a></footer>
+<button class="voltar-topo" type="button" aria-label="Voltar ao topo" title="Voltar ao topo">↑</button>
+</body>
+</html>

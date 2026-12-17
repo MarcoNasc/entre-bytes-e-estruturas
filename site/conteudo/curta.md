@@ -19,6 +19,10 @@ com 20 divisões de treino e teste; os testes mais duros usam bases de outros gr
 A medida principal é a **acurácia balanceada**: a média entre a fração de ransomwares detectados e a de programas legítimos
 reconhecidos. 0,5 é o que se obteria no sorteio, e 1,0 é acertar tudo.
 
+**Veja cada modelo em ação:** como ele lê um arquivo, como se saiu em cada teste e os experimentos feitos com ele.
+
+{{modelos}}
+
 ## 1. A RNN funciona, e por quê?
 
 A primeira versão da RNN ficou perto do acaso: **0,634** de acurácia balanceada. Duas mudanças na entrada a levaram a
@@ -49,6 +53,8 @@ informações diferentes. Alinhar os bytes pela assinatura PE põe cada campo se
 
 {{figura:alinhamento}}
 
+{{explore:viagem}}
+
 - **Alinhados, os bytes chegam perto dos campos no Random Forest:** a distância cai de 3,5 para 1,1 ponto na mesma coleta e de
   16,9 para 3,3 no RanDS, uma base de outro grupo.
 - **As redes recorrentes ganham pouco com o alinhamento.** O que lhes falta é receber os valores já decodificados: com os 41
@@ -66,6 +72,8 @@ em arquivos reunidos por outros grupos (o RanDS e o MarauderMap com o Goodware D
 modelos perdem desempenho:
 
 {{grafico:externos}}
+
+{{explore:regua}}
 
 O Random Forest com campos fica entre os melhores (0,832 no RanDS e 0,866 nas outras fontes), mas o teste mais duro mostra um
 problema de todos: **os modelos aprendem também a origem dos programas legítimos.** Quando a ferramenta que compilou os
@@ -85,11 +93,15 @@ programas legítimos para o ransomware engana os modelos; no pior caso, a GRU pa
 
 {{grafico:adulteracao}}
 
+{{explore:ataque}}
+
 - **Há uma defesa barata, mas ela não basta.** Apagar os campos editáveis de toda entrada anula esse ataque, mas um atacante que
   conhece a defesa edita outros bytes e leva o Random Forest com campos a 69% de detecção.
 - **Com poucos alarmes falsos, as redes perdem muito.** Exigindo 1% de alarme falso, a RNN detecta cerca de metade dos
   ransomwares, e o Random Forest com campos quase não perde. Com ransomware raro, nenhum modelo seria utilizável com o limiar
   padrão.
+
+{{explore:antivirus}}
 
 [Seções 15 a 18 da versão completa →](completo.html#parte-iv)
 
@@ -100,5 +112,7 @@ programas legítimos para o ransomware engana os modelos; no pior caso, a GRU pa
 - **O teste na mesma coleta superestima os modelos.** Famílias novas, bases de outros grupos e origens novas de programas
   legítimos dizem mais sobre o uso real.
 - **A diversidade das fontes de programas legítimos no treino** pesa mais que o tamanho do treino.
+
+{{explore:jogo}}
 
 [Ler a versão completa →](completo.html)

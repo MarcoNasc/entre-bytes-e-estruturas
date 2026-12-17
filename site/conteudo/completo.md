@@ -521,7 +521,7 @@ esse protocolo (3 repetições de 10 partes, critério de parada do artigo) com 
   menos de 1 ponto dela no teste na mesma coleta e com famílias novas. A Xception só se destaca em 2024, por 1,5 a 5,7 pontos.
 - **As convoluções ajudam as redes recorrentes.** Com duas convoluções na entrada, as três ganham de 0,5 a 4,4 pontos, mas só
   Convoluções + LSTM contra a LSTM é significativa no teste na mesma coleta (2,8 pontos, p = 0,023). Elas continuam abaixo da CNN.
-- **A média das previsões não ajuda.** Juntar a CNN com uma rede recorrente nunca supera a CNN sozinha.
+- **A média das previsões não ajuda.** Juntar a CNN com uma rede recorrente não supera a CNN sozinha de forma significativa.
 
 **Cuidado:** isso não mostra que "imagem é melhor que sequência". A rede com convoluções na entrada lê a sequência e fica perto da CNN
 pequena; a vantagem parece vir das convoluções. O Random Forest com campos (seção 5) continua com médias maiores que a CNN. A

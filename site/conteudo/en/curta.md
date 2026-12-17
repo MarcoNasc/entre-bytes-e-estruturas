@@ -21,6 +21,10 @@ files.
 The main metric is **balanced accuracy**: the mean of the fraction of ransomware detected and the fraction of legitimate
 programs recognized. 0.5 is what a coin flip would get, and 1.0 is getting everything right.
 
+**See each model in action:** how it reads a file, how it did in each test and the experiments made with it.
+
+{{modelos}}
+
 ## 1. Does the RNN work, and why?
 
 The first version of the RNN was close to chance: **0.634** balanced accuracy. Two changes to its input brought it to
@@ -52,6 +56,8 @@ are different pieces of information. Aligning the bytes at the PE signature puts
 
 {{figura:alinhamento}}
 
+{{explore:viagem}}
+
 - **Aligned, the bytes come close to the fields with a Random Forest:** the gap drops from 3.5 to 1.1 points on the same
   collection and from 16.9 to 3.3 on RanDS, a dataset from another group.
 - **Recurrent networks gain little from alignment.** What they lack is receiving the values already decoded: with the 41
@@ -69,6 +75,8 @@ adjustment on files collected by other groups (RanDS, and MarauderMap with the G
 all models lose performance:
 
 {{grafico:externos}}
+
+{{explore:regua}}
 
 The Random Forest on fields is among the best (0.832 on RanDS and 0.866 on the other sources), but the hardest test
 reveals a problem shared by all: **the models also learn the origin of the legitimate programs.** When the toolchain that
@@ -89,11 +97,15 @@ legitimate programs into the ransomware fools the models; in the worst case, the
 
 {{grafico:adulteracao}}
 
+{{explore:ataque}}
+
 - **There is a cheap defense, but it is not enough.** Blanking the editable fields of every input cancels this attack, but an
   attacker who knows the defense edits other bytes and brings the Random Forest on fields down to 69% detection.
 - **With few false alarms allowed, the networks lose a lot.** At a 1% false alarm rate, the RNN detects about half of the
   ransomware, and the Random Forest on fields barely loses anything. With ransomware being rare, no model would be usable at
   the default threshold.
+
+{{explore:antivirus}}
 
 [Sections 15 to 18 of the full version (Portuguese) →](../completo.html#parte-iv)
 
@@ -104,5 +116,7 @@ legitimate programs into the ransomware fools the models; in the worst case, the
 - **Testing on the same collection overestimates the models.** New families, datasets from other groups and new origins of
   legitimate programs say more about real-world use.
 - **The diversity of the sources of legitimate programs in training** matters more than the size of the training set.
+
+{{explore:jogo}}
 
 [Read the full version (Portuguese) →](../completo.html)

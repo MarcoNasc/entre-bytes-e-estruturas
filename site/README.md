@@ -1,12 +1,14 @@
 # Página de resultados
 
 Fonte da página publicada no GitHub Pages (pasta `docs/`), com duas versões: a curta (`docs/index.html`) e a completa
-(`docs/completo.html`). A versão curta também existe em inglês (`docs/en/index.html`).
+(`docs/completo.html`), mais as páginas dos modelos e as interativas. Só a versão completa não tem tradução: as outras existem também em
+inglês, em `docs/en/`.
 
 - `conteudo/curta.md` e `conteudo/completo.md`: os textos. Marcações especiais:
   - `{{grafico:nome}}`: gráfico interativo calculado dos CSVs (`graficos.py`);
   - `{{tabela:n}}`: a tabela `n` de `dados/tabelas.json`, com gráfico interativo quando a tabela tem um;
   - `{{figura:nome}}`: ilustração em HTML (pipeline ou alinhamento, de `ilustracoes.py`);
+  - `{{modelos}}` e `{{explore:nome}}`: os cartões dos modelos e o convite para uma página interativa, só na versão curta;
   - `:::detalhe` ... `:::`: bloco recolhido, com o título do primeiro `###`.
 - `dados/tabelas.json`: as células de cada tabela da versão completa, como aparecem na página, e o tipo de gráfico
   (intervalos, calor ou halteres).
@@ -18,8 +20,17 @@ Fonte da página publicada no GitHub Pages (pasta `docs/`), com duas versões: a
 - `conteudo/en/curta.md`: o texto da versão curta em inglês. Os gráficos, as tabelas e as ilustrações são os mesmos,
   traduzidos por `traducao.py` (expressões e formato dos números); um texto novo num gráfico precisa entrar lá.
 - `ilustracoes.py`: as duas ilustrações (caminho pela rede e alinhamento), em HTML e CSS.
+- `modelos.py`, `modelos_dados.py`, `modelos_leituras.py`, `modelos_miniaturas.py`, `modelos.js`, `modelos.css` e `miniaturas.js`:
+  as páginas dos modelos (`docs/modelos/`), com os textos em `conteudo/modelos/`. Os dados vêm de
+  `experimento/analises/dados_site_modelos.py`.
+- `explore.py`, `explore.js` e `explore.css`: as páginas interativas (`docs/explore/`), com os textos em `conteudo/explore/`. Os dados
+  vêm de `experimento/analises/dados_site_explore.py`.
+- `idioma.py`: as duas línguas dessas páginas. Os textos longos em inglês ficam em `conteudo/en/modelos/` e `conteudo/en/explore/`; os
+  curtos, escritos em português no Python (`t("...")`) e nos scripts (`T("...")`), têm a tradução em `TEXTOS`. Uma frase sem tradução
+  interrompe a geração. As duas línguas usam os mesmos scripts e estilos; `docs/en/textos.js` é gerado.
+- `test_modelos.py`: testes dessas páginas. Uso, da pasta `site/`, depois de gerar: `python -m unittest test_modelos`
 - `estilo.css` e `pagina.js`: tema, sumário lateral e desenho dos gráficos no navegador.
-- `gerar.py`: monta as três páginas (os textos fixos de cada língua estão em `TEXTOS`). Uso, da raiz do repositório: `python site/gerar.py`
+- `gerar.py`: monta todas as páginas (os textos fixos de cada língua estão em `TEXTOS`). Uso, da raiz do repositório: `python site/gerar.py`
 - `imagens_readme.py`: fotografa as ilustrações e alguns gráficos da página para as imagens do README
   (`docs/imagens/`, e `docs/imagens/en/` para o README.en.md) e gera as imagens de prévia do link. Precisa do
   Playwright e do Microsoft Edge. Uso: `python site/imagens_readme.py [pt] [en]`
