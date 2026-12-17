@@ -47,7 +47,7 @@ def _figura(fig, altura, rotulos, titulo_x=None, titulo_curto=None, largura_mini
     d = json.loads(fig.to_json())
     lay = _layout(altura, **extra)
     for chave, v in d["layout"].items():
-        if chave.startswith(("xaxis", "yaxis")) or chave == "annotations":
+        if chave.startswith(("xaxis", "yaxis")) or chave in ("annotations", "shapes"):
             lay[chave] = v
     for chave in [k for k in lay if k.startswith("xaxis")]:
         lay[chave].update(gridcolor=GRADE, zeroline=lay[chave].get("zeroline", False), fixedrange=True,

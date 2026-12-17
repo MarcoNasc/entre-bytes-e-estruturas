@@ -8,8 +8,7 @@ Dá para saber se um programa é ransomware **sem executá-lo**, olhando só os 
 > 📖 **Para ler os resultados sem código:** a [versão curta](https://marconasc.github.io/entre-bytes-e-estruturas/) traz as
 > quatro perguntas do trabalho e as respostas em poucos minutos de leitura; a
 > [versão completa](https://marconasc.github.io/entre-bytes-e-estruturas/completo.html) organiza as 50 análises por essas
-> perguntas, com cada uma explicada em linguagem direta. A versão com o código é o
-> [notebook de resultados](experimento/analises/resultados_TCC_ransomwares.ipynb).
+> perguntas, com cada uma explicada em linguagem direta.
 
 *English summary [below](#in-english).*
 
@@ -130,13 +129,15 @@ versões e tamanhos, a detecção do Random Forest com campos defendido cai para
 |---|---|
 | As quatro perguntas e as respostas, em poucos minutos | [versão curta](https://marconasc.github.io/entre-bytes-e-estruturas/) ([`docs/index.html`](docs/index.html)) |
 | Todas as análises, organizadas pelas quatro perguntas, com tabelas e gráficos, sem código | [versão completa](https://marconasc.github.io/entre-bytes-e-estruturas/completo.html) ([`docs/completo.html`](docs/completo.html)) |
-| Os mesmos resultados com o código que gera cada tabela e figura | [notebook de resultados](experimento/analises/resultados_TCC_ransomwares.ipynb) |
-| Registro completo das decisões e das 50 análises, com índice, testes estatísticos e limitações | [experimento/DECISOES.md](experimento/DECISOES.md) |
 | Código, como rodar, índice das análises e ordem de execução | [experimento/](experimento/README.md) |
 | Métricas por divisão e por rodada, configurações e logs de cada execução | [experimento/results/](experimento/results/README.md) |
 
 A monografia é a versão concisa e formal do trabalho; este repositório guarda o caminho completo, com as análises que
 não couberam nela.
+
+**Registro.** O [notebook de resultados](experimento/analises/resultados_TCC_ransomwares.ipynb) traz o código que gera cada
+tabela e figura das páginas, e o [DECISOES.md](experimento/DECISOES.md) registra as decisões e as 50 análises na ordem em
+que foram feitas. Servem para conferir de onde vem um número; para ler os resultados, as páginas acima são mais claras.
 
 ## Como rodar
 

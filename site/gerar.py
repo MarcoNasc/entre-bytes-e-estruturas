@@ -2,7 +2,8 @@
 
 As duas páginas são próprias, sem passar pelo notebook: os textos e as tabelas foram extraídos uma vez do notebook de
 resultados (site/dados/tabelas.json traz as células de cada tabela, como texto), e os gráficos interativos (Plotly) são
-desenhados por site/graficos.py (a partir dos CSVs de resultados) e site/graficos_tabelas.py (a partir das tabelas).
+desenhados por site/graficos.py (a partir dos CSVs de resultados), site/graficos_tabelas.py (a partir das
+tabelas) e site/graficos_figuras.py (a partir de site/dados/figuras.json). As ilustrações estão em site/ilustracoes.py.
 
 Uso (da raiz do repositório):  python site/gerar.py
 """
@@ -13,17 +14,18 @@ import shutil
 import sys
 from pathlib import Path
 
-import matplotlib
-matplotlib.use("Agg")
 import mistune
 
 SITE = Path(__file__).resolve().parent
 RAIZ = SITE.parent
 DOCS = RAIZ / "docs"
 sys.path.insert(0, str(SITE))
-sys.path.insert(0, str(RAIZ / "experimento" / "analises"))
 from graficos import GRAFICOS  # noqa: E402
+from graficos_figuras import FIGURAS_NOTEBOOK  # noqa: E402
 from graficos_tabelas import GRAFICOS_TABELA  # noqa: E402
+from ilustracoes import ILUSTRACOES  # noqa: E402
+
+GRAFICOS = GRAFICOS | FIGURAS_NOTEBOOK
 
 REPO = "https://github.com/MarcoNasc/entre-bytes-e-estruturas"
 NOTEBOOK = f"{REPO}/blob/main/experimento/analises/resultados_TCC_ransomwares.ipynb"
@@ -32,13 +34,6 @@ TITULO = "Entre bytes e estruturas"
 SUBTITULO = "Uma investigação experimental sobre representações para detecção estática de ransomwares"
 TABELAS = json.loads((SITE / "dados" / "tabelas.json").read_text(encoding="utf-8"))
 
-FIGURAS = {
-    "pipeline": ("figura_pipeline", "Caminho dos 1.024 bytes pela rede recorrente: embedding, blocos de 16 bytes, "
-                 "camada recorrente, média dos 64 passos e camada linear."),
-    "alinhamento": ("figura_alinhamento", "Nos bytes crus, a assinatura PE começa em posições diferentes; alinhados, "
-                    "cada campo fica sempre na mesma posição."),
-}
-_feitas = set()
 
 markdown = mistune.create_markdown(escape=False, plugins=["table", "strikethrough"])
 
@@ -110,19 +105,8 @@ def bloco_tabela(n):
     return f'<div class="tabela rolagem">{tabela_html(t)}</div>'
 
 
-def bloco_figura(espec):
-    if "|" in espec:  # figura extraída do notebook: arquivo|texto alternativo
-        arquivo, alt = espec.split("|", 1)
-        return (f'<figure class="ilustracao"><img src="figuras/{arquivo}" alt="{html.escape(alt)}" loading="lazy">'
-                f'</figure>')
-    modulo, alt = FIGURAS[espec]
-    if espec not in _feitas:
-        (DOCS / "figuras").mkdir(parents=True, exist_ok=True)
-        fig = __import__(modulo).desenhar()
-        fig.savefig(DOCS / "figuras" / f"{espec}.svg", bbox_inches="tight", pad_inches=0.08, facecolor="white")
-        matplotlib.pyplot.close(fig)
-        _feitas.add(espec)
-    return f'<figure class="ilustracao"><img src="figuras/{espec}.svg" alt="{html.escape(alt)}" loading="lazy"></figure>'
+def bloco_figura(nome):
+    return ILUSTRACOES[nome]()
 
 
 def saidas(h):
@@ -215,7 +199,7 @@ def pagina(meta, conteudo, itens, titulo_aba, atual):
 <body>
 <header class="topo"><div class="topo-dentro">
 <a class="topo-nome" href="index.html">{TITULO}</a>
-<nav class="topo-links">{outra}<a href="{REPO}/blob/main/experimento/DECISOES.md">Decisões</a><a href="{REPO}">Código no GitHub</a></nav>
+<nav class="topo-links">{outra}<a href="{REPO}">Código no GitHub</a></nav>
 </div></header>
 {nav}
 <main>
@@ -230,7 +214,7 @@ def pagina(meta, conteudo, itens, titulo_aba, atual):
 </div>
 {conteudo}
 </main>
-<footer class="rodape">Marco Aurélio Lima do Nascimento Júnior · Trabalho de Conclusão de Curso, Ciência da Computação, Universidade Federal do Pará, 2026 · <a href="{REPO}">código, configurações e resultados no GitHub</a> · <a href="{NOTEBOOK}">notebook</a></footer>
+<footer class="rodape">Marco Aurélio Lima do Nascimento Júnior · Trabalho de Conclusão de Curso, Ciência da Computação, Universidade Federal do Pará, 2026 · <a href="{REPO}">código, configurações e resultados no GitHub</a> · registro: <a href="{NOTEBOOK}">notebook de resultados</a> e <a href="{REPO}/blob/main/experimento/DECISOES.md">decisões</a></footer>
 </body>
 </html>
 """
@@ -240,10 +224,6 @@ def main():
     DOCS.mkdir(exist_ok=True)
     for arquivo in ("estilo.css", "pagina.js"):
         shutil.copy(SITE / arquivo, DOCS / arquivo)
-    destino = DOCS / "figuras" / "completo"
-    if destino.exists():
-        shutil.rmtree(destino)
-    shutil.copytree(SITE / "figuras" / "completo", destino)
     for fonte, saida, curta in [("curta.md", "index.html", True), ("completo.md", "completo.html", False)]:
         meta, texto = ler(fonte)
         conteudo, itens = corpo(texto, secoes=curta)
