@@ -8,7 +8,9 @@ authors:
     family-names: "Nascimento"
     name-suffix: "Jr."
 repository-code: "https://github.com/MarcoNasc/entre-bytes-e-estruturas"
-license: MIT
+license:
+  - MIT
+  - CC-BY-4.0
 keywords:
   - ransomware
   - static analysis

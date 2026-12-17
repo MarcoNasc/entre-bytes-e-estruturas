@@ -141,6 +141,9 @@ não couberam nela.
 **Registro.** O [notebook de resultados](experimento/analises/resultados_TCC_ransomwares.ipynb) traz o código que gera cada
 tabela e figura das páginas, e o [DECISOES.md](experimento/DECISOES.md) registra as decisões e as 50 análises na ordem em
 que foram feitas. Servem para conferir de onde vem um número; para ler os resultados, as páginas acima são mais claras.
+O notebook está salvo já executado, com todas as saídas. Para rodá-lo de novo, é preciso antes recriar as previsões por
+arquivo (`previsoes.csv`), que não foram publicadas por causa do tamanho; veja
+[experimento/results/README.md](experimento/results/README.md#o-que-não-está-aqui).
 
 ## Como rodar
 
@@ -198,6 +201,8 @@ O arquivo [CITATION.cff](CITATION.cff) traz os mesmos dados, e o GitHub mostra a
 
 ## Licença
 
-O código está sob a licença [MIT](LICENSE). Os dados seguem as licenças dos seus autores.
+O código está sob a licença [MIT](LICENSE). Os textos, as figuras e as páginas (pasta `docs/`) estão sob a licença
+[Creative Commons Atribuição 4.0 (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/deed.pt-br): podem ser
+copiados e adaptados para qualquer fim, desde que o trabalho seja citado. Os dados seguem as licenças dos seus autores.
 
 **Autor:** Marco Aurélio Lima do Nascimento Jr.

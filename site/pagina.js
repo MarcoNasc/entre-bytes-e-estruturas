@@ -11,9 +11,11 @@
       if (lay.xaxis && lay.xaxis.title && lay.xaxis.title.text) lay.xaxis.title.text = meta.titulo_curto;
       (lay.annotations || []).forEach(function (a) { if (a.name === "titulo_x") a.text = meta.titulo_curto; });
     }
-    // Legenda no topo que quebra em várias linhas na tela estreita: mais espaço acima dos painéis.
-    if (estreita && lay.legend && lay.legend.yref === "container" && fig.data.filter(function (t) { return t.showlegend !== false && t.name; }).length > 2)
-      lay.margin.t = (lay.margin.t || 50) + 34;
+    // Títulos de painel longos quebram antes do parêntese, para não encostarem no painel ao lado.
+    if (estreita) (lay.annotations || []).forEach(function (a) {
+      if (tituloPainel(a) && a.text.indexOf(" (") > 0 && a.text.indexOf("<br>") < 0)
+        a.text = a.text.replace(" (", "<br>(");
+    });
     var acima = estreita && meta.rotulos;
     if (acima) {
       Object.keys(lay).forEach(function (k) { if (/^yaxis\d*$/.test(k)) lay[k].showticklabels = false; });
@@ -37,7 +39,28 @@
     var fig = adaptar(JSON.parse(div.nextElementSibling.textContent), div.parentNode.offsetWidth);
     div.style.height = fig.layout.height + "px";
     div.style.minWidth = fig.minimo ? fig.minimo + "px" : "";
-    Plotly.newPlot(div, fig.data, fig.layout, config);
+    Plotly.newPlot(div, fig.data, fig.layout, config).then(function () { abrirEspacoLegenda(div, fig.layout); });
+  }
+
+  function tituloPainel(a) { return a.yanchor === "bottom" && a.yref === "paper" && a.y >= 1 && typeof a.text === "string"; }
+
+  // Legenda presa ao topo do quadro: se ela quebrou em várias linhas, aumenta a margem de cima até caber a legenda e
+  // os títulos dos painéis, sem sobrepor.
+  function abrirEspacoLegenda(div, lay) {
+    if (!lay.legend || lay.legend.yref !== "container") return;
+    var legenda = div.querySelector("g.legend");
+    if (!legenda) return;
+    var altLegenda = legenda.getBBox().height;
+    var linhasTitulo = 0;
+    (lay.annotations || []).forEach(function (a) {
+      if (tituloPainel(a)) linhasTitulo = Math.max(linhasTitulo, a.text.split("<br>").length);
+    });
+    var preciso = Math.ceil(altLegenda + 14 + linhasTitulo * 17 + (linhasTitulo ? 8 : 0));
+    var atual = lay.margin.t || 50;
+    if (preciso <= atual) return;
+    var altura = lay.height + (preciso - atual);
+    div.style.height = altura + "px";
+    Plotly.relayout(div, { "margin.t": preciso, height: altura });
   }
   var divs = document.querySelectorAll(".grafico-plotly");
   if (!("IntersectionObserver" in window)) {
@@ -65,17 +88,71 @@
 
   // ---------------------------------------------------------------- sumário: destaca a seção que está na tela
   var links = document.querySelectorAll(".sumario a");
-  if (links.length && "IntersectionObserver" in window) {
+  if (links.length) {
     var porId = {};
     links.forEach(function (a) { porId[decodeURIComponent(a.getAttribute("href").slice(1))] = a; });
-    var obsSecao = new IntersectionObserver(function (entradas) {
-      entradas.forEach(function (e) {
-        if (!e.isIntersecting) return;
-        links.forEach(function (a) { a.classList.remove("ativo"); });
-        var a = porId[e.target.id];
-        if (a) a.classList.add("ativo");
-      });
-    }, { rootMargin: "-15% 0px -75% 0px" });
-    document.querySelectorAll("main h1[id], main h2[id]").forEach(function (h) { obsSecao.observe(h); });
+    var titulos = Array.prototype.filter.call(document.querySelectorAll("main h1[id], main h2[id]"),
+                                              function (h) { return porId[h.id]; });
+    var marcado = null, pendente = false;
+    // a seção atual é a do último título que já passou de 30% da altura da tela
+    var marcar = function () {
+      pendente = false;
+      var linha = window.innerHeight * 0.3, atual = null;
+      for (var k = 0; k < titulos.length; k++) {
+        if (titulos[k].getBoundingClientRect().top <= linha) atual = titulos[k]; else break;
+      }
+      var a = atual ? porId[atual.id] : null;
+      if (a === marcado) return;
+      if (marcado) marcado.classList.remove("ativo");
+      if (a) a.classList.add("ativo");
+      marcado = a;
+    };
+    window.addEventListener("scroll", function () {
+      if (!pendente) { pendente = true; requestAnimationFrame(marcar); }
+    }, { passive: true });
+    marcar();
+  }
+
+  // ---------------------------------------------------------------- telas menores: sumário abre pelo botão "Seções"
+  var botao = document.querySelector(".botao-secoes");
+  var painel = document.getElementById("sumario");
+  var topo = document.querySelector(".topo");
+  function fecharSumario() {
+    if (!painel || !painel.classList.contains("aberto")) return;
+    painel.classList.remove("aberto");
+    botao.setAttribute("aria-expanded", "false");
+  }
+  if (botao && painel) {
+    botao.addEventListener("click", function (e) {
+      e.stopPropagation();
+      document.documentElement.style.setProperty("--altura-topo", topo.getBoundingClientRect().bottom + "px");
+      var abrir = !painel.classList.contains("aberto");
+      painel.classList.toggle("aberto", abrir);
+      botao.setAttribute("aria-expanded", String(abrir));
+      if (abrir) {
+        var ativo = painel.querySelector("a.ativo");
+        if (ativo) ativo.scrollIntoView({ block: "center" });
+      }
+    });
+    painel.addEventListener("click", function (e) { if (e.target.closest("a")) fecharSumario(); });
+    document.addEventListener("click", function (e) { if (!painel.contains(e.target)) fecharSumario(); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") { fecharSumario(); botao.focus(); } });
+    // no celular a barra de endereço some ao rolar e dispara "resize": só fecha se a largura mudou
+    var larguraAnterior = window.innerWidth;
+    window.addEventListener("resize", function () {
+      if (window.innerWidth !== larguraAnterior) { larguraAnterior = window.innerWidth; fecharSumario(); }
+    });
+  }
+
+  // ---------------------------------------------------------------- botão de voltar ao topo
+  var voltar = document.querySelector(".voltar-topo");
+  if (voltar) {
+    var mostrar = function () { voltar.classList.toggle("visivel", window.scrollY > 1200); };
+    window.addEventListener("scroll", mostrar, { passive: true });
+    mostrar();
+    voltar.addEventListener("click", function () {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      if (location.hash) history.replaceState(null, "", location.pathname + location.search);
+    });
   }
 })();

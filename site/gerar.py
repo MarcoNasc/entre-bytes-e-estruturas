@@ -30,8 +30,11 @@ GRAFICOS = GRAFICOS | FIGURAS_NOTEBOOK
 REPO = "https://github.com/MarcoNasc/entre-bytes-e-estruturas"
 NOTEBOOK = f"{REPO}/blob/main/experimento/analises/resultados_TCC_ransomwares.ipynb"
 PLOTLY = "https://cdn.plot.ly/plotly-cartesian-3.1.0.min.js"
+SITE_URL = "https://marconasc.github.io/entre-bytes-e-estruturas/"
 TITULO = "Entre bytes e estruturas"
 SUBTITULO = "Uma investigação experimental sobre representações para detecção estática de ransomwares"
+DESCRICAO = (f"{SUBTITULO}. Trabalho de Conclusão de Curso em Ciência da Computação, UFPA, 2026: "
+             "resultados, gráficos interativos e código.")
 TABELAS = json.loads((SITE / "dados" / "tabelas.json").read_text(encoding="utf-8"))
 
 
@@ -173,7 +176,7 @@ def corpo(texto, secoes=False):
 def sumario(itens):
     links = "".join(f'<a class="{"nivel-parte" if tipo == "parte" else "nivel-secao"}" href="#{i}">{t}</a>'
                     for tipo, i, t in itens)
-    return f'<nav class="sumario" aria-label="Seções"><p>Seções</p>{links}</nav>'
+    return f'<nav class="sumario" id="sumario" aria-label="Seções"><p>Seções</p>{links}</nav>'
 
 
 def pagina(meta, conteudo, itens, titulo_aba, atual):
@@ -185,13 +188,27 @@ def pagina(meta, conteudo, itens, titulo_aba, atual):
     outra = ('<a href="completo.html">Versão completa</a>' if atual == "index.html"
              else '<a href="index.html">Versão curta</a>')
     nav = sumario(itens) if meta.get("sumario") else ""
+    botao = ('<button class="botao-secoes" type="button" aria-controls="sumario" aria-expanded="false">Seções</button>'
+             if nav else "")
     return f"""<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{TITULO}: {titulo_aba}</title>
-<meta name="description" content="{SUBTITULO}. Trabalho de Conclusão de Curso, Ciência da Computação, UFPA, 2026.">
+<meta name="description" content="{DESCRICAO}">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="{TITULO}">
+<meta property="og:title" content="{TITULO}: {titulo_aba}">
+<meta property="og:description" content="{DESCRICAO}">
+<meta property="og:url" content="{SITE_URL}{"" if atual == "index.html" else atual}">
+<meta property="og:image" content="{SITE_URL}imagens/compartilhar.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{TITULO}: {SUBTITULO}">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="estilo.css">
 <script src="{PLOTLY}" defer></script>
 <script src="pagina.js" defer></script>
@@ -199,7 +216,7 @@ def pagina(meta, conteudo, itens, titulo_aba, atual):
 <body>
 <header class="topo"><div class="topo-dentro">
 <a class="topo-nome" href="index.html">{TITULO}</a>
-<nav class="topo-links">{outra}<a href="{REPO}">Código no GitHub</a></nav>
+<nav class="topo-links">{botao}{outra}<a href="{REPO}">Código no GitHub</a></nav>
 </div></header>
 {nav}
 <main>
@@ -214,7 +231,8 @@ def pagina(meta, conteudo, itens, titulo_aba, atual):
 </div>
 {conteudo}
 </main>
-<footer class="rodape">Marco Aurélio Lima do Nascimento Júnior · Trabalho de Conclusão de Curso, Ciência da Computação, Universidade Federal do Pará, 2026 · <a href="{REPO}">código, configurações e resultados no GitHub</a> · registro: <a href="{NOTEBOOK}">notebook de resultados</a> e <a href="{REPO}/blob/main/experimento/DECISOES.md">decisões</a></footer>
+<footer class="rodape">Marco Aurélio Lima do Nascimento Júnior · Trabalho de Conclusão de Curso, Ciência da Computação, Universidade Federal do Pará, 2026 · <a href="{REPO}">código, configurações e resultados no GitHub</a> · registro: <a href="{NOTEBOOK}">notebook de resultados</a> e <a href="{REPO}/blob/main/experimento/DECISOES.md">decisões</a> · texto e figuras sob <a href="https://creativecommons.org/licenses/by/4.0/deed.pt-br" rel="license">CC BY 4.0</a>, código sob <a href="{REPO}/blob/main/LICENSE">MIT</a></footer>
+<button class="voltar-topo" type="button" aria-label="Voltar ao topo" title="Voltar ao topo">↑</button>
 </body>
 </html>
 """
@@ -222,7 +240,7 @@ def pagina(meta, conteudo, itens, titulo_aba, atual):
 
 def main():
     DOCS.mkdir(exist_ok=True)
-    for arquivo in ("estilo.css", "pagina.js"):
+    for arquivo in ("estilo.css", "pagina.js", "favicon.svg"):
         shutil.copy(SITE / arquivo, DOCS / arquivo)
     for fonte, saida, curta in [("curta.md", "index.html", True), ("completo.md", "completo.html", False)]:
         meta, texto = ler(fonte)
