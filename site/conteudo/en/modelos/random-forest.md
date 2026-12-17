@@ -77,7 +77,7 @@ gets when that block is shuffled among the test files.
 {{foco}}
 
 Mind the scale: here the largest drop is 0.2 points of AUC, much less than for the [GRU](gru.html#foco) or the [RNN](rnn.html#foco). The Random
-Forest spreads out its decision, and no single block is greatly missed. [How the models compare (Portuguese) →](../../completo.html#em-que-partes-do-arquivo-os-modelos-se-apoiam)
+Forest spreads out its decision, and no single block is greatly missed. [How the models compare →](../../completo.html#em-que-partes-do-arquivo-os-modelos-se-apoiam)
 
 ## ataque: Under attack
 
@@ -87,11 +87,11 @@ still detect?
 {{ataque}}
 
 With the 41 fields, it is the model that resists the most, but it loses too. The edits were made only in memory, and nobody checked whether the
-edited ransomware still works. [The attack and the defense in the full version (Portuguese) →](../../completo.html#da-para-enganar-os-modelos-editando-o-cabecalho)
+edited ransomware still works. [The attack and the defense in the full version →](../../completo.html#da-para-enganar-os-modelos-editando-o-cabecalho)
 
 ## experimentos: The experiments with it
 
-Each item gives the question, the answer for this model and the way to the data in the full version, in Portuguese.
+Each item gives the question, the answer for this model and the way to the data in the full version.
 
 ### 1. Does the RNN work, and why?
 - RANDOM_FOREST | With the same bytes, does it beat the RNN? | On average, by 1.0 point: 0.951 versus 0.941 on the same collection, without a significant difference. | a-rnn-se-compara-aos-outros-modelos

@@ -25,7 +25,7 @@ mean. The metric is **balanced accuracy**: 0.5 is a coin flip and 1.0 is getting
 
 ## experimentos: The experiments with them
 
-Each item gives the question, the answer for this model and the way to the data in the full version, in Portuguese.
+Each item gives the question, the answer for this model and the way to the data in the full version.
 
 ### 1. Does the RNN work, and why?
 - TRANSFORMER | Does it beat the recurrent networks? | No. On the same collection it scores 0.929, below the RNN (0.941) and the GRU (0.944). | outras-arquiteturas-bilstm-bigru-irnn-e-transformer

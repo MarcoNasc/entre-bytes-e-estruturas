@@ -37,7 +37,7 @@ the bar, the more it relied on the block.
 {{foco}}
 
 Most of the weight is in the optional header and in the region of the *stub* and the *Rich header*. No block decides on its own: the largest
-drop is small, 1.4 points of AUC, the measure of how well the network's score separates the two classes. [How the other models compare (Portuguese) →](../../completo.html#em-que-partes-do-arquivo-os-modelos-se-apoiam)
+drop is small, 1.4 points of AUC, the measure of how well the network's score separates the two classes. [How the other models compare →](../../completo.html#em-que-partes-do-arquivo-os-modelos-se-apoiam)
 
 ## ataque: Under attack
 
@@ -47,11 +47,11 @@ does it still detect?
 {{ataque}}
 
 Of the models attacked, the GRU is the most fragile. The edits were made only in memory, and nobody checked whether the edited ransomware
-still works. [The attack and the defense in the full version (Portuguese) →](../../completo.html#da-para-enganar-os-modelos-editando-o-cabecalho)
+still works. [The attack and the defense in the full version →](../../completo.html#da-para-enganar-os-modelos-editando-o-cabecalho)
 
 ## experimentos: The experiments with them
 
-Each item gives the question, the answer for this network and the way to the data in the full version, in Portuguese.
+Each item gives the question, the answer for this network and the way to the data in the full version.
 
 ### 1. Does the RNN work, and why?
 - GRU, LSTM | With the same bytes, do they beat the simple RNN? | No. On the same collection, the GRU scores 0.944, the RNN 0.941 and the LSTM 0.938, and no difference tested is significant. | a-rnn-se-compara-aos-outros-modelos

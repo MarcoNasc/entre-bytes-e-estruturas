@@ -2,8 +2,9 @@
 
 `atual` é a língua da página sendo montada (gerar.py troca). Os textos longos ficam em conteudo/ e conteudo/en/; os curtos, escritos
 em português no Python e nos scripts, passam por `t(...)` e `T(...)` e têm a tradução em TEXTOS. Uma frase sem tradução interrompe a
-geração. Os gráficos e as tabelas da versão curta usam outro caminho, o de traducao.py.
+geração. Os gráficos e as tabelas das versões curta e completa usam outro caminho, o de traducao.py.
 """
+import functools
 import json
 import re
 from pathlib import Path
@@ -12,6 +13,7 @@ SITE = Path(__file__).resolve().parent
 atual = "pt"
 
 # Pastas e nomes dos arquivos em inglês. Quem não está aqui tem o mesmo nome nas duas línguas.
+COMPLETA = {"pt": "completo.html", "en": "en/full.html"}
 PASTAS = {"modelos": "models", "explore": "explore"}
 NOMES_EN = {"cnn-recorrentes": "cnn-recurrent", "vizinhos": "nearest-neighbors", "regressao-logistica": "logistic-regression",
             "fundacao": "foundation-models", "viagem": "journey", "regua": "difficulty", "ataque": "attack", "jogo": "quiz"}
@@ -160,7 +162,7 @@ TEXTOS = {
     "Ransomware detectado": "Ransomware detected",
     "Teste na mesma coleta, média de {n} divisões.": "Same-collection test, mean of {n} splits.",
     # experimentos e páginas
-    "Ver os dados →": "See the data (Portuguese) →",
+    "Ver os dados →": "See the data →",
     "Pergunta {n}": "Question {n}",
     "Esta análise foi feita só com a {modelo}.": "This analysis covers one model only: {modelo}.",
     "Esta análise foi feita só com o {modelo}.": "This analysis covers one model only: {modelo}.",
@@ -321,11 +323,10 @@ def arquivo(secao, nome, lingua=None):
 
 
 def par(caminho):
-    """A mesma página na outra língua. A versão completa só existe em português: o par dela é a curta em inglês."""
-    if caminho in ("index.html", "completo.html"):
-        return "en/index.html"
-    if caminho == "en/index.html":
-        return "index.html"
+    """A mesma página na outra língua."""
+    for a, b in (("index.html", "en/index.html"), (COMPLETA["pt"], COMPLETA["en"])):
+        if caminho in (a, b):
+            return b if caminho == a else a
     partes = caminho.removesuffix(".html").split("/")
     if partes[0] == "en":
         volta = {v: k for k, v in NOMES_EN.items()}
@@ -334,13 +335,28 @@ def par(caminho):
     return arquivo(partes[0], partes[1], "en")
 
 
-def completa(_secao):
-    """Caminho da versão completa a partir de uma página de seção."""
-    return "../completo.html" if atual == "pt" else "../../completo.html"
+@functools.lru_cache(maxsize=1)
+def ancoras():
+    """Âncoras da versão completa, {português: inglês}: as duas têm os mesmos títulos, na mesma ordem."""
+    listas = []
+    for p in COMPLETA.values():
+        h = (SITE.parent / "docs" / p).read_text(encoding="utf-8")
+        listas.append(re.findall(r'<(h[1-3]|details)\b[^>]* id="([^"]+)"', h))
+    pt, en = listas
+    if [t for t, _ in pt] != [t for t, _ in en]:
+        raise SystemExit("As versões completas em português e em inglês não têm os mesmos títulos, na mesma ordem.")
+    return {a: b for (_, a), (_, b) in zip(pt, en)}
 
 
-def em_portugues():
-    return "" if atual == "pt" else ' hreflang="pt-BR"'
+def ligar_completa(h, caminho):
+    """Nos textos, os links para a versão completa usam sempre as âncoras em português; aqui viram links para a página em inglês."""
+    volta = "../" * (caminho.count("/") - 1)
+
+    def link(m):
+        if m[1] and m[1] not in ancoras():
+            raise SystemExit(f"{caminho}: a versão completa não tem a âncora {m[1]!r}")
+        return f'href="{volta}full.html{"#" + ancoras()[m[1]] if m[1] else ""}"'
+    return re.sub(r'href="(?:\.\./)+completo\.html(?:#([^"]+))?"', link, h)
 
 
 # ------------------------------------------------------------------------------------------------------ textos dos scripts

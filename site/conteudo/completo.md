@@ -444,8 +444,8 @@ Acurácia balanceada (média de 20 divisões) e, em seguida, as 12 comparações
 - Os efeitos são maiores nos conjuntos mais difíceis (RanDS e outras fontes). Na mesma coleta, perto do teto, a CNN 1D e a 2D
   não se distinguem.
 
-**Em resumo.** A CNN tem as maiores médias entre as redes, sobretudo em 2024, e uma versão 600 vezes menor rende quase o mesmo
-. O que lhe dá vantagem é o formato dos dados e a forma como o modelo o lê, e não a imagem em si: árvores precisam que cada
+**Em resumo.** A CNN tem as maiores médias entre as redes, sobretudo em 2024, e uma versão 600 vezes menor rende quase o mesmo.
+O que lhe dá vantagem é o formato dos dados e a forma como o modelo o lê, e não a imagem em si: árvores precisam que cada
 campo esteja na mesma coluna; redes convolucionais toleram o deslocamento, mas dependem da vizinhança. As comparações
 estatísticas e a reprodução do artigo estão na seção 9.
 

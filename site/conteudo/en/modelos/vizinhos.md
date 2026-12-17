@@ -23,7 +23,7 @@ mean. The metric is **balanced accuracy**: 0.5 is a coin flip and 1.0 is getting
 
 ## experimentos: The experiments with them
 
-Each item gives the question, the answer for this algorithm and the way to the data in the full version, in Portuguese.
+Each item gives the question, the answer for this algorithm and the way to the data in the full version.
 
 ### 2. What matters more: the model or the representation?
 - KNN_1, KNN_5 | Does copying the most similar file work? | On the same collection, yes: 0.959 with 1 neighbor and 0.943 with 5, without a significant difference from the Random Forest (0.951). It is a sign that the dataset is easy by similarity. | outros-algoritmos-sobre-os-bytes-boosting-e-vizinhos

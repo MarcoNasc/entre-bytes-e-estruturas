@@ -22,7 +22,7 @@ mean. The metric is **balanced accuracy**: 0.5 is a coin flip and 1.0 is getting
 
 ## experimentos: The experiments with it
 
-Each item gives the question, the answer for this network and the way to the data in the full version, in Portuguese.
+Each item gives the question, the answer for this network and the way to the data in the full version.
 
 ### 2. What matters more: the model or the representation?
 - MLP | With the fields, does a network match the Random Forest? | For the most part, yes: 0.980 versus 0.986 on the same collection, 0.934 versus 0.944 on 2024 and 0.829 versus 0.832 on RanDS, without a significant difference. | uma-rede-neural-sobre-os-campos-alcanca-o-random-forest

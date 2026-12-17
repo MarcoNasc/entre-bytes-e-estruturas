@@ -172,7 +172,7 @@ def bloco_experimentos(texto, modelos, ancoras):
             if not set(lista(quais)) <= set(modelos):
                 raise SystemExit(f"Modelo fora da página: {linha}")
             marcas = "".join(f'<span class="marca">{dados.nome(m)}</span>' for m in lista(quais)) if len(modelos) > 1 else ""
-            itens += (f'<li data-modelos="{",".join(lista(quais))}"><a href="{idioma.completa("modelos")}#{ancora}"{idioma.em_portugues()}><span class="exp-pergunta">{pergunta}</span>'
+            itens += (f'<li data-modelos="{",".join(lista(quais))}"><a href="{"../" if idioma.atual == "pt" else "../../"}completo.html#{ancora}"><span class="exp-pergunta">{pergunta}</span>'
                       f'<span class="exp-resposta">{resposta}</span><span class="exp-pe">{marcas}<span class="exp-ver">{t("Ver os dados →")}</span></span></a></li>')
         numero, nome = re.match(r"(\d)\.\s*(.*)", titulo).groups()
         h += f'<div class="exp-grupo"><h3><span>{t("Pergunta {n}", n=numero)}</span>{nome}</h3><ul class="exps">{itens}</ul></div>'

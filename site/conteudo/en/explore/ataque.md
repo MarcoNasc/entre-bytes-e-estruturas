@@ -25,4 +25,4 @@ model considerably more.
 to five groups were computed only for this page. Over the 20 runs, with all fields copied and the best of 20 programs, the GRU's mean
 detection falls from 94% to 17%, and that of the Random Forest with fields from 99% to 83%. The edits were made only in memory, on the
 1,024 bytes, and nobody checked whether the edited ransomware still works.
-[The attack and the defense in the full version (Portuguese) →](../../completo.html#da-para-enganar-os-modelos-editando-o-cabecalho)
+[The attack and the defense in the full version →](../../completo.html#da-para-enganar-os-modelos-editando-o-cabecalho)

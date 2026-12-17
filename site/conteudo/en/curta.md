@@ -1,7 +1,7 @@
 ---
 titulo_aba: results in brief
 frase: how the start of the file was represented mattered more than the choice of model; and the hardest tests show that part of what the models learn is where the files came from, not what makes a program ransomware.
-aviso: This is the short version in English: the four questions, the answers and the main numbers. The <a href="../completo.html" hreflang="pt-BR">full version</a>, in Portuguese, covers all 50 analyses, the statistical tests and the caveats of each result. The original title is <i lang="pt-BR">Entre bytes e estruturas: uma investigação experimental sobre representações para detecção estática de ransomwares</i>.
+aviso: This is the short version in English: the four questions, the answers and the main numbers. The <a href="../completo.html">full version</a> covers all 50 analyses, the statistical tests and the caveats of each result. The original title is <i lang="pt-BR">Entre bytes e estruturas: uma investigação experimental sobre representações para detecção estática de ransomwares</i>.
 destaques:
   - 0.941 | for the RNN on the same collection, after changing only how the bytes were fed to it
   - 0.986 | for a Random Forest on 41 fields parsed from the header, in the same test
@@ -39,7 +39,7 @@ significant:
 {{grafico:modelos_bytes}}
 
 The jump did not come from a new architecture but from the way the bytes were fed to the network. That result led to the
-rest of the work. [Sections 2 to 4 of the full version (Portuguese) →](../completo.html#parte-i)
+rest of the work. [Sections 2 to 4 of the full version →](../completo.html#parte-i)
 
 ## 2. What matters more: the model or the representation?
 
@@ -66,7 +66,7 @@ are different pieces of information. Aligning the bytes at the PE signature puts
   highest means among the networks, but the same CNN in one dimension performs the same. What helps is the convolution,
   which tolerates the shifting of the fields.
 
-[Sections 5 to 9 of the full version (Portuguese) →](../completo.html#parte-ii)
+[Sections 5 to 9 of the full version →](../completo.html#parte-ii)
 
 ## 3. Does the result hold outside the collection?
 
@@ -88,7 +88,7 @@ More training data helps, but what matters most is **variety**: with 500 legitim
 origins takes the Random Forest on fields from 0.572 to 0.878; with 8 origins, going from 500 to 4,000 programs does not
 improve it.
 
-[Sections 10 to 14 of the full version (Portuguese) →](../completo.html#parte-iii)
+[Sections 10 to 14 of the full version →](../completo.html#parte-iii)
 
 ## 4. What are the limits?
 
@@ -107,7 +107,7 @@ legitimate programs into the ransomware fools the models; in the worst case, the
 
 {{explore:antivirus}}
 
-[Sections 15 to 18 of the full version (Portuguese) →](../completo.html#parte-iv)
+[Sections 15 to 18 of the full version →](../completo.html#parte-iv)
 
 ## Takeaways
 
@@ -119,4 +119,4 @@ legitimate programs into the ransomware fools the models; in the worst case, the
 
 {{explore:jogo}}
 
-[Read the full version (Portuguese) →](../completo.html)
+[Read the full version →](../completo.html)

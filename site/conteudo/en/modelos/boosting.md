@@ -29,11 +29,11 @@ detect?
 {{ataque}}
 
 XGBoost with fields is the only one that also gets clearly worse when the fields are blanked. The edits were made only in memory, and nobody
-checked whether the edited ransomware still works. [The numbers in the full version (Portuguese) →](../../completo.html#o-boosting-resiste-a-adulteracao-do-cabecalho)
+checked whether the edited ransomware still works. [The numbers in the full version →](../../completo.html#o-boosting-resiste-a-adulteracao-do-cabecalho)
 
 ## experimentos: The experiments with them
 
-Each item gives the question, the answer for this algorithm and the way to the data in the full version, in Portuguese.
+Each item gives the question, the answer for this algorithm and the way to the data in the full version.
 
 ### 2. What matters more: the model or the representation?
 - XGBOOST, HIST_GB | With the same bytes, does *boosting* beat the others? | On average, by a little: 0.963 and 0.964 on the same collection, versus 0.951 for the Random Forest, without a significant difference. | outros-algoritmos-sobre-os-bytes-boosting-e-vizinhos

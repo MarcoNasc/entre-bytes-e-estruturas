@@ -37,7 +37,7 @@ the bar, the more it relied on the block.
 {{foco}}
 
 The weight is concentrated in the optional header, which holds versions, sizes and permissions. Of the three models analyzed, the RNN is the
-one that relies most on a single stretch. [How the other models compare (Portuguese) →](../../completo.html#em-que-partes-do-arquivo-os-modelos-se-apoiam)
+one that relies most on a single stretch. [How the other models compare →](../../completo.html#em-que-partes-do-arquivo-os-modelos-se-apoiam)
 
 ## ataque: Under attack
 
@@ -47,11 +47,11 @@ does it still detect?
 {{ataque}}
 
 The edits were made only in memory, and nobody checked whether the edited ransomware still works. [The attack and the defense in the full
-version (Portuguese) →](../../completo.html#da-para-enganar-os-modelos-editando-o-cabecalho)
+version →](../../completo.html#da-para-enganar-os-modelos-editando-o-cabecalho)
 
 ## experimentos: The experiments with it
 
-Each item gives the question, the answer for this network and the way to the data in the full version, in Portuguese.
+Each item gives the question, the answer for this network and the way to the data in the full version.
 
 ### 1. Does the RNN work, and why?
 - RNN | Can it tell ransomware from legitimate programs? | Yes, after changing how it receives the bytes: the first version scored 0.634, and the final one reached 0.941 on the same collection. | como-a-pergunta-mudou

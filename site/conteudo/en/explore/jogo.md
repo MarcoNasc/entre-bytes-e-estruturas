@@ -27,4 +27,4 @@ of what they learn is the **origin** of the programs, not what makes a file rans
 
 **Caveats.** Ten files are too few to measure anyone, person or model. The models are those of one of the 20 runs. The site holds only the
 first 1,024 bytes of each file, as numbers, and no executable.
-[The origin of the programs in the full version (Portuguese) →](../../completo.html#o-modelo-reconhece-ransomware-ou-a-origem-dos-programas)
+[The origin of the programs in the full version →](../../completo.html#o-modelo-reconhece-ransomware-ou-a-origem-dos-programas)

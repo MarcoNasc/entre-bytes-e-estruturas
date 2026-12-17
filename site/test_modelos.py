@@ -172,13 +172,13 @@ def numeros(texto, lingua):
 
 
 class Ingles(unittest.TestCase):
-    """As páginas em inglês dizem o mesmo que as em português, com os mesmos números."""
+    """As páginas em inglês dizem o mesmo que as em português, com os mesmos números (a curta tem textos um pouco diferentes)."""
     @classmethod
     def setUpClass(cls):
         nomes = [("modelos", s) for s in modelos.PAGINAS + ["index"]] + [("explore", s) for s in explore.PAGINAS + ["index"]]
+        caminhos = [tuple(idioma.arquivo(secao, nome, lingua) for lingua in ("pt", "en")) for secao, nome in nomes]
         cls.pares = {}
-        for secao, nome in nomes:
-            pt, en = (idioma.arquivo(secao, nome, lingua) for lingua in ("pt", "en"))
+        for pt, en in caminhos + [tuple(idioma.COMPLETA.values())]:
             cls.pares[pt, en] = [(gerar.DOCS / p).read_text(encoding="utf-8") for p in (pt, en)]
 
     def test_mesmos_numeros(self):
@@ -189,7 +189,7 @@ class Ingles(unittest.TestCase):
         for (_, en), (_, h) in self.pares.items():
             texto = texto_visivel(h)
             self.assertEqual(re.findall(r"\b\w*[ãõçáéíóúâêô]\w*\b", re.sub("Aurélio|Júnior|Pará", "", texto)), [], en)     # nomes próprios do rodapé
-            self.assertEqual(re.findall(r"\b(?:não|uma|dos|das|para|com|campos|rodadas|modelos|arquivo|detectado|acertou)\b", texto), [], en)
+            self.assertEqual(re.findall(r"\b(?:não|uma|dos|das|para|com|campos|rodadas|modelos|arquivo|detectado|acertou|permutadas|embaralhados|alinhad[ao]s?|treino|ajustado)\b", texto), [], en)
             self.assertEqual(re.findall(r"(?<![\d,])\d{1,2},\d{1,2}(?!\d)", texto), [], en)      # vírgula decimal
 
     def test_dados_dos_scripts_em_ingles(self):
@@ -198,6 +198,31 @@ class Ingles(unittest.TestCase):
         self.assertGreater(len(textos), 5)
         for t in textos:
             self.assertEqual(re.findall(r"\w*[ãõçáéíóúâêô]\w*", t), [])
+
+    def test_graficos_da_versao_completa(self):
+        """Os textos dos gráficos: nada em português, e os mesmos números nas duas línguas."""
+        def textos(o, chave=None):
+            if isinstance(o, dict):
+                return [s for k, v in o.items() for s in textos(v, k)]
+            if isinstance(o, list):
+                return [s for v in o for s in textos(v, chave)]
+            return [re.sub(r"</?[a-zA-Z][^>]*>", " ", o)] if isinstance(o, str) and chave not in ("bdata", "family", "legendgroup") and not o.startswith("rgb") else []
+        pt, en = ([textos(json.loads(s)) for s in re.findall(r'<script type="application/json">(.*?)</script>', h, flags=re.S)]
+                  for h in self.pares[tuple(idioma.COMPLETA.values())])
+        self.assertEqual(len(pt), len(en))
+        self.assertGreater(len(pt), 60)
+        restos = r"[ãõçáéíóúâêô]|\b(?:de|da|das|com|em|sem|campos|bytes crus|treino|teste|coleta|melhor|arquivos?|ataque|fora|pontos?|meta|limiar)\b"
+        for a, b in zip(pt, en):
+            self.assertEqual([s for s in b if re.search(restos, s)], [])
+            self.assertEqual(numeros(" ".join(a), "pt"), numeros(" ".join(b), "en"))
+
+    def test_links_para_a_versao_completa_em_ingles(self):
+        ids = set(re.findall(r'id="([^"]+)"', self.pares[tuple(idioma.COMPLETA.values())][1]))
+        paginas = {en: h for (_, en), (_, h) in self.pares.items()}
+        paginas["en/index.html"] = (gerar.DOCS / "en" / "index.html").read_text(encoding="utf-8")
+        for en, h in paginas.items():
+            self.assertEqual(re.findall(r'completo\.html#', h), [], en)
+            self.assertEqual([a for a in re.findall(r'full\.html#([^"]+)"', h) if a not in ids], [], en)
 
     def test_frases_dos_scripts_tem_traducao(self):
         frases = idioma.frases_dos_scripts()

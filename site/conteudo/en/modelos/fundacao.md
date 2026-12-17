@@ -24,7 +24,7 @@ TabPFN with raw bytes was run on RanDS only 5 times, because each run takes hour
 
 ## experimentos: The experiments with them
 
-Each item gives the question, the answer for this model and the way to the data in the full version, in Portuguese.
+Each item gives the question, the answer for this model and the way to the data in the full version.
 
 ### 2. What matters more: the model or the representation?
 - TABPFN | With the same bytes, does it beat the others? | On the same collection, it has a mean of 0.966, versus 0.951 for the Random Forest, but no difference tested is significant. | modelos-de-fundacao-tabulares-tabpfn-e-tabicl

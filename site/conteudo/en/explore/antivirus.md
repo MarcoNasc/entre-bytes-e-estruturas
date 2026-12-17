@@ -26,4 +26,4 @@ almost vanish, and detection vanishes with them.
 **Caveats.** The calculation uses the mean detection and false alarm rates of the 20 runs, measured on files from other groups. The squares
 are rounded to whole programs; the ratio between alarms uses the exact values. In strict mode, the threshold was chosen on the legitimate
 programs of RanDS to give a 0.1% false alarm rate.
-[The numbers in the full version (Portuguese) →](../../completo.html#ransomware-raro)
+[The numbers in the full version →](../../completo.html#ransomware-raro)

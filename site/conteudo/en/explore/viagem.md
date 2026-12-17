@@ -66,4 +66,4 @@ With the 41 fields, the Random Forest reaches **{{media:RANDOM_FOREST.campos.ran
 
 These are two example files; the numbers are means over the test runs of each model. The 1987 date of the legitimate program is not real:
 recent tools sometimes write a code in that field. To compare all models and all inputs, see the
-[difficulty scale](difficulty.html). The analyses are in [part II of the full version (Portuguese)](../../completo.html#parte-ii).
+[difficulty scale](difficulty.html). The analyses are in [part II of the full version](../../completo.html#parte-ii).

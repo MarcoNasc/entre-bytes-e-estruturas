@@ -21,7 +21,7 @@ mean. The metric is **balanced accuracy**: 0.5 is a coin flip and 1.0 is getting
 
 ## experimentos: The experiments with it
 
-Each item gives the question, the answer for this model and the way to the data in the full version, in Portuguese.
+Each item gives the question, the answer for this model and the way to the data in the full version.
 
 ### 1. Does the RNN work, and why?
 - LOGREG | With the same bytes, does it keep up with the RNN? | It is slightly below on average: 0.927 on the same collection, versus 0.941. | a-rnn-se-compara-aos-outros-modelos

@@ -10,8 +10,8 @@ Can you tell whether a program is ransomware **without running it**, looking onl
 
 > 📖 **To read the results without code:** the [short version in English](https://marconasc.github.io/entre-bytes-e-estruturas/en/)
 > covers the four questions of the work and their answers in a few minutes of reading. The
-> [full version](https://marconasc.github.io/entre-bytes-e-estruturas/completo.html), in Portuguese, organizes all 50
-> analyses around those questions.
+> [full version](https://marconasc.github.io/entre-bytes-e-estruturas/en/full.html) organizes all 50 analyses around
+> those questions.
 
 ## Scope
 
@@ -135,7 +135,7 @@ more data does not protect against it.
 | What | Where |
 |---|---|
 | The four questions and their answers, in a few minutes | [short version in English](https://marconasc.github.io/entre-bytes-e-estruturas/en/) ([`docs/en/index.html`](docs/en/index.html)) |
-| All analyses, organized by the four questions, with tables and charts, no code (Portuguese) | [full version](https://marconasc.github.io/entre-bytes-e-estruturas/completo.html) ([`docs/completo.html`](docs/completo.html)) |
+| All analyses, organized by the four questions, with tables and charts, no code | [full version](https://marconasc.github.io/entre-bytes-e-estruturas/en/full.html) ([`docs/en/full.html`](docs/en/full.html)) |
 | Code, how to run it, index of the analyses and order of execution (Portuguese) | [experimento/](experimento/README.md) |
 | Metrics per split and per run, configurations and logs of each execution | [experimento/results/](experimento/results/README.md) |
 

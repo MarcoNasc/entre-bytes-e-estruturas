@@ -3,6 +3,13 @@
   var config = { displayModeBar: false, responsive: true, scrollZoom: false };
 
   // Em tela estreita, os nomes das linhas saem do eixo e vão para cima de cada linha, para sobrar largura ao gráfico.
+  // Um nome que não cabe na largura quebra em duas linhas, no "×" da comparação ou no último espaço que couber.
+  function quebrarRotulo(r, cabem) {
+    if (r.length <= cabem || r.indexOf("<br>") >= 0) return r;
+    var i = r.indexOf(" × "), corte = i > 0 ? i + 2 : r.lastIndexOf(" ", cabem);
+    return corte > 0 ? r.slice(0, corte) + "<br>" + r.slice(corte + 1) : r;
+  }
+
   function adaptar(fig, largura) {
     var meta = fig.layout.meta || {};
     var lay = JSON.parse(JSON.stringify(fig.layout));
@@ -15,16 +22,30 @@
     if (estreita) (lay.annotations || []).forEach(function (a) {
       if (tituloPainel(a) && a.text.indexOf(" (") > 0 && a.text.indexOf("<br>") < 0)
         a.text = a.text.replace(" (", "<br>(");
+      // painel da largura toda: o título que não cabe diminui
+      var aEsquerda = a.xanchor === "left" && a.x === 0;
+      if (a.yanchor === "bottom" && a.yref === "paper" && a.text && a.text.indexOf("<br>") < 0 && (aEsquerda || (a.x > 0.4 && a.x < 0.6))) {
+        var tam = (a.font && a.font.size) || 14, cabe = (largura - (aEsquerda ? 52 : 12)) / (a.text.length * 0.53);
+        if (cabe < tam) { a.font = a.font || {}; a.font.size = Math.max(9, Math.floor(cabe)); }
+      }
     });
     var acima = estreita && meta.rotulos;
     if (acima) {
       Object.keys(lay).forEach(function (k) { if (/^yaxis\d*$/.test(k)) lay[k].showticklabels = false; });
       lay.margin.l = 8;
-      lay.margin.t = (lay.margin.t || 50) + 16;
-      lay.height = Math.round(lay.height * 1.25);
-      lay.annotations = (lay.annotations || []).concat(meta.rotulos.map(function (r, i) {
+      var rotulos = meta.rotulos.map(function (r) {
+        return meta.largura_minima ? r : quebrarRotulo(r, Math.floor((largura - 16) / 5.9));
+      });
+      var duasLinhas = rotulos.some(function (r) { return r.indexOf("<br>") >= 0; });
+      lay.margin.t = (lay.margin.t || 50) + (rotulos[0].indexOf("<br>") >= 0 ? 32 : 16);
+      // a primeira linha com nome em duas linhas precisa de mais espaço abaixo da legenda
+      if (rotulos[0].indexOf("<br>") >= 0) Object.keys(lay).forEach(function (k) {
+        if (/^yaxis\d*$/.test(k) && lay[k].range) lay[k].range = [lay[k].range[0], -0.85];
+      });
+      lay.height = Math.round(lay.height * (duasLinhas ? 1.55 : 1.25));
+      lay.annotations = (lay.annotations || []).concat(rotulos.map(function (r, i) {
         return { text: r, xref: "paper", x: 0, xanchor: "left", yref: "y", y: i - 0.22, yanchor: "bottom",
-                 showarrow: false, font: { size: 12, color: "#d5dae1" } };
+                 align: "left", showarrow: false, font: { size: 12, color: "#d5dae1" } };
       }));
       if (!lay.legend || lay.legend.yref !== "container")
         lay.legend = { orientation: "h", x: 0, xanchor: "left", y: 1.02, yanchor: "bottom", font: { size: 11 } };

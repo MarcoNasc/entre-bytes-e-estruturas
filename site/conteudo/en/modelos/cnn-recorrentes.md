@@ -23,7 +23,7 @@ mean. The metric is **balanced accuracy**: 0.5 is a coin flip and 1.0 is getting
 
 ## experimentos: The experiments with them
 
-Each item gives the question, the answer for this combination and the way to the data in the full version, in Portuguese.
+Each item gives the question, the answer for this combination and the way to the data in the full version.
 
 ### 2. What matters more: the model or the representation?
 - CONV_GRU | Do filters at the input help the GRU? | The mean rises from 0.946 to 0.959 on the same collection, without a significant difference. | a-cnn-do-grupo-supera-as-redes-recorrentes-e-por-que

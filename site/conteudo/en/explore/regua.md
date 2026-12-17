@@ -22,4 +22,4 @@ test gets harder, the positions spread out, and the colors tell more than the na
 
 **Caveats.** The list is ordered by mean, and small differences between neighbors are not significant. The tests on the scale go from the
 highest to the lowest mean over the 42 combinations. The intervals and the statistical tests are in the
-[full version (Portuguese)](../../completo.html#os-modelos-generalizam).
+[full version](../../completo.html#os-modelos-generalizam).

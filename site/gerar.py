@@ -37,7 +37,7 @@ TITULO = "Entre bytes e estruturas"
 SUBTITULO = "Uma investigação experimental sobre representações para detecção estática de ransomwares"
 DESCRICAO = (f"{SUBTITULO}. Trabalho de Conclusão de Curso em Ciência da Computação, UFPA, 2026: "
              "resultados, gráficos interativos e código.")
-# Textos fixos da página em cada língua. A versão completa só existe em português.
+# Textos fixos da página em cada língua.
 TEXTOS = {
     "pt": dict(
         lang="pt-BR", og_locale="pt_BR", titulo=TITULO, subtitulo=SUBTITULO, descricao=DESCRICAO,
@@ -64,7 +64,7 @@ TEXTOS = {
         autoria="Marco Aurélio Lima do Nascimento Jr. · Advisor: Prof. Claudomiro de Souza de Sales Júnior",
         frase="In one sentence:", mouse="In the charts, hover over or tap a point to see the exact number.",
         secoes="Sections", modelos="Models", topo="Back to top", codigo=("Code on GitHub", "GitHub"),
-        completa=("Full version (Portuguese)", "Full (PT)"), curta=("Short version", "Short"),
+        completa=("Full version", "Full"), curta=("Short version", "Short"),
         outra_lingua='<a class="lingua" href="{par}" hreflang="pt-BR" lang="pt-BR" title="Versão em português">PT</a>',
         rodape=("Marco Aurélio Lima do Nascimento Júnior · Undergraduate thesis, Computer Science, Federal University "
                 "of Pará, Brazil, 2026 · <a href=\"{repo}\">code, configurations and results on GitHub</a> · text and "
@@ -150,8 +150,8 @@ def bloco_tabela(n):
         return _plotly(fig, descricao, tabela_html(t))
     if t["recolher"]:
         return (f'<details class="numeros solta"><summary>{tr("Ver a tabela com os números")}</summary>'
-                f'<div class="rolagem">{tabela_html(t)}</div></details>')
-    return f'<div class="tabela rolagem">{tabela_html(t)}</div>'
+                f'<div class="rolagem">{tr(tabela_html(t))}</div></details>')
+    return f'<div class="tabela rolagem">{tr(tabela_html(t))}</div>'
 
 
 def bloco_figura(nome):
@@ -171,10 +171,10 @@ def titulos(h, secoes):
 
     def parte(m):
         pid, titulo = m.group(1), m.group(2)
-        rot, resto = re.match(r"(Parte [IVX]+)\.\s*(.*)", titulo).groups()
+        rot, resto = re.match(r"(Part[e]? [IVX]+)\.\s*(.*)", titulo).groups()
         itens.append(("parte", pid, f"{rot}. {resto}"))
         return f'<h1 class="parte" id="{pid}"><span class="parte-rotulo">{rot}</span>{resto}</h1>'
-    h = re.sub(r'<div id="(parte-[ivx]+)"></div>\s*<h1>(.*?)</h1>', parte, h, flags=re.S)
+    h = re.sub(r'<div id="(part[e]?-[ivx]+)"></div>\s*<h1>(.*?)</h1>', parte, h, flags=re.S)
 
     def h2(m):
         titulo = m.group(1)
@@ -237,10 +237,13 @@ def documento(miolo, titulo_aba, atual, lingua="pt", descricao=None, itens=(), c
     raiz = "../" * atual.count("/")               # caminho de volta a docs/
     par = idioma.par(atual)                       # a mesma página na outra língua
     descricao = descricao or x["descricao"]
-    if atual == "completo.html":
+    completa = idioma.COMPLETA[lingua]
+    if atual == completa:
         outra = f'<a href="index.html">{rotulo(x["curta"])}</a>'
     else:
-        outra = f'<a href="{raiz}completo.html"{' hreflang="pt-BR"' if lingua != "pt" else ""}>{rotulo(x["completa"])}</a>'
+        outra = f'<a href="{raiz if lingua == "pt" else raiz[3:]}{completa.split("/")[-1]}">{rotulo(x["completa"])}</a>'
+    if lingua == "en":
+        miolo = idioma.ligar_completa(miolo, atual)
     outra = (f'<a href="{raiz}{idioma.arquivo("modelos", "index", lingua)}">{x["modelos"]}</a>'
              f'<a href="{raiz}{idioma.arquivo("explore", "index", lingua)}">Explore</a>') + outra
     nav = sumario(itens, x["secoes"]) if com_sumario else ""
@@ -249,10 +252,10 @@ def documento(miolo, titulo_aba, atual, lingua="pt", descricao=None, itens=(), c
     lingua_link = x["outra_lingua"].format(par=raiz + par)
     url = SITE_URL + ("" if atual == "index.html" else atual.removesuffix("index.html"))
     em_pt, em_en = (atual, par) if lingua == "pt" else (par, atual)
-    alternativas = "" if atual == "completo.html" else "".join(
+    alternativas = "".join(
         f'<link rel="alternate" hreflang="{l}" href="{SITE_URL}{p.removesuffix("index.html")}">\n' for l, p in (("pt-BR", em_pt), ("en", em_en)))
     rodape = x["rodape"].format(repo=REPO, notebook=NOTEBOOK)
-    inicio = f"{raiz}index.html" if lingua == "pt" else "./" if atual == "en/index.html" else "../index.html"
+    inicio = f"{raiz}index.html" if lingua == "pt" else "./" if atual.count("/") == 1 else "../index.html"
     return f"""<!DOCTYPE html>
 <html lang="{x["lang"]}">
 <head>
@@ -316,8 +319,10 @@ def main():
     DOCS.mkdir(exist_ok=True)
     for arquivo in ("estilo.css", "pagina.js", "favicon.svg"):
         shutil.copy(SITE / arquivo, DOCS / arquivo)
-    paginas = [("curta.md", "index.html", True, "pt"), ("completo.md", "completo.html", False, "pt"),
-               ("en/curta.md", "en/index.html", True, "en")]
+    # as completas vêm antes: os links das outras páginas em inglês dependem das âncoras delas
+    paginas = [("completo.md", "completo.html", False, "pt"), ("en/completo.md", "en/full.html", False, "en"),
+               ("curta.md", "index.html", True, "pt"), ("en/curta.md", "en/index.html", True, "en")]
+    idioma.ancoras.cache_clear()
     from modelos import faixa, gerar_modelos  # aqui porque estes módulos usam as funções deste arquivo
     from explore import convites, gerar_explore
     for fonte, saida, curta, lingua in paginas:
@@ -340,7 +345,7 @@ def main():
     idioma.atual = "pt"
     (DOCS / "en" / "textos.js").write_text(idioma.textos_js(), encoding="utf-8")
     (DOCS / ".nojekyll").touch()
-    for f in ("index.html", "completo.html", "en/index.html", "estilo.css", "pagina.js"):
+    for f in ("index.html", "completo.html", "en/index.html", "en/full.html", "estilo.css", "pagina.js"):
         print(f"docs/{f}: {(DOCS / f).stat().st_size / 1e3:.0f} KB")
 
 

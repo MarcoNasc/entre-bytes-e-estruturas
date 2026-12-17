@@ -1,8 +1,8 @@
 # Página de resultados
 
 Fonte da página publicada no GitHub Pages (pasta `docs/`), com duas versões: a curta (`docs/index.html`) e a completa
-(`docs/completo.html`), mais as páginas dos modelos e as interativas. Só a versão completa não tem tradução: as outras existem também em
-inglês, em `docs/en/`.
+(`docs/completo.html`), mais as páginas dos modelos e as interativas. Todas existem também em inglês, em `docs/en/` (a completa é
+`docs/en/full.html`).
 
 - `conteudo/curta.md` e `conteudo/completo.md`: os textos. Marcações especiais:
   - `{{grafico:nome}}`: gráfico interativo calculado dos CSVs (`graficos.py`);
@@ -17,8 +17,10 @@ inglês, em `docs/en/`.
 - `graficos.py`: os gráficos interativos (Plotly) calculados direto dos CSVs em `experimento/results/analises/`.
 - `graficos_tabelas.py`: os gráficos de intervalos, mapa de calor e halteres, desenhados a partir das tabelas.
 - `graficos_figuras.py`: os gráficos das outras figuras, desenhados a partir de `dados/figuras.json`.
-- `conteudo/en/curta.md`: o texto da versão curta em inglês. Os gráficos, as tabelas e as ilustrações são os mesmos,
-  traduzidos por `traducao.py` (expressões e formato dos números); um texto novo num gráfico precisa entrar lá.
+- `conteudo/en/curta.md` e `conteudo/en/completo.md`: os textos das duas versões em inglês. Os gráficos, as tabelas e as
+  ilustrações são os mesmos, traduzidos por `traducao.py` (expressões e formato dos números); um texto novo num gráfico ou numa
+  tabela precisa entrar lá. As duas completas têm os mesmos títulos, na mesma ordem: nos textos em inglês, os links para ela usam
+  a âncora em português (`completo.html#...`), e o gerador troca pela da página em inglês.
 - `ilustracoes.py`: as duas ilustrações (caminho pela rede e alinhamento), em HTML e CSS.
 - `modelos.py`, `modelos_dados.py`, `modelos_leituras.py`, `modelos_miniaturas.py`, `modelos.js`, `modelos.css` e `miniaturas.js`:
   as páginas dos modelos (`docs/modelos/`), com os textos em `conteudo/modelos/`. Os dados vêm de

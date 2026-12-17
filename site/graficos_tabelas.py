@@ -13,7 +13,9 @@ import textwrap
 import numpy as np
 from plotly.subplots import make_subplots
 
+import idioma
 from graficos import AZUL, CINZA, FRACO, FUNDO, GRADE, TEXTO, _layout
+from traducao import so_frases
 
 LARANJA = "#f0883e"
 CALOR = [[0, "#1c2533"], [0.45, "#1f5fae"], [1, "#8cc8ff"]]
@@ -39,6 +41,8 @@ def valor(celula):
 
 
 def quebra(texto, largura):
+    if idioma.atual == "en":      # traduz antes de quebrar a linha: depois, a expressão estaria partida
+        texto = so_frases(str(texto))
     return "<br>".join(textwrap.wrap(str(texto), largura, break_long_words=False)) or str(texto)
 
 

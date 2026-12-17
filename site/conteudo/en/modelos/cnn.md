@@ -43,12 +43,11 @@ many does it still detect?
 {{ataque}}
 
 This test uses only 3 splits, versus 20 on the pages of the other models, which is why the table shows slightly different numbers for them.
-The edits were made only in memory, and nobody checked whether the edited ransomware still works. [The numbers in the full version
-(Portuguese) →](../../completo.html#mais-dados-no-treino-protegem-contra-o-ataque)
+The edits were made only in memory, and nobody checked whether the edited ransomware still works. [The numbers in the full version →](../../completo.html#mais-dados-no-treino-protegem-contra-o-ataque)
 
 ## experimentos: The experiments with them
 
-Each item gives the question, the answer for these networks and the way to the data in the full version, in Portuguese.
+Each item gives the question, the answer for these networks and the way to the data in the full version.
 
 ### 2. What matters more: the model or the representation?
 - XCEPTION | Does it beat the recurrent networks? | On average, yes: 0.967 on the same collection, versus 0.946 for the GRU and 0.941 for the RNN. The difference is significant only in AUC. | a-cnn-do-grupo-supera-as-redes-recorrentes-e-por-que
