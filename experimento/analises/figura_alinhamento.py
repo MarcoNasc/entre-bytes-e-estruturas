@@ -10,10 +10,10 @@ Uso (a partir de experimento/, ambiente `base`):
 import sys
 
 import matplotlib
-matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
-plt.rcParams.update({"font.family": ["Arial", "DejaVu Sans"], "font.size": 8, "pdf.fonttype": 42, "hatch.linewidth": 0.6})
+# Aplicado só dentro de desenhar(), para não mudar o estilo de quem importa o módulo (o notebook de resultados).
+ESTILO = {"font.family": ["Arial", "DejaVu Sans"], "font.size": 8, "pdf.fonttype": 42, "hatch.linewidth": 0.6}
 
 WINDOW, DOS, PE = 1024, 512, 768
 FIELD = 40                       # AddressOfEntryPoint: 4 (assinatura) + 20 (COFF) + 16
@@ -36,7 +36,12 @@ def field(ax, y, x):
     ax.barh(y, 10, left=x, height=H, color=C_FIELD, linewidth=0, zorder=3)
 
 
-def main(path):
+def desenhar():
+    with plt.rc_context(ESTILO):
+        return _desenhar()
+
+
+def _desenhar():
     fig, (top, bottom) = plt.subplots(2, 1, figsize=(6.3, 3.5), sharex=True)
     for (name, pe), y in zip(FILES, Y):
         lost = WINDOW - pe - PE
@@ -72,8 +77,14 @@ def main(path):
         for side in ax.spines.values():
             side.set_visible(False)
     fig.tight_layout(h_pad=1.2)
-    fig.savefig(path, bbox_inches="tight", pad_inches=0.03)
+    return fig
+
+
+def main(path):
+    with plt.rc_context(ESTILO):
+        desenhar().savefig(path, bbox_inches="tight", pad_inches=0.03)
 
 
 if __name__ == "__main__":
+    matplotlib.use("Agg")
     main(sys.argv[1])
