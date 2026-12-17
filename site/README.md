@@ -8,4 +8,4 @@ Fonte da página publicada no GitHub Pages (pasta `docs/`).
 - `estilo.css` e `pagina.js`: tema e desenho dos gráficos no navegador.
 - `gerar.py`: monta `docs/index.html`. Uso, da raiz do repositório: `python site/gerar.py`
 
-A versão completa (`docs/completo.html`) ainda é exportada do notebook de resultados.
+A versão completa (`docs/completo.html`) foi exportada do notebook de resultados e ainda não passou para este formato.
