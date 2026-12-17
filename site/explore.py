@@ -158,13 +158,12 @@ def painel_regua(g, meta, base):
     pacote = {"testes": [{"nome": n, "texto": x} for _, n, x in testes], "entradas": dict(dados.entradas()), "itens": itens,
               "pasta": f"../{idioma.nome_pasta('modelos')}/"}
     return f'''<div class="painel so-js" data-painel="regua">
+<div class="filtros">{filtro(t("Entrada"), grupo_de_botoes("entrada", t("Entrada do modelo"), entradas, "todas"))}
+{filtro(t("Modelos"), grupo_de_botoes("quais", t("Modelos na lista"), [("principais", t("Principais")), ("todos", t("Todos"))], "principais"))}</div>
 <div class="regua-topo"><div class="regua-pontas" aria-hidden="true"><span>{t("Mais fácil")}</span><span>{t("Mais difícil")}</span></div>
 <input type="range" min="0" max="{len(testes) - 1}" step="1" value="0" aria-label="{t("Dificuldade do teste")}" data-l="barra">
 <div class="regua-marcas">{marcas}</div></div>
 <p class="regua-teste" aria-live="polite"><strong data-l="nome"></strong> <span data-l="texto"></span></p>
-<div class="filtros">{filtro(t("Entrada"), grupo_de_botoes("entrada", t("Entrada do modelo"), entradas, "todas"))}
-{filtro(t("Modelos"), grupo_de_botoes("quais", t("Modelos na lista"), [("principais", t("Principais")), ("todos", t("Todos"))], "principais"))}</div>
-<div class="legenda">{"".join(f'<span style="--cor-entrada:var(--e-{k})">{n}</span>' for k, n in dados.entradas())}</div>
 <ol class="regua-lista" data-l="lista"></ol>
 <div class="regua-eixo" aria-hidden="true"><span>{num(0.5, 1)}<br>{t("sorteio")}</span><span>{num(0.75, 2)}</span><span>{num(1, 1)}<br>{t("acerta tudo")}</span></div>
 <p class="passo-texto" data-l="escolhido" aria-live="polite"></p>

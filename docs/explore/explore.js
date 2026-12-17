@@ -126,6 +126,9 @@
         : T("{0} de {1} no teste mais fácil.", lugar(pos[0]), lista.length)) +
         ' <a href="' + d.pasta + f.pagina + '.html">' + T("Ver a página do modelo") + "</a>";
     }
+    function medir() { caixa.style.setProperty("--topo", um(".topo").offsetHeight + "px"); }   // a régua para logo abaixo da barra
+    medir();
+    aoRedimensionar(um(".topo"), medir);
     el.barra.addEventListener("input", function () { e.teste = +el.barra.value; desenhar(); });
     todos("[data-ir]", caixa).forEach(function (b) { b.addEventListener("click", function () { e.teste = +b.dataset.ir; desenhar(); }); });
     escolha(caixa, "entrada", function (v) { e.entrada = v; desenhar(); });

@@ -36,31 +36,39 @@ html:not(.js) .viagem-passo { padding: 1rem 0; }
 }
 @media (max-width: 899px) and (max-height: 480px) { .js .viagem-figura { position: static; } }
 
-/* ---------------------------------------------------------------- a régua */
+/* ---------------------------------------------------------------- a régua: fica presa no topo enquanto a lista rola */
+.regua-topo { position: sticky; top: var(--topo, 3.2rem); z-index: 3; margin-top: 0.9rem; padding: 0.6rem 0 0.3rem; background: var(--fundo-2); }
+[data-painel="regua"] [data-escolha="entrada"] button:not([data-valor="todas"])::before { content: ""; display: inline-block; width: 0.6rem; height: 0.6rem; margin-right: 0.45rem; border-radius: 50%; background: var(--cor-entrada); }
+[data-painel="regua"] [data-valor="bytes"] { --cor-entrada: var(--e-bytes); }
+[data-painel="regua"] [data-valor="alinhados"] { --cor-entrada: var(--e-alinhados); }
+[data-painel="regua"] [data-valor="campos"] { --cor-entrada: var(--e-campos); }
+[data-painel="regua"] [data-valor="sequencia"] { --cor-entrada: var(--e-sequencia); }
 .regua-pontas { display: flex; justify-content: space-between; color: var(--texto-fraco); font-size: 0.82rem; }
-.regua-topo input { display: block; width: calc(80% + 1rem); height: 2.4rem; margin: 0 auto; accent-color: var(--titulo); cursor: pointer; }
+.regua-topo input { display: block; width: calc(80% + 1rem); height: 1.9rem; margin: 0 auto; border-radius: 8px; accent-color: var(--titulo); cursor: pointer; }
 .regua-marcas { display: grid; grid-template-columns: repeat(5, 1fr); }
 .regua-marcas button { padding: 0.2rem; border: 0; background: none; color: var(--texto-fraco); font: 0.8rem/1.3 var(--fonte); cursor: pointer; }
 .regua-marcas button b { font-weight: 500; }
 .regua-marcas button:hover { color: var(--titulo); }
 .regua-marcas button[aria-pressed="true"] { color: var(--titulo); }
 .regua-marcas button[aria-pressed="true"] b { font-weight: 700; }
-.painel .regua-teste { min-height: 3.3em; margin: 0.9rem 0; font-size: 0.95rem; }
+.painel .regua-teste { min-height: 1.5em; margin: 0.3rem 0 0.7rem; font-size: 0.92rem; }
 .regua-lista { margin: 0; padding: 0; list-style: none; }
 .regua-lista li { margin: 0; border-top: 1px solid var(--borda); background: var(--fundo-2); }
-.regua-lista button { display: grid; grid-template-columns: 1.5rem 12.5rem 1fr 3rem; align-items: center; gap: 0.8rem; width: 100%; padding: 0.45rem 0.4rem; border: 0; background: none; color: var(--texto); font: 0.92rem/1.3 var(--fonte); text-align: left; cursor: pointer; }
+.regua-lista button { display: grid; grid-template-columns: 1.5rem 16.5rem 1fr 3rem; align-items: center; gap: 0.8rem; width: 100%; padding: 0.22rem 0.4rem; border: 0; background: none; color: var(--texto); font: 0.92rem/1.3 var(--fonte); text-align: left; cursor: pointer; }
 .regua-lista button:hover { background: rgba(255, 255, 255, 0.03); }
 .regua-lista button[aria-pressed="true"] { background: var(--fundo-3); color: var(--titulo); }
 .rg-pos { color: var(--texto-fraco); font-size: 0.82rem; text-align: right; font-variant-numeric: tabular-nums; }
 .rg-nome { color: var(--titulo); font-weight: 600; }
-.rg-nome small { display: block; color: var(--texto-fraco); font-size: 0.76rem; font-weight: 400; }
+.rg-nome small { margin-left: 0.5rem; color: var(--texto-fraco); font-size: 0.76rem; font-weight: 400; }
 .rg-trilho { position: relative; height: 1.4rem; container-type: inline-size; }
 .rg-trilho::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: var(--borda); }
 .rg-trilho i { position: absolute; left: 0; top: 50%; width: 13px; height: 13px; margin: -6.5px 0 0 -6.5px; border-radius: 50%; background: var(--cor-entrada); transform: translateX(calc(var(--x) * 100cqw)); transition: transform 0.65s cubic-bezier(0.3, 0.8, 0.3, 1); }
 button[aria-pressed="true"] .rg-trilho i { box-shadow: 0 0 0 2px var(--fundo-3), 0 0 0 4px var(--titulo); }
 .rg-valor { color: var(--titulo); font-weight: 650; text-align: right; font-variant-numeric: tabular-nums; }
-.regua-eixo { display: flex; justify-content: space-between; margin: 0.3rem 2.9rem 0 14.2rem; color: var(--texto-fraco); font-size: 0.74rem; line-height: 1.35; text-align: center; }
+.regua-eixo { display: flex; justify-content: space-between; margin: 0.3rem 2.9rem 0 18.2rem; color: var(--texto-fraco); font-size: 0.74rem; line-height: 1.35; text-align: center; }
 .regua-eixo span { width: 4.6rem; }
+
+@media (max-height: 480px) { .regua-topo { position: static; } }      /* celular deitado: a régua presa cobriria a lista */
 
 /* ---------------------------------------------------------------- o laboratório do ataque */
 .campos-troca { display: grid; grid-template-columns: repeat(auto-fill, minmax(215px, 1fr)); gap: 0.5rem; margin-bottom: 0.8rem; }
@@ -140,11 +148,11 @@ button[aria-pressed="true"] .rg-trilho i { box-shadow: 0 0 0 2px var(--fundo-3),
 
 @media (max-width: 640px) {
   .regua-marcas button { font-size: 0.68rem; padding: 0.2rem 0.1rem; overflow-wrap: anywhere; }
-  .painel .regua-teste { min-height: 4.6em; }
-  .regua-lista button { grid-template-columns: 1.2rem 1fr auto; gap: 0.1rem 0.6rem; padding: 0.4rem 0.2rem; }
-  .rg-nome small { display: inline; margin-left: 0.4rem; }
-  .rg-trilho { grid-column: 2 / -1; grid-row: 2; margin: 0 0.4rem; }
+  .painel .regua-teste { min-height: 3em; }
+  .regua-lista button { grid-template-columns: 1.2rem 1fr auto; gap: 0 0.6rem; padding: 0.25rem 0.2rem 0.15rem; }
+  .rg-trilho { grid-column: 2 / -1; grid-row: 2; height: 1rem; margin: 0 0.4rem; }
   .regua-eixo { margin: 0.3rem 0 0 0.9rem; }
+  .regua-topo { padding-top: 0.4rem; }
   .doador, .cai { grid-template-columns: 1fr auto; gap: 0.1rem 0.8rem; }
   .doador-trilho, .cai-trilho { grid-column: 1 / -1; grid-row: 2; margin: 0 0.4rem; }
   .doador-eixo { margin: 0.1rem 0 0; }
