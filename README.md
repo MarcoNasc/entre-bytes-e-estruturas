@@ -1,13 +1,31 @@
-# Detecção de ransomware pelo cabeçalho de executáveis
+# Entre bytes e estruturas: uma investigação experimental sobre representações para detecção estática de ransomwares
+
+Código, resultados e registro de decisões do meu Trabalho de Conclusão de Curso em Ciência da Computação na UFPA,
+orientado pelo Prof. Claudomiro de Souza de Sales Júnior.
 
 Dá para saber se um programa é ransomware **sem executá-lo**, olhando só os primeiros 1.024 bytes do arquivo?
 
-Este é o experimento do meu Trabalho de Conclusão de Curso na UFPA, orientado pelo Prof. Claudomiro de Souza de Sales Júnior.
-Comparei redes neurais recorrentes (RNN, LSTM, GRU), redes convolucionais e modelos tradicionais, e depois tentei derrubar
-os meus próprios resultados: com duplicatas removidas, famílias nunca vistas, dados de outros grupos e um ataque ao cabeçalho.
+## Escopo
 
-**Resposta curta:** dá, com ressalvas. O teste de laboratório passa de 94% de acurácia balanceada, mas cai bastante em
-dados de outras fontes, e editar o cabeçalho engana os modelos.
+O trabalho começou como um estudo de redes neurais recorrentes: a ideia era ler os primeiros 1.024 bytes de executáveis
+do Windows (formato PE) como uma sequência e verificar se uma RNN, uma LSTM ou uma GRU separam ransomwares de programas
+legítimos. Com ajustes na representação (bytes agrupados em blocos, *embedding* e média das saídas), a RNN passou de
+0,634 para 0,941 de acurácia balanceada, mas nem ela nem as outras redes superaram um Random Forest treinado sobre os
+mesmos bytes.
+
+Ao investigar o porquê, a pergunta mudou de lugar. O que mais pesava no resultado não era o modelo, e sim a forma de
+apresentar o cabeçalho: como bytes crus, como bytes alinhados pela assinatura PE ou como campos interpretados. O trabalho
+passou, então, a comparar essas representações em vários algoritmos (redes recorrentes, redes convolucionais, Transformer,
+árvores, *boosting*, vizinhos mais próximos e modelos de fundação tabulares) e a medir quanto do desempenho se mantém fora
+das condições de laboratório: com famílias de ransomware e origens de programas legítimos que o treino não viu, com dados
+de outros grupos de pesquisa e com o cabeçalho adulterado.
+
+Toda a análise é **estática**: nenhum arquivo foi executado, e a ordem dos bytes é a posição no arquivo, não a passagem
+do tempo.
+
+**Resposta curta:** dá, com ressalvas. Na mesma coleta, os modelos passam de 94% de acurácia balanceada, e a forma de
+representar o cabeçalho importa mais que a arquitetura. Mas o desempenho cai bastante em dados de outras fontes, e editar
+o cabeçalho engana os modelos.
 
 *Python · PyTorch · scikit-learn*
 
