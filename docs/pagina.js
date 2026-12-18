@@ -1,4 +1,66 @@
 (function () {
+  // ---------------------------------------------------------------- tema claro ou escuro
+  // O tema inicial já vem escolhido por um script na cabeça da página; aqui fica o botão do topo, que troca e salva a escolha.
+  var raiz = document.documentElement;
+  function temaClaro() { return raiz.dataset.tema === "claro"; }
+
+  // Os gráficos saem do gerador com as cores do tema escuro. No claro, cada cor vira a equivalente; o mapa de calor também
+  // se inverte (claro no valor baixo, escuro no alto), e o texto das células troca junto.
+  var CLARAS = {
+    "#d5dae1": "#3b2f24", "#c9d1d9": "#4a3b2c", "#8b949e": "#75644f", "#6e7681": "#8a7a64", "#0e1116": "#f5efe4",
+    "#161b22": "#ede4d3", "#2a313c": "#d3c3a6", "#3a4350": "#c9b99c", "#4a5361": "#a8977c",
+    "#4493f8": "#2f5f8a", "#79c0ff": "#4a7fae", "#f0883e": "#b5651d", "#ff7b72": "#b3361f", "#ffa198": "#cf6a4c",
+    "#f85149": "#8c1d10", "#d2a8ff": "#7a4f8c", "#a371f7": "#5e3f78", "#3fb950": "#5d7a2e", "#7ee787": "#8a9a4a",
+    "#e3b341": "#a0711c", "#db61a2": "#a3456f", "#56d4dd": "#2f7a72",
+    "#1c2533": "#efe5d2", "#1f5fae": "#e0bb94", "#8cc8ff": "#7a3518"
+  };
+  function corClara(c) {
+    if (typeof c !== "string") return c;
+    var k = c.toLowerCase();
+    if (CLARAS[k]) return CLARAS[k];
+    var m = /^rgba\((\d+),\s*(\d+),\s*(\d+),\s*([\d.]+)\)$/.exec(k);
+    if (!m) return c;
+    var hex = "#" + [m[1], m[2], m[3]].map(function (v) { return ("0" + (+v).toString(16)).slice(-2); }).join("");
+    var nova = CLARAS[hex];
+    if (!nova) return c;
+    return "rgba(" + [1, 3, 5].map(function (i) { return parseInt(nova.substr(i, 2), 16); }).join(",") + "," + m[4] + ")";
+  }
+  // percorre a figura e troca os valores das chaves de cor (color, bgcolor, gridcolor, colorscale...)
+  function clarear(o, chave) {
+    if (Array.isArray(o)) return o.map(function (v) { return clarear(v, chave); });
+    if (o && typeof o === "object") {
+      var r = {};
+      Object.keys(o).forEach(function (k) { r[k] = clarear(o[k], k); });
+      return r;
+    }
+    return /color/i.test(chave || "") ? corClara(o) : o;
+  }
+  function noTema(fig) {
+    return temaClaro() ? { data: clarear(fig.data), layout: clarear(fig.layout), minimo: fig.minimo } : fig;
+  }
+
+  var botaoTema = document.querySelector(".botao-tema");
+  function rotularTema() {
+    if (!botaoTema) return;
+    var texto = temaClaro() ? botaoTema.dataset.escuro : botaoTema.dataset.claro;
+    botaoTema.setAttribute("aria-label", texto);
+    botaoTema.title = texto;
+  }
+  rotularTema();
+  if (botaoTema) botaoTema.addEventListener("click", function () {
+    var novo = temaClaro() ? "escuro" : "claro";
+    raiz.dataset.tema = novo;
+    try { localStorage.setItem("tema", novo); } catch (e) { /* sem armazenamento: vale só nesta página */ }
+    rotularTema();
+    // Os desenhos em canvas guardam as cores ao começar: nessas páginas, recarrega para redesenhar no tema novo.
+    var canvas = Array.prototype.some.call(document.querySelectorAll("canvas"), function (c) { return !c.closest(".grafico-plotly"); });
+    if (canvas) { location.reload(); return; }
+    document.querySelectorAll(".grafico-plotly[data-pronto]").forEach(function (div) {
+      var fig = noTema(div._figura);
+      Plotly.react(div, fig.data, fig.layout, config).then(function () { abrirEspacoLegenda(div, fig.layout); });
+    });
+  });
+
   // ---------------------------------------------------------------- gráficos Plotly, desenhados quando chegam perto
   var config = { displayModeBar: false, responsive: true, scrollZoom: false };
 
@@ -57,7 +119,8 @@
   function desenhar(div) {
     if (div.dataset.pronto || !window.Plotly) return;
     div.dataset.pronto = "1";
-    var fig = adaptar(JSON.parse(div.nextElementSibling.textContent), div.parentNode.offsetWidth);
+    div._figura = adaptar(JSON.parse(div.nextElementSibling.textContent), div.parentNode.offsetWidth);
+    var fig = noTema(div._figura);
     div.style.height = fig.layout.height + "px";
     div.style.minWidth = fig.minimo ? fig.minimo + "px" : "";
     Plotly.newPlot(div, fig.data, fig.layout, config).then(function () { abrirEspacoLegenda(div, fig.layout); });

@@ -33,7 +33,9 @@ Fonte da página publicada no GitHub Pages (pasta `docs/`), com duas versões: a
   curtos, escritos em português no Python (`t("...")`) e nos scripts (`T("...")`), têm a tradução em `TEXTOS`. Uma frase sem tradução
   interrompe a geração. As duas línguas usam os mesmos scripts e estilos; `docs/en/textos.js` é gerado.
 - `test_modelos.py`: testes dessas páginas. Uso, da pasta `site/`, depois de gerar: `python -m unittest test_modelos`
-- `estilo.css` e `pagina.js`: tema, sumário lateral e desenho dos gráficos no navegador.
+- `estilo.css` e `pagina.js`: tema, sumário lateral e desenho dos gráficos no navegador. O tema é escuro ou claro, em bege e tons terrosos (botão no topo;
+  sem escolha salva, segue o sistema). Os gráficos saem do gerador nas cores do escuro, e `pagina.js` troca cada cor pela
+  equivalente no claro (`CLARAS`): uma cor nova num gráfico precisa entrar lá.
 - `gerar.py`: monta todas as páginas (os textos fixos de cada língua estão em `TEXTOS`). Uso, da raiz do repositório: `python site/gerar.py`
 - `imagens_readme.py`: fotografa as ilustrações e alguns gráficos da página para as imagens do README
   (`docs/imagens/`, e `docs/imagens/en/` para o README.en.md) e gera as imagens de prévia do link. Precisa do

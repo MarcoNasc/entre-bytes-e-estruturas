@@ -28,7 +28,12 @@
       ctx.clearRect(0, 0, L, A);
       return ctx;
     }
-    function cinza(v) { var t = v / 255; return [52 + 150 * t, 62 + 150 * t, 76 + 150 * t]; }
+    // byte 0 perto do fundo e 255 o mais contrastado: no tema claro, a escala se inverte
+    var claro = document.documentElement.dataset.tema === "claro";
+    function cinza(v) {
+      var t = v / 255;
+      return claro ? [232 - 150 * t, 223 - 150 * t, 207 - 150 * t] : [52 + 150 * t, 62 + 150 * t, 76 + 150 * t];
+    }
     function rgb(hex) { return [1, 3, 5].map(function (i) { return parseInt(hex.substr(i, 2), 16); }); }
     var azul = rgb(destaque);
 

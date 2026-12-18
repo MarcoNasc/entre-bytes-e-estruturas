@@ -32,6 +32,11 @@ GRAFICOS = GRAFICOS | FIGURAS_NOTEBOOK
 REPO = "https://github.com/MarcoNasc/entre-bytes-e-estruturas"
 NOTEBOOK = f"{REPO}/blob/main/experimento/analises/resultados_TCC_ransomwares.ipynb"
 PLOTLY = "https://cdn.plot.ly/plotly-cartesian-3.1.0.min.js"
+# Escolhe o tema antes de desenhar a página, para não piscar: o que a pessoa escolheu no botão do topo (pagina.js) ou, sem
+# escolha salva, o do sistema.
+TEMA_INICIAL = ('(function(){var t;try{t=localStorage.getItem("tema")}catch(e){}'
+                'if(t!=="claro"&&t!=="escuro")t=matchMedia("(prefers-color-scheme: light)").matches?"claro":"escuro";'
+                'document.documentElement.dataset.tema=t})()')
 SITE_URL = "https://marconasc.github.io/entre-bytes-e-estruturas/"
 TITULO = "Entre bytes e estruturas"
 SUBTITULO = "Uma investigação experimental sobre representações para detecção estática de ransomwares"
@@ -44,7 +49,7 @@ TEXTOS = {
         rotulo="Trabalho de Conclusão de Curso · Ciência da Computação · UFPA · 2026",
         autoria="Marco Aurélio Lima do Nascimento Jr. · Orientador: Prof. Dr. Claudomiro de Souza de Sales Júnior",
         frase="Em uma frase:", mouse="Nos gráficos, passe o mouse ou toque num ponto para ver o número exato.",
-        secoes="Seções", modelos="Modelos", topo="Voltar ao topo", codigo=("Código no GitHub", "GitHub"), completa=("Versão completa", "Completa"),
+        secoes="Seções", modelos="Modelos", topo="Voltar ao topo", tema=("Usar tema claro", "Usar tema escuro"), codigo=("Código no GitHub", "GitHub"), completa=("Versão completa", "Completa"),
         curta=("Versão curta", "Curta"),
         outra_lingua='<a class="lingua" href="{par}" hreflang="en" lang="en" title="English version">EN</a>',
         rodape=("Marco Aurélio Lima do Nascimento Júnior · Trabalho de Conclusão de Curso, Ciência da Computação, "
@@ -63,7 +68,7 @@ TEXTOS = {
         rotulo="Undergraduate thesis · Computer Science · UFPA, Brazil · 2026",
         autoria="Marco Aurélio Lima do Nascimento Jr. · Advisor: Prof. Claudomiro de Souza de Sales Júnior",
         frase="In one sentence:", mouse="In the charts, hover over or tap a point to see the exact number.",
-        secoes="Sections", modelos="Models", topo="Back to top", codigo=("Code on GitHub", "GitHub"),
+        secoes="Sections", modelos="Models", topo="Back to top", tema=("Switch to light theme", "Switch to dark theme"), codigo=("Code on GitHub", "GitHub"),
         completa=("Full version", "Full"), curta=("Short version", "Short"),
         outra_lingua='<a class="lingua" href="{par}" hreflang="pt-BR" lang="pt-BR" title="Versão em português">PT</a>',
         rodape=("Marco Aurélio Lima do Nascimento Júnior · Undergraduate thesis, Computer Science, Federal University "
@@ -250,6 +255,8 @@ def documento(miolo, titulo_aba, atual, lingua="pt", descricao=None, itens=(), c
     botao = (f'<button class="botao-secoes" type="button" aria-controls="sumario" aria-expanded="false">{x["secoes"]}'
              '</button>' if nav else "")
     lingua_link = x["outra_lingua"].format(par=raiz + par)
+    botao_tema = (f'<button class="botao-tema" type="button" data-claro="{x["tema"][0]}" data-escuro="{x["tema"][1]}" '
+                  f'aria-label="{x["tema"][0]}" title="{x["tema"][0]}"></button>')
     url = SITE_URL + ("" if atual == "index.html" else atual.removesuffix("index.html"))
     em_pt, em_en = (atual, par) if lingua == "pt" else (par, atual)
     alternativas = "".join(
@@ -275,13 +282,14 @@ def documento(miolo, titulo_aba, atual, lingua="pt", descricao=None, itens=(), c
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="{x["titulo"]}: {x["subtitulo"]}">
 <meta name="twitter:card" content="summary_large_image">
+<script>{TEMA_INICIAL}</script>
 <link rel="stylesheet" href="{raiz}estilo.css">
 {f'<script src="{PLOTLY}" defer></script>{chr(10)}' if plotly else ""}<script src="{raiz}pagina.js" defer></script>
 {cabeca}</head>
 <body>
 <header class="topo"><div class="topo-dentro">
 <a class="topo-nome" href="{inicio}">{x["titulo"]}</a>
-<nav class="topo-links">{botao}{outra}<a class="so-tela-larga" href="{REPO}">{rotulo(x["codigo"])}</a>{lingua_link}</nav>
+<nav class="topo-links">{botao}{outra}<a class="so-tela-larga" href="{REPO}">{rotulo(x["codigo"])}</a>{lingua_link}{botao_tema}</nav>
 </div></header>
 {nav}
 <main>

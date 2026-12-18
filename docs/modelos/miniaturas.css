@@ -1,15 +1,15 @@
 /* Gerado por site/modelos_miniaturas.py. */
 .mini { display: block; width: 100%; height: auto; }
-.mini .b { fill: #1f2630; stroke: #4a5361; }
-.mini .a { fill: #7cc4fa; }
-.mini .t { fill: #f0f3f6; }
-.mini .f { fill: #4a5361; }
-.mini .r { fill: #e66767; }
-.mini .l { fill: #1baf9f; }
-.mini .x { fill: none; stroke: #4a5361; stroke-width: 1.5; }
-.mini .xa { fill: none; stroke: #7cc4fa; stroke-width: 2; }
-.mini .xt { fill: none; stroke: #f0f3f6; stroke-width: 2; }
-.mini text { fill: #f0f3f6; font: 600 13px system-ui, "Segoe UI", sans-serif; text-anchor: middle; }
+.mini .b { fill: var(--fundo-3); stroke: var(--linha); }
+.mini .a { fill: var(--destaque); }
+.mini .t { fill: var(--titulo); }
+.mini .f { fill: var(--linha); }
+.mini .r { fill: var(--ransomware, #e66767); }
+.mini .l { fill: var(--legitimo, #1baf9f); }
+.mini .x { fill: none; stroke: var(--linha); stroke-width: 1.5; }
+.mini .xa { fill: none; stroke: var(--destaque); stroke-width: 2; }
+.mini .xt { fill: none; stroke: var(--titulo); stroke-width: 2; }
+.mini text { fill: var(--titulo); font: 600 13px system-ui, "Segoe UI", sans-serif; text-anchor: middle; }
 .parada .mini * { animation-play-state: paused !important; }
 .mini-quadro { display: block; }
 

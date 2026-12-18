@@ -185,7 +185,7 @@
       for (i = 0; i < 64; i++) {
         var m = lido ? r.mem(k, i) : 0, a = Math.min(1, Math.abs(m));
         el.memoria.children[i].style.backgroundColor = a < 0.04 ? "" :
-          (m > 0 ? "rgba(240,243,246," : "rgba(124,130,200,") + (0.12 + 0.8 * a).toFixed(2) + ")";
+          (m > 0 ? "rgba(" + getComputedStyle(document.documentElement).getPropertyValue("--titulo-rgb").trim() + "," : "rgba(124,130,200,") + (0.12 + 0.8 * a).toFixed(2) + ")";
         el.votos.children[i].classList.toggle("lido", i < n);
       }
       el.voto.textContent = lido ? (v >= 0 ? "+" : "−") + num(Math.abs(v), 1) : "–";
