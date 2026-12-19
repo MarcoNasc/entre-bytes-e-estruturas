@@ -1,0 +1,140 @@
+--- alinhamento_fundacao, tentativa 1, Fri Dec 18 09:28:23 ESAST 2026
+Conjunto novo: 518 linhas, cópias removidas {'do_original': 1, 'internas': 123}, ficam 394 (124 goodwares, 270 ransomwares)
+TABICL 42: 53 s
+TABICL 43: 44 s
+TABICL 44: 48 s
+TABICL 45: 45 s
+TABICL 46: 47 s
+TABICL 47: 47 s
+TABICL 48: 46 s
+TABICL 49: 45 s
+TABICL 50: 47 s
+TABICL 51: 46 s
+TABICL 52: 47 s
+TABICL 53: 47 s
+TABICL 54: 48 s
+TABICL 55: 47 s
+TABICL 56: 43 s
+TABICL 57: 46 s
+TABICL 58: 44 s
+TABICL 59: 47 s
+TABICL 60: 48 s
+TABICL 61: 46 s
+TABICL familias_42_0: 27 s
+TABICL familias_42_1: 25 s
+TABICL familias_42_2: 26 s
+TABICL familias_42_3: 23 s
+TABICL familias_42_4: 26 s
+TABICL familias_43_0: 27 s
+TABICL familias_43_1: 23 s
+TABICL familias_43_2: 24 s
+TABICL familias_43_3: 26 s
+TABICL familias_43_4: 26 s
+TABICL familias_44_0: 25 s
+TABICL familias_44_1: 26 s
+TABICL familias_44_2: 26 s
+TABICL familias_44_3: 24 s
+TABICL familias_44_4: 26 s
+TABICL familias_45_0: 23 s
+TABICL familias_45_1: 23 s
+TABICL familias_45_2: 23 s
+TABICL familias_45_3: 25 s
+TABICL familias_45_4: 25 s
+TABICL familias_46_0: 28 s
+TABICL familias_46_1: 24 s
+TABICL familias_46_2: 24 s
+TABICL familias_46_3: 23 s
+TABICL familias_46_4: 26 s
+TABPFN 42: 101 s
+TABPFN 43: 84 s
+TABPFN 44: 90 s
+TABPFN 45: 91 s
+TABPFN 46: 98 s
+TABPFN 47: 102 s
+TABPFN 48: 96 s
+TABPFN 49: 92 s
+TABPFN 50: 94 s
+TABPFN 51: 93 s
+TABPFN 52: 98 s
+TABPFN 53: 513 s
+TABPFN 54: 711 s
+TABPFN 55: 1042 s
+TABPFN 56: 771 s
+TABPFN 57: 973 s
+TABPFN 58: 814 s
+TABPFN 59: 1152 s
+TABPFN 60: 900 s
+TABPFN 61: 991 s
+TABPFN familias_42_0: 33 s
+TABPFN familias_42_1: 142 s
+TABPFN familias_42_2: 47 s
+TABPFN familias_42_3: 138 s
+TABPFN familias_42_4: 121 s
+TABPFN familias_43_0: 35 s
+TABPFN familias_43_1: 31 s
+TABPFN familias_43_2: 117 s
+TABPFN familias_43_3: 45 s
+TABPFN familias_43_4: 138 s
+TABPFN familias_44_0: 152 s
+TABPFN familias_44_1: 42 s
+TABPFN familias_44_2: 49 s
+TABPFN familias_44_3: 144 s
+TABPFN familias_44_4: 45 s
+TABPFN familias_45_0: 124 s
+TABPFN familias_45_1: 175 s
+TABPFN familias_45_2: 43 s
+TABPFN familias_45_3: 34 s
+TABPFN familias_45_4: 32 s
+TABPFN familias_46_0: 94 s
+TABPFN familias_46_1: 87 s
+TABPFN familias_46_2: 162 s
+TABPFN familias_46_3: 155 s
+TABPFN familias_46_4: 146 s
+TABICL rands_42: 474 s
+TABICL rands_43: 448 s
+TABICL rands_44: 473 s
+TABICL rands_45: 451 s
+TABICL rands_46: 475 s
+TABICL rands_47: 476 s
+TABICL rands_48: 472 s
+TABICL rands_49: 449 s
+TABICL rands_50: 479 s
+TABICL rands_51: 478 s
+TABICL rands_52: 475 s
+TABICL rands_53: 473 s
+TABICL rands_54: 474 s
+TABICL rands_55: 480 s
+TABICL rands_56: 453 s
+TABICL rands_57: 467 s
+TABICL rands_58: 455 s
+TABICL rands_59: 480 s
+TABICL rands_60: 476 s
+TABICL rands_61: 479 s
+TABPFN rands_42: 4515 s
+TABPFN rands_43: 5060 s
+TABPFN rands_44: 5675 s
+TABPFN rands_45: 2751 s
+TABPFN rands_46: 3679 s
+
+Acurácia balanceada média:
+ teste            mesma_coleta  familias   2024  rands  outras_fontes
+model                                                               
+TABICL_ALINHADO         0.982     0.922  0.901  0.853          0.852
+TABICL_BYTES            0.959     0.816  0.888  0.722          0.802
+TABPFN_ALINHADO         0.988     0.944  0.939  0.857          0.866
+TABPFN_BYTES            0.966     0.866  0.891  0.720          0.823
+
+Comparações:
+      conjunto               a            b  rodadas  diferenca  a_melhor  ic95_low  ic95_high      p  p_holm
+ mesma_coleta TABICL_ALINHADO TABICL_BYTES       20     0.0234        19    0.0106     0.0362 0.0011  0.0018
+ mesma_coleta TABPFN_ALINHADO TABPFN_BYTES       20     0.0228        19    0.0107     0.0350 0.0009  0.0018
+     familias TABICL_ALINHADO TABICL_BYTES       25     0.1062        24    0.0334     0.1789 0.0060  0.0121
+     familias TABPFN_ALINHADO TABPFN_BYTES       25     0.0781        24   -0.0021     0.1584 0.0559  0.0559
+         2024 TABICL_ALINHADO TABICL_BYTES       20     0.0126        15       NaN        NaN    NaN     NaN
+         2024 TABPFN_ALINHADO TABPFN_BYTES       20     0.0481        20       NaN        NaN    NaN     NaN
+        rands TABICL_ALINHADO TABICL_BYTES       20     0.1310        20       NaN        NaN    NaN     NaN
+        rands TABPFN_ALINHADO TABPFN_BYTES        5     0.1365         5       NaN        NaN    NaN     NaN
+outras_fontes TABICL_ALINHADO TABICL_BYTES       20     0.0499        20       NaN        NaN    NaN     NaN
+outras_fontes TABPFN_ALINHADO TABPFN_BYTES       20     0.0429        20       NaN        NaN    NaN     NaN
+
+Saídas em experimento\results\analises\alinhamento_fundacao

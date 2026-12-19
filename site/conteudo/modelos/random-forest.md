@@ -4,7 +4,7 @@ subtitulo: 500 árvores fazem perguntas sobre os valores do cabeçalho, e cada u
 modelos: RANDOM_FOREST
 leitura: RANDOM_FOREST
 foco: RANDOM_FOREST
-ataque: CAMPOS, RANDOM_FOREST
+ataque: CAMPOS, RF_ALINHADO, RANDOM_FOREST
 campos:
   - e_lfanew | Início do cabeçalho PE | num
   - machine | Código do processador | num
@@ -86,7 +86,7 @@ detecta?
 
 {{ataque}}
 
-Com os 41 campos, é o modelo que mais resiste, mas também perde. As edições foram feitas só em memória, e não foi verificado se o
+Com os 41 campos ou com os bytes alinhados, ele resiste bem mais que com os bytes crus, mas também perde. As edições foram feitas só em memória, e não foi verificado se o
 ransomware editado continua funcionando. [O ataque e a defesa na versão completa →](../completo.html#da-para-enganar-os-modelos-editando-o-cabecalho)
 
 ## experimentos: Os experimentos com ele
@@ -101,6 +101,7 @@ Cada item traz a pergunta, a resposta para este modelo e o caminho para os dados
 - RANDOM_FOREST | Por que os campos ganham? | Em grande parte, pela posição. Só alinhar os bytes rende 2,4 pontos na mesma coleta e 13,5 no RanDS. | por-que-os-campos-ganham-a-posicao-dos-bytes
 - RANDOM_FOREST | O ganho vem de jogar fora os bytes que o alinhamento descarta? | Não. Zerar esses bytes sem alinhar muda no máximo 0,2 ponto. | o-ganho-do-alinhamento-vem-dos-bytes-que-ele-descarta
 - RANDOM_FOREST | Juntar campos e bytes alinhados ajuda? | Depende do teste: no MarauderMap + Goodware, vai de 0,866 a 0,885; em 2024, cai de 0,944 para 0,922. | campos-e-bytes-alinhados-juntos
+- RANDOM_FOREST | Os outros modelos que leem cada posição como uma coluna também ganham com o alinhamento? | Sim, todos: no RanDS, de 2,9 pontos (5 vizinhos) a 18,0 (HistGradientBoosting). Nas redes, o ganho é bem menor. Análise posterior ao TCC. | o-alinhamento-ajuda-os-outros-modelos
 - RANDOM_FOREST | Ele depende de bytes vizinhos ficarem juntos? | Não. Com as posições trocadas, o resultado é o mesmo; as redes pioram. | a-vantagem-da-cnn-vem-da-imagem
 - RANDOM_FOREST | Olhar o arquivo inteiro ajuda? | Não. Com características do arquivo inteiro, ele tem 0,983 na mesma coleta; com os 41 campos do início, 0,986. | olhar-o-arquivo-inteiro-ajuda
 - RANDOM_FOREST | Outro algoritmo aproveita melhor os campos? | Sem pré-treinamento, nenhum. O TabPFN e o TabICL ganham no RanDS, por 4,9 e 3,9 pontos, e perdem no MarauderMap + Goodware. | outros-algoritmos-sobre-os-campos
@@ -125,6 +126,7 @@ Cada item traz a pergunta, a resposta para este modelo e o caminho para os dados
 
 ### 4. Quais são os limites?
 - RANDOM_FOREST | Editar o cabeçalho engana o modelo? | Sim. Com 20 tentativas por arquivo, a detecção cai de 99% para 83% com campos, e de 95% para 63% com bytes crus. | um-atacante-consegue-escapar-editando-o-cabecalho
+- RANDOM_FOREST | Alinhar os bytes protege do ataque? | Sim. Com 20 tentativas, a detecção vai de 63% com bytes crus para 81% com bytes alinhados, perto dos 83% com campos. Análise posterior ao TCC. | alinhar-os-bytes-protege-contra-o-ataque
 - RANDOM_FOREST | Há defesa? | Contra esse ataque, sim. Sem os campos editáveis, a versão com campos fica em 0,985 na mesma coleta, mas perde em 2024: de 0,944 para 0,918. | ha-defesa
 - RANDOM_FOREST | E se o atacante conhecer a defesa? | Ele edita outros bytes e leva a versão com campos a 69% de detecção. A versão com bytes crus quase não sente. | um-atacante-que-conhece-a-defesa
 - RANDOM_FOREST | Treinar com mais dados protege do ataque? | Não. Em 3 divisões, a detecção dos atacados cai de 86% para 53% com campos. | mais-dados-no-treino-protegem-contra-o-ataque

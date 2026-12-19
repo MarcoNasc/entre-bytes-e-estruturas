@@ -4,7 +4,7 @@ subtitulo: They read the file in blocks and, at each one, decide what to keep an
 modelos: GRU, LSTM
 leitura: GRU, LSTM
 foco: GRU
-ataque: GRU
+ataque: GRU, GRU_ALINHADO
 ---
 
 ## leitura: How the network reads a file
@@ -59,6 +59,7 @@ Each item gives the question, the answer for this network and the way to the dat
 
 ### 2. What matters more: the model or the representation?
 - GRU | Does aligning the bytes at the PE header help? | Little. The gain is significant only on MarauderMap + Goodware: 2.8 points, or 5.0 if the network receives only the PE header part. | por-que-os-campos-ganham-a-posicao-dos-bytes
+- LSTM | And in the LSTM, does aligning help? | Little. It is significant only on MarauderMap + Goodware, where it goes from 0.746 to 0.793. Analysis done after the thesis. | o-alinhamento-ajuda-os-outros-modelos
 - GRU | What about giving it the parsed fields, one per step? | It helps on the same collection (+2.8 points) and on RanDS (+10.3) but hurts on MarauderMap + Goodware (−7.3). The order of the fields hardly matters. | a-ordem-dos-campos-importa-para-uma-rede-recorrente
 - GRU | Does a simple network on the fields beat it? | Yes, in three of the four tests, by 3.3 to 11.2 points. On MarauderMap + Goodware, the GRU is 7.9 points ahead. | uma-rede-neural-sobre-os-campos-alcanca-o-random-forest
 - GRU, LSTM | Does the group's CNN do better? | On average, yes: 0.967 on the same collection, versus 0.946 for the GRU and 0.933 for the LSTM. | a-cnn-do-grupo-supera-as-redes-recorrentes-e-por-que
@@ -78,6 +79,7 @@ Each item gives the question, the answer for this network and the way to the dat
 
 ### 4. What are the limits?
 - GRU | Does editing the header fool the network? | Yes. With 20 attempts per file, detection falls from 94% to 17%. | um-atacante-consegue-escapar-editando-o-cabecalho
+- GRU | Does aligning the bytes protect against the attack? | No. With 20 attempts, the aligned GRU detects 17%, as with raw bytes. Analysis done after the thesis. | alinhar-os-bytes-protege-contra-o-ataque
 - GRU | Is there a defense? | Against this attack, yes. Trained without the editable fields, the GRU goes from 0.946 to 0.964 on the same collection. Against an attacker who knows the defense, it was not tested. | ha-defesa
 - GRU | Does training on more data protect against the attack? | No. Over 3 splits, it detects 27% of the attacked samples before and 27% after. | mais-dados-no-treino-protegem-contra-o-ataque
 - GRU | Would it do for an antivirus, with few false alarms? | With a target of 1% false alarms, detection falls from 94% to 76%. | quanto-se-detecta-com-poucos-falsos-positivos

@@ -2,7 +2,7 @@
 titulo: Boosting
 subtitulo: Small trees in a line: each one corrects the mistakes of those before it.
 modelos: XGBOOST, HIST_GB
-ataque: XGBOOST, HIST_GB, XGB_CAMPOS
+ataque: XGBOOST, XGB_ALINHADO, XGB_CAMPOS, HIST_GB
 ---
 
 ## funciona: How it works
@@ -45,6 +45,7 @@ Each item gives the question, the answer for this algorithm and the way to the d
 - XGBOOST, HIST_GB | Why does it make less of the fields? | In part, because it relies more on the fields that mark the origin of the file: 62% of the importance in XGBoost and 66% in HistGradientBoosting, versus 47% in the Random Forest. | por-que-o-boosting-aproveita-menos-os-campos
 - XGBOOST, HIST_GB | Does tuning the parameters solve it? | No. Tuned, it remains below the Random Forest with fields on MarauderMap + Goodware. | boosting-com-o-mesmo-orcamento-de-ajuste
 - XGBOOST | Does aligning the bytes at the PE header help? | Yes: 1.8 points on the same collection and 17.0 on RanDS. | por-que-os-campos-ganham-a-posicao-dos-bytes
+- HIST_GB | Does aligning the bytes at the PE header help? | Yes: it goes from 0.964 to 0.985 on the same collection and from 0.720 to 0.901 on RanDS, the highest mean on that test. Analysis done after the thesis. | o-alinhamento-ajuda-os-outros-modelos
 
 ### 3. Does the result hold outside the collection?
 - XGBOOST, HIST_GB | Does it recognize families it has never seen? | With the fields, well: 0.954 for XGBoost and 0.958 for HistGradientBoosting, without a significant difference from the Random Forest. | as-conclusoes-valem-com-familias-nunca-vistas
@@ -54,5 +55,6 @@ Each item gives the question, the answer for this algorithm and the way to the d
 ### 4. What are the limits?
 - XGBOOST | Does editing the header fool the model? | Yes. With 20 attempts, detection falls from 97% to 57% with raw bytes. With fields, from 98% to 62%, while the Random Forest stays at 83%. | o-boosting-resiste-a-adulteracao-do-cabecalho
 - HIST_GB | Does editing the header fool the model? | Yes. With 20 attempts, detection falls from 97% to 74% with raw bytes. | o-boosting-resiste-a-adulteracao-do-cabecalho
+- XGBOOST | Does aligning the bytes protect against the attack? | Yes. With 20 attempts, the aligned XGBoost detects 86%, versus 57% with raw bytes and 62% with fields. Analysis done after the thesis. | alinhar-os-bytes-protege-contra-o-ataque
 - XGBOOST, HIST_GB | What if ransomware is rare? | With 1 ransomware sample per thousand RanDS programs, XGBoost would raise 473 false alarms for each detection, and HistGradientBoosting, 488. | ransomware-raro
 - XGBOOST, HIST_GB | Can we say that it is equivalent to the Random Forest? | With fields and on the same collection, yes, within a margin of 0.7 points for XGBoost and 0.8 for HistGradientBoosting. | equivalencia-e-bootstrap-em-dois-niveis

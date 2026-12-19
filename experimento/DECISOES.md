@@ -79,6 +79,11 @@ versão anterior). As decisões são numeradas (D1, D2…) e citadas nos coment�
 | [A48](#a48-o-ganho-do-alinhamento-vem-dos-bytes-que-ele-descarta) | O ganho do alinhamento vem dos bytes que ele descarta? |
 | [A49](#a49-quanto-do-desempenho-depende-de-o-modelo-já-conhecer-a-origem-dos-programas-legítimos) | Quanto do desempenho depende de o modelo já conhecer a origem dos programas legítimos? |
 | [A50](#a50-a-dependência-da-origem-dos-programas-legítimos-se-repete-no-rands-que-tem-mais-origens) | A dependência da origem dos programas legítimos se repete no RanDS, que tem mais origens? |
+| [A51](#a51-o-alinhamento-ajuda-qualquer-modelo-que-lê-cada-posição-como-uma-coluna-e-a-mlp-com-bytes) | O alinhamento ajuda qualquer modelo que lê cada posição como uma coluna? E a MLP com bytes? |
+| [A52](#a52-o-alinhamento-ajuda-as-demais-redes-tanto-quanto-ajudou-a-rnn-a-gru-e-a-cnn) | O alinhamento ajuda as demais redes tanto quanto ajudou a RNN, a GRU e a CNN? |
+| [A53](#a53-o-alinhamento-ajuda-os-modelos-de-fundação-tabulares) | O alinhamento ajuda os modelos de fundação tabulares? |
+| [A54](#a54-alinhar-os-bytes-protege-contra-a-adulteração-do-cabeçalho-e-a-mlp) | Alinhar os bytes protege contra a adulteração do cabeçalho? E a MLP? |
+| [A55](#a55-a-cnn-também-depende-de-já-conhecer-a-origem-dos-programas-legítimos) | A CNN também depende de já conhecer a origem dos programas legítimos? |
 
 ## Resultado em uma tabela
 
@@ -3592,6 +3597,266 @@ adulteração na 15 e os falsos positivos na 16). Em cada parte, as análises de
 
 As barras de desvio-padrão descrevem a variação entre rodadas e não servem para julgar significância; para isso, ver os testes
 pareados.
+
+
+### Análises feitas depois da monografia (A51 a A55)
+
+As análises a seguir foram feitas em 17 e 18/12/2026, depois de a monografia estar fechada e de conhecidos os resultados anteriores, para completar no site as combinações de modelo e entrada que faltavam. Não estão na monografia. Comparações e previsões foram fixadas no cabeçalho de cada script antes de rodar.
+
+### A51. O alinhamento ajuda qualquer modelo que lê cada posição como uma coluna? E a MLP com bytes?
+
+**Pergunta.** Na A39, alinhar os bytes pela assinatura PE ajudou muito o Random Forest e o XGBoost; nas redes recorrentes (A43) e nas
+CNNs (A46), bem menos. A explicação dada foi que as árvores tratam cada posição como uma variável separada. Regressão logística,
+HistGradientBoosting, vizinhos mais próximos e MLP fazem o mesmo e nunca tinham recebido os bytes alinhados. A MLP também nunca tinha
+recebido bytes crus (A40: só campos), e por isso a comparação "MLP com campos contra GRU com bytes" mudava o modelo e a entrada ao mesmo
+tempo.
+
+**Como foi testado.** `analises/alinhamento_restantes.py`, em 17/12/2026, **depois da monografia e de conhecidas A39, A40, A43, A46 e
+A47**: é uma extensão para o site. Comparações e previsões fixadas no cabeçalho do script antes de rodar. Entrada ALINHADO da A39 (área
+DOS completada com zeros até 512 bytes + 768 bytes a partir da assinatura PE). Regressão logística sobre byte/255, HistGradientBoosting
+padrão e 1 e 5 vizinhos com distância de Hamming, como na A33; MLP com a receita da A40 sem mudança (quantis ajustados no treino, 4
+configurações escolhidas na validação), com bytes crus e alinhados. Os modelos com bytes crus já treinados não foram refeitos. Protocolos
+de sempre: seeds 42 a 61 e 25 rodadas com famílias nunca vistas. 7 comparações, Holm em cada teste; t de Nadeau e Bengio na mesma coleta
+e nas famílias, bootstrap em dois níveis (A37) nos conjuntos fixos.
+
+**Resultado (acurácia balanceada média).**
+
+| Modelo | Entrada | Mesma coleta | Famílias | 2024 | RanDS | MarauderMap + Goodware |
+|---|---|---|---|---|---|---|
+| Regressão logística | bytes | 0,927 | 0,814 | 0,805 | 0,611 | 0,791 |
+| Regressão logística | alinhados | 0,954 | 0,904 | 0,834 | 0,680 | 0,819 |
+| HistGradientBoosting | bytes | 0,964 | 0,851 | 0,887 | 0,720 | 0,820 |
+| HistGradientBoosting | alinhados | 0,985 | 0,944 | 0,910 | 0,901 | 0,822 |
+| 1 vizinho | bytes | 0,959 | 0,843 | 0,876 | 0,688 | 0,825 |
+| 1 vizinho | alinhados | 0,969 | 0,890 | 0,919 | 0,718 | 0,855 |
+| 5 vizinhos | bytes | 0,943 | 0,858 | 0,861 | 0,689 | 0,830 |
+| 5 vizinhos | alinhados | 0,963 | 0,898 | 0,890 | 0,718 | 0,846 |
+| MLP | bytes | 0,945 | 0,859 | 0,868 | 0,667 | 0,809 |
+| MLP | alinhados | 0,967 | 0,917 | 0,881 | 0,769 | 0,827 |
+| MLP (A40) | campos | 0,980 | 0,921 | 0,934 | 0,829 | 0,687 |
+
+**Comparações (pontos de acurácia balanceada; p de Holm entre parênteses).**
+
+| Comparação | Mesma coleta | Famílias | 2024 | RanDS | MarauderMap + Goodware |
+|---|---|---|---|---|---|
+| Regressão logística, alinhados - bytes | +2,7 (0,004) | +9,0 (0,12) | +2,8 (0,98) | +7,0 (0,004) | +2,8 (0,004) |
+| HistGradientBoosting, alinhados - bytes | +2,1 (0,026) | +9,3 (0,21) | +2,3 (0,98) | +18,0 (0,004) | +0,2 (0,79) |
+| 1 vizinho, alinhados - bytes | +1,0 (0,21) | +4,7 (0,57) | +4,2 (0,12) | +3,1 (0,004) | +3,0 (0,004) |
+| 5 vizinhos, alinhados - bytes | +2,0 (0,026) | +4,0 (0,57) | +2,9 (0,16) | +2,9 (0,004) | +1,5 (0,012) |
+| MLP, alinhados - bytes | +2,2 (0,090) | +5,8 (0,21) | +1,3 (0,98) | +10,3 (0,004) | +1,9 (0,098) |
+| MLP, campos - bytes | +3,5 (0,018) | +6,2 (0,36) | +6,7 (0,024) | +16,2 (0,004) | -12,2 (0,004) |
+| MLP, campos - alinhados | +1,3 (0,21) | +0,4 (0,85) | +5,4 (0,004) | +6,0 (0,008) | -14,1 (0,004) |
+
+O menor p possível no bootstrap, depois de Holm sobre 7 comparações, é 0,0035.
+
+**Leitura.**
+- **(a) A direção se confirmou: a média com bytes alinhados ficou acima em todos os 5 modelos e nos 5 testes.** A significância aparece
+  no RanDS (os 5), no MarauderMap + Goodware (3) e na mesma coleta (3); nas famílias nunca vistas e em 2024, em nenhum. A parte da
+  previsão sobre o tamanho falhou: o maior ganho só foi no RanDS no HistGradientBoosting e na MLP; na regressão logística e nos vizinhos, foi
+  nas famílias nunca vistas.
+- **O HistGradientBoosting alinhado teve 0,901 no RanDS**, acima do XGBoost alinhado (0,887, A39), que era a maior média desse teste.
+  Continua valendo que a maior média de cada teste é de uma configuração com campos ou com bytes alinhados.
+- **(b) A MLP com campos ficou acima da MLP com bytes** na mesma coleta, em 2024 e no RanDS, com significância, e nas famílias sem
+  significância. No MarauderMap + Goodware ficou 12,2 pontos abaixo, a exceção prevista (A40).
+- **(c) A MLP alinhada ficou entre as duas** em quatro testes; no MarauderMap + Goodware, acima das duas.
+- **Com os mesmos bytes crus, a MLP (0,945) ficou no nível da GRU (0,946) na mesma coleta.** Trocar só a entrada, de bytes para campos,
+  leva a MLP a 0,980. A comparação "MLP com campos contra GRU com bytes" deixa de misturar modelo e entrada, e continua apontando para
+  a entrada.
+- A verificação com byte/255 no lugar dos quantis (MLP255) deu médias menores que a MLP com quantis em 9 das 10 combinações de entrada
+  e teste (até 4,6 pontos) e 0,4 ponto maior em uma (alinhados, MarauderMap + Goodware): a transformação por quantis não prejudicou os bytes.
+
+**Limitações.** Análise posterior, feita depois de vários usos dos mesmos conjuntos externos (limitação já registrada na monografia).
+Nas famílias nunca vistas, os intervalos são largos (25 rodadas). O alinhamento também descarta bytes (A48); isso não foi separado aqui.
+A MLP é a do scikit-learn, sem GPU, com 4 configurações.
+
+**Reproduzir:** `python analises/alinhamento_restantes.py` (só CPU; cerca de 1 hora; precisa das saídas de A21, A33, A34, A40 e A47);
+`--teste` confere o código; `--resumo` só refaz as tabelas.
+
+### A52. O alinhamento ajuda as demais redes tanto quanto ajudou a RNN, a GRU e a CNN?
+
+**Pergunta.** Os bytes alinhados (A39) só tinham sido dados à RNN e à GRU (A43) e às CNNs 1D e 2D (A46). Faltavam as outras redes que leem
+bytes: LSTM, BiLSTM, BiGRU, IRNN, Transformer, as três redes Conv + recorrente, a CNN do grupo (Xception) e as médias CNN + RNN, LSTM e GRU.
+
+**Como foi testado.** `analises/alinhamento_redes.py`, em 17 e 18/12/2026, **depois da monografia e de conhecidas A39, A43, A46 e A47**: é
+uma extensão para o site. Configuração e receita de treino da A21, sem ajuste ao novo tamanho (1.280 bytes, 80 passos de 16 bytes; na
+Xception, imagem de 40 x 32 bytes). Médias simples das probabilidades, como na A15, com a RNN e a GRU alinhadas já salvas (A43 e A47).
+Protocolos de sempre. 12 comparações alinhado - bytes, Holm em cada teste; t de Nadeau e Bengio na mesma coleta e nas famílias, bootstrap
+em dois níveis (A37) nos conjuntos fixos. Previsão: ganhos de 0 a 7 pontos, menores no RanDS que os do Random Forest (+13,5) e do XGBoost
+(+17,0).
+
+Duas interrupções, sem efeito nos números: uma queda do computador em 17/12 e uma falha do driver da GPU em 18/12, as duas na Xception.
+A Xception com a imagem maior passava dos 8 GB da placa ao prever logo depois do treino; o script passou a soltar a memória do treino antes
+da previsão. As rodadas salvas foram mantidas e as demais retomadas.
+
+**Resultado (acurácia balanceada média, bytes crus -> alinhados).**
+
+| Rede | Mesma coleta | Famílias | 2024 | RanDS | MarauderMap + Goodware |
+|---|---|---|---|---|---|
+| LSTM | 0,933 -> 0,952 | 0,827 -> 0,871 | 0,777 -> 0,802 | 0,697 -> 0,712 | 0,746 -> 0,793 |
+| BiLSTM | 0,941 -> 0,949 | 0,826 -> 0,843 | 0,824 -> 0,827 | 0,707 -> 0,722 | 0,715 -> 0,773 |
+| BiGRU | 0,944 -> 0,955 | 0,830 -> 0,858 | 0,855 -> 0,867 | 0,707 -> 0,725 | 0,706 -> 0,745 |
+| IRNN | 0,895 -> 0,921 | 0,775 -> 0,780 | 0,685 -> 0,722 | 0,659 -> 0,680 | 0,716 -> 0,747 |
+| Transformer | 0,929 -> 0,947 | 0,830 -> 0,887 | 0,794 -> 0,791 | 0,672 -> 0,698 | 0,728 -> 0,691 |
+| Conv + RNN | 0,955 -> 0,966 | 0,873 -> 0,905 | 0,835 -> 0,843 | 0,744 -> 0,753 | 0,744 -> 0,751 |
+| Conv + LSTM | 0,964 -> 0,969 | 0,871 -> 0,919 | 0,828 -> 0,850 | 0,753 -> 0,765 | 0,804 -> 0,766 |
+| Conv + GRU | 0,960 -> 0,960 | 0,893 -> 0,905 | 0,853 -> 0,871 | 0,733 -> 0,739 | 0,757 -> 0,747 |
+| CNN do grupo (Xception) | 0,967 -> 0,980 | 0,909 -> 0,938 | 0,904 -> 0,911 | 0,770 -> 0,824 | 0,838 -> 0,847 |
+| Média CNN + RNN | 0,971 -> 0,979 | 0,912 -> 0,930 | 0,899 -> 0,916 | 0,795 -> 0,832 | 0,830 -> 0,838 |
+| Média CNN + LSTM | 0,967 -> 0,979 | 0,907 -> 0,941 | 0,889 -> 0,909 | 0,777 -> 0,817 | 0,833 -> 0,851 |
+| Média CNN + GRU | 0,969 -> 0,977 | 0,914 -> 0,941 | 0,899 -> 0,911 | 0,780 -> 0,813 | 0,836 -> 0,849 |
+
+**Diferenças com p de Holm abaixo de 0,05:** no RanDS, Xception +5,4, médias CNN + RNN +3,7 e CNN + LSTM +3,9, BiGRU +1,8; no MarauderMap +
+Goodware, LSTM +4,7, BiLSTM +5,8 e BiGRU +3,8. Nenhuma na mesma coleta, nas famílias nunca vistas e em 2024.
+
+**Leitura.**
+- **A previsão se confirmou.** A média com bytes alinhados ficou acima em 55 das 60 combinações de rede e teste (igual em uma), com ganhos de até 5,8
+  pontos e quase sempre sem significância. No RanDS, o ganho foi de 0,6 a 5,4 pontos, contra +13,5 no Random Forest, +17,0 no XGBoost e
+  +18,0 no HistGradientBoosting (A51). "O alinhamento ajuda bem menos as redes" vale para todas as redes testadas.
+- As quatro quedas, todas sem significância, ficaram no MarauderMap + Goodware (Conv + LSTM -3,8, Transformer -3,7, Conv + GRU -1,0) e em
+  2024 (Transformer -0,3).
+- A CNN do grupo alinhada teve 0,980 na mesma coleta, a maior média entre as redes que leem bytes.
+
+**Limitações.** Análise posterior, feita depois de vários usos dos mesmos conjuntos externos. Configuração das redes mantida (blocos de 16
+bytes que não coincidem com o início dos campos). Nas famílias nunca vistas, intervalos largos.
+
+**Reproduzir:** `python analises/alinhamento_redes.py` (GPU; cerca de 4 horas, a maior parte na Xception; precisa das saídas de A5, A7, A9,
+A14, A15, A21, A43 e A47); `--teste` confere o código; `--resumo` só refaz as tabelas.
+
+### A53. O alinhamento ajuda os modelos de fundação tabulares?
+
+**Pergunta.** O TabPFN e o TabICL tratam cada posição como uma coluna, como as árvores, mas só tinham recebido bytes crus (A33) e campos
+(A35).
+
+**Como foi testado.** `analises/alinhamento_fundacao.py`, em 18/12/2026, **depois da monografia e de conhecidas A33, A35, A39 e A47**: é uma
+extensão para o site. Parâmetros padrão, como na A33. Protocolos da A33: 20 seeds na mesma coleta, em 2024 e no MarauderMap + Goodware;
+no RanDS, 20 seeds no TabICL e 5 no TabPFN (42 a 46), pelo tempo; 25 rodadas com famílias nunca vistas. Na mesma coleta e nas famílias, t
+de Nadeau e Bengio com Holm sobre as 2 comparações; nos conjuntos fixos, descritiva (a A33 não guardou previsões por arquivo). Previsão:
+ganhos parecidos com os das árvores, o maior no RanDS.
+
+**Resultado (acurácia balanceada média, bytes crus -> alinhados).**
+
+| Modelo | Mesma coleta | Famílias | 2024 | RanDS | MarauderMap + Goodware |
+|---|---|---|---|---|---|
+| TabICL | 0,959 -> 0,982 | 0,816 -> 0,922 | 0,888 -> 0,901 | 0,722 -> 0,853 | 0,802 -> 0,852 |
+| TabPFN | 0,966 -> 0,988 | 0,866 -> 0,944 | 0,891 -> 0,939 | 0,720 -> 0,857 (5 seeds) | 0,823 -> 0,866 |
+
+**Comparações.** Mesma coleta: TabICL +2,3 e TabPFN +2,3 (p de Holm 0,002 nos dois, 19 de 20 seeds a favor). Famílias: TabICL +10,6 (p de
+Holm 0,012) e TabPFN +7,8 (0,056), 24 de 25 rodadas a favor nos dois. Conjuntos fixos: o alinhado ficou acima em todas as seeds, exceto
+o TabICL em 2024 (15 de 20).
+
+**Leitura.**
+- **A previsão se confirmou.** O ganho foi do tamanho do das árvores, e o maior foi no RanDS (+13,1 e +13,7). Os modelos de fundação se
+  comportam como as árvores, e não como as redes.
+- O TabPFN alinhado ficou com a segunda maior média de três testes entre todas as combinações de modelo e entrada: 0,988 na mesma
+  coleta (atrás do TabICL com campos, 0,989), 0,939 em 2024 (atrás do Random Forest com campos, 0,944) e 0,866 no MarauderMap + Goodware
+  (atrás do Random Forest alinhado, 0,875, e empatado com o Random Forest com campos). A maior média de cada teste continua sendo de uma
+  configuração com campos ou com bytes alinhados.
+
+**Limitações.** No RanDS o TabPFN tem só 5 seeds. Nos conjuntos fixos, sem intervalo. Análise posterior.
+
+**Reproduzir:** `python analises/alinhamento_fundacao.py` (GPU; cerca de 12 horas, 9 delas no TabPFN; precisa das saídas da A33).
+
+### A54. Alinhar os bytes protege contra a adulteração do cabeçalho? E a MLP?
+
+**Pergunta.** O ataque da A18 (copiar de programas legítimos campos que o Windows ignora) foi testado em RNN, GRU, Random Forest e
+XGBoost com bytes e com campos e HistGradientBoosting (A18 e A34). Nenhum modelo com bytes alinhados e nenhuma MLP tinham sido atacados.
+
+**Como foi testado.** `analises/adulteracao_restantes.py`, em 17 e 18/12/2026, **depois da monografia e de conhecidas A18, A34, A39, A40
+e A43**: é uma extensão para o site. O ataque é o da A18, sem mudança: mesmos grupos, mesmos doadores e mesmos sorteios (mesmo gerador
+por seed), sobre os 1.024 bytes crus e só em memória; a representação vem depois, como faria um detector. Modelos: Random Forest e XGBoost
+alinhados (A39), RNN e GRU alinhadas (A43), MLP com campos (A40), com bytes e com bytes alinhados (A51). Seeds 42 a 61. Seis
+comparações fixadas antes de rodar, no teste interno, com o melhor de 20 doadores: t de Nadeau e Bengio (0,15/0,70) e Holm. O resto é
+descritivo.
+
+Mudança depois da primeira tentativa, antes de qualquer resultado do ataque: a conferência exigia que cada modelo repetisse as
+probabilidades salvas, e parou na RNN da seed 42. A RNN e a GRU não se repetem número a número entre execuções (nem na CPU, nem na GPU).
+A conferência exata ficou para os outros cinco modelos, que repetiram (diferença 0); nas duas redes, treinadas na CPU como na A43, a
+acurácia balanceada no teste interno ficou 0,04 ponto (RNN) e 0,18 ponto (GRU) abaixo da salva, na média das 20 seeds, com até 3,6 pontos
+em uma seed.
+
+**Ransomwares detectados no teste interno** (limiar 0,5, média de 20 seeds; em itálico, os modelos de A18 e A34)
+
+| Modelo | Sem ataque | Zerar tudo | Copiar tudo | Melhor de 20 |
+|---|---|---|---|---|
+| *Random Forest, bytes* | 0,951 | 0,999 | 0,817 | 0,625 |
+| Random Forest, alinhados | 0,985 | 0,999 | 0,945 | 0,806 |
+| *Random Forest, campos* | 0,987 | 0,986 | 0,955 | 0,826 |
+| *XGBoost, bytes* | 0,968 | 0,994 | 0,844 | 0,573 |
+| XGBoost, alinhados | 0,981 | 0,978 | 0,948 | 0,856 |
+| *XGBoost, campos* | 0,982 | 0,888 | 0,833 | 0,623 |
+| MLP, bytes | 0,938 | 0,983 | 0,774 | 0,531 |
+| MLP, alinhados | 0,972 | 1,000 | 0,911 | 0,723 |
+| MLP, campos | 0,973 | 0,903 | 0,973 | 0,897 |
+| *RNN, bytes* | 0,940 | 0,989 | 0,821 | 0,533 |
+| RNN, alinhados | 0,970 | 0,997 | 0,860 | 0,623 |
+| *GRU, bytes* | 0,939 | 0,967 | 0,610 | 0,167 |
+| GRU, alinhados | 0,949 | 0,977 | 0,621 | 0,172 |
+
+**No conjunto de 2024, melhor de 20:** Random Forest 0,498 (bytes), 0,810 (alinhados) e 0,790 (campos); XGBoost 0,541, 0,790 e 0,683;
+MLP 0,537, 0,731 e 0,820; RNN 0,499 e 0,517 (alinhados); GRU 0,181 e 0,177.
+
+**Comparações no teste interno, melhor de 20** (pontos de ransomwares detectados; intervalo de 95%; p de Holm)
+
+| Comparação | Diferença | Seeds a favor | p |
+|---|---|---|---|
+| Random Forest, alinhados - bytes | +18,1 (10,5 a 25,6) | 20 | 0,0003 |
+| XGBoost, alinhados - bytes | +28,3 (19,5 a 37,0) | 20 | < 0,0001 |
+| RNN, alinhados - bytes | +8,9 (-16,9 a 34,8) | 14 | 0,96 |
+| GRU, alinhados - bytes | +0,4 (-8,1 a 9,0) | 14 | 0,96 |
+| MLP, alinhados - bytes | +19,2 (3,9 a 34,5) | 18 | 0,050 |
+| MLP, campos - bytes | +36,6 (28,0 a 45,1) | 20 | < 0,0001 |
+
+**Leitura.**
+- **(a) Confirmada: nas árvores, o alinhamento aumenta a detecção sob ataque**, em 18 e 28 pontos. O XGBoost alinhado (0,856) ficou
+  acima do Random Forest com campos (0,826), o mais resistente até aqui entre os modelos de árvores.
+- **(b) Confirmada: nas recorrentes muda pouco, e a GRU continua a mais frágil** (0,172). Copiar só o stub e o Rich header já leva a GRU
+  alinhada a 0,801; nos demais modelos alinhados, esse grupo quase não pesa (0,946 a 0,978).
+- **(c) Confirmada: a MLP com campos detecta mais sob ataque que a MLP com bytes** (0,897 contra 0,531), e é a maior detecção sob ataque
+  entre os 14 modelos já atacados.
+- **(d) Confirmada: todos perdem detecção** com o melhor de 20 doadores, de 7,6 pontos (MLP com campos) a 77,7 (GRU alinhada).
+- **Não previsto:** a MLP com campos perde mais quando os grupos são zerados (0,903) do que com uma cópia (0,973). O mesmo aparece no
+  XGBoost com campos (0,888 zerando, A34). Nos demais modelos, zerar não funciona como ataque.
+
+**Limitações.** As da A18: nenhum arquivo foi gravado ou executado, e os doadores são programas legítimos do treino. Só o ataque da A18:
+a defesa da A23 e o ataque adaptado da A41 não foram repetidos com estes modelos. As redes alinhadas foram retreinadas, e não são
+idênticas às da A43. No conjunto de 2024, a comparação é descritiva.
+
+**Reproduzir:** `python analises/adulteracao_restantes.py` (CPU; cerca de 1 hora e 10 minutos; precisa das saídas de A18, A34, A39, A40,
+A43 e A51); `--teste` confere o código; `--resumo` só refaz as tabelas.
+
+### A55. A CNN também depende de já conhecer a origem dos programas legítimos?
+
+**Pergunta.** A A49 (dataset original) e a A50 (RanDS) separaram a origem dos programas legítimos (versão do linker) entre treino e teste em
+árvores, RNN, LSTM e GRU. Nenhuma CNN tinha passado por esse teste, embora a CNN do grupo tenha a maior média entre as redes sobre bytes.
+
+**Como foi testado.** `analises/origem_cnn.py`, em 18/12/2026, **depois da monografia e de conhecidas A49 e A50**: é uma extensão para o
+site. As mesmas 25 rodadas e os mesmos protocolos `origem` e `controle` da A49 e da A50 (o script confere que as partes são as mesmas).
+Dataset original: CNN do grupo (Xception) e CNN pequena; RanDS: só a CNN pequena (a Xception levaria dias). Bytes crus, receita da A21.
+Origem - controle em acurácia balanceada e AUC, t corrigido (0,20/0,60) e Holm em cada base. Previsão: queda perto de 30 pontos no original
+e de 0 a 10 pontos, sem significância, no RanDS.
+
+**Resultado (acurácia balanceada média das 25 rodadas, controle -> origem; entre parênteses, a AUC).**
+
+| Base | Modelo | Controle | Origem | Diferença (p de Holm) |
+|---|---|---|---|---|
+| Original | CNN do grupo | 0,914 (0,977) | 0,557 (0,575) | -35,7 (< 0,001) |
+| Original | CNN pequena | 0,903 (0,973) | 0,603 (0,645) | -30,0 (< 0,001) |
+| Original | GRU (A49) | 0,847 | 0,499 | -34,8 |
+| Original | Random Forest, bytes (A49) | 0,813 | 0,504 | -30,9 |
+| Original | Random Forest, campos (A49) | 0,962 | 0,641 | -32,1 |
+| RanDS | CNN pequena | 0,913 (0,981) | 0,872 (0,959) | -4,1 (0,42) |
+| RanDS | GRU (A50) | 0,910 | 0,836 | -7,4 |
+
+**Leitura.**
+- **A previsão se confirmou.** No original, as duas CNNs caem tanto quanto os demais modelos (30 e 36 pontos), com significância também na
+  AUC (-32,8 e -40,2). A dependência da origem não é exclusiva das árvores e das recorrentes.
+- Na CNN do grupo, a queda vem quase toda dos programas legítimos: a especificidade vai de 0,944 a 0,153, enquanto a detecção sobe para 0,960.
+  Ela passa a acusar quase todo programa legítimo de origem nova.
+- No RanDS, com 89 versões de linker, a queda da CNN pequena (4,1 pontos) é menor que a da GRU e da RNN e não é significativa, como na A50.
+
+**Limitações.** As da A49 e da A50: a versão do linker é só uma aproximação da origem. A Xception não foi testada no RanDS.
+
+**Reproduzir:** `python analises/origem_cnn.py` (GPU; cerca de 3,5 horas; precisa das saídas de A49 e A50).
 
 ---
 

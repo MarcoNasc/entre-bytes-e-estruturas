@@ -114,22 +114,28 @@ def regiao_html(nome, curto, inicio, fim):
 
 
 # ------------------------------------------------------------------------------------------------------- 4. ataque
-# Nome de cada modelo atacado nos CSVs. A CNN do grupo só foi atacada numa análise à parte, com 3 divisões.
-ALVOS = {"GRU": "GRU", "RNN": "RNN", "RANDOM_FOREST": "Random Forest, bytes crus", "CAMPOS": "Random Forest, 41 campos",
-         "HIST_GB": "HistGradientBoosting, bytes crus", "XGBOOST": "XGBoost, bytes crus", "XGB_CAMPOS": "XGBoost, 41 campos",
-         "XCEPTION": "CNN do grupo"}
+# Nome de cada modelo atacado nos CSVs. A CNN do grupo só foi atacada numa análise à parte, com 3 divisões. Os modelos com
+# bytes alinhados e as MLPs foram atacados depois do TCC (A54), com o mesmo ataque e as mesmas 20 divisões.
+ALVOS = {"GRU": "GRU, bytes crus", "RNN": "RNN, bytes crus", "RANDOM_FOREST": "Random Forest, bytes crus",
+         "CAMPOS": "Random Forest, 41 campos", "HIST_GB": "HistGradientBoosting, bytes crus", "XGBOOST": "XGBoost, bytes crus",
+         "XGB_CAMPOS": "XGBoost, 41 campos", "XCEPTION": "CNN do grupo",
+         "RF_ALINHADO": "Random Forest, bytes alinhados", "XGB_ALINHADO": "XGBoost, bytes alinhados",
+         "RNN_ALINHADO": "RNN, bytes alinhados", "GRU_ALINHADO": "GRU, bytes alinhados",
+         "MLP_CAMPOS": "MLP, 41 campos", "MLP_BYTES": "MLP, bytes crus", "MLP_ALINHADO": "MLP, bytes alinhados"}
 
 
 def deteccoes(tres_divisoes=False):
     """{(modelo, ataque): detecção média} no teste da mesma coleta, com todos os grupos de campos editados."""
     soma = defaultdict(list)
-    nome = "adulteracao_ampliado/metricas_por_seed.csv" if tres_divisoes else "boosting_robustez/adulteracao_por_seed.csv"
-    with open(ANALISES / nome, encoding="utf-8", newline="") as f:
-        for r in csv.DictReader(f):
-            if tres_divisoes and r["set"] == "interno" and r["fase"] == "antes":
-                soma[r["model"], r["ataque"]].append(float(r["detectado"]))
-            elif not tres_divisoes and r["set"] == "interno" and r["group"] in ("nenhum", "tudo"):
-                soma[r["model"], r["attack"]].append(float(r["recall"]))
+    nomes = (["adulteracao_ampliado/metricas_por_seed.csv"] if tres_divisoes
+             else ["boosting_robustez/adulteracao_por_seed.csv", "adulteracao_restantes/metricas_por_seed.csv"])
+    for nome in nomes:
+        with open(ANALISES / nome, encoding="utf-8", newline="") as f:
+            for r in csv.DictReader(f):
+                if tres_divisoes and r["set"] == "interno" and r["fase"] == "antes":
+                    soma[r["model"], r["ataque"]].append(float(r["detectado"]))
+                elif not tres_divisoes and r["set"] == "interno" and r["group"] in ("nenhum", "tudo"):
+                    soma[r["model"], r["attack"]].append(float(r["recall"]))
     assert all(len(v) == (3 if tres_divisoes else 20) for v in soma.values())
     return {k: sum(v) / len(v) for k, v in soma.items()}
 

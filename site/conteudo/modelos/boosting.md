@@ -2,7 +2,7 @@
 titulo: Boosting
 subtitulo: Árvores pequenas em fila: cada uma corrige os erros das anteriores.
 modelos: XGBOOST, HIST_GB
-ataque: XGBOOST, HIST_GB, XGB_CAMPOS
+ataque: XGBOOST, XGB_ALINHADO, XGB_CAMPOS, HIST_GB
 ---
 
 ## funciona: Como funciona
@@ -45,6 +45,7 @@ Cada item traz a pergunta, a resposta para este algoritmo e o caminho para os da
 - XGBOOST, HIST_GB | Por que ele aproveita menos os campos? | Em parte, porque se apoia mais nos campos que marcam a origem do arquivo: 62% da importância no XGBoost e 66% no HistGradientBoosting, contra 47% no Random Forest. | por-que-o-boosting-aproveita-menos-os-campos
 - XGBOOST, HIST_GB | Ajustar os parâmetros resolve? | Não. Ajustado, ele continua abaixo do Random Forest com campos no MarauderMap + Goodware. | boosting-com-o-mesmo-orcamento-de-ajuste
 - XGBOOST | Alinhar os bytes pelo cabeçalho PE ajuda? | Sim: 1,8 ponto na mesma coleta e 17,0 no RanDS. | por-que-os-campos-ganham-a-posicao-dos-bytes
+- HIST_GB | Alinhar os bytes pelo cabeçalho PE ajuda? | Sim: vai de 0,964 a 0,985 na mesma coleta e de 0,720 a 0,901 no RanDS, a maior média desse teste. Análise posterior ao TCC. | o-alinhamento-ajuda-os-outros-modelos
 
 ### 3. O resultado vale fora da coleta?
 - XGBOOST, HIST_GB | Ele reconhece famílias que nunca viu? | Com os campos, bem: 0,954 no XGBoost e 0,958 no HistGradientBoosting, sem diferença significativa para o Random Forest. | as-conclusoes-valem-com-familias-nunca-vistas
@@ -54,5 +55,6 @@ Cada item traz a pergunta, a resposta para este algoritmo e o caminho para os da
 ### 4. Quais são os limites?
 - XGBOOST | Editar o cabeçalho engana o modelo? | Sim. Com 20 tentativas, a detecção cai de 97% para 57% com bytes crus. Com campos, de 98% para 62%, e o Random Forest fica em 83%. | o-boosting-resiste-a-adulteracao-do-cabecalho
 - HIST_GB | Editar o cabeçalho engana o modelo? | Sim. Com 20 tentativas, a detecção cai de 97% para 74% com bytes crus. | o-boosting-resiste-a-adulteracao-do-cabecalho
+- XGBOOST | Alinhar os bytes protege do ataque? | Sim. Com 20 tentativas, o XGBoost alinhado detecta 86%, contra 57% com bytes crus e 62% com campos. Análise posterior ao TCC. | alinhar-os-bytes-protege-contra-o-ataque
 - XGBOOST, HIST_GB | E se ransomware for raro? | Com 1 ransomware em cada mil programas do RanDS, o XGBoost daria 473 alarmes falsos para cada detecção, e o HistGradientBoosting, 488. | ransomware-raro
 - XGBOOST, HIST_GB | Dá para dizer que ele equivale ao Random Forest? | Com campos e na mesma coleta, sim, dentro de uma margem de 0,7 ponto no XGBoost e de 0,8 no HistGradientBoosting. | equivalencia-e-bootstrap-em-dois-niveis

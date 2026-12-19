@@ -4,7 +4,7 @@ subtitulo: Lê o arquivo em blocos, em ordem, com uma memória curta do que já 
 modelos: RNN
 leitura: RNN
 foco: RNN
-ataque: RNN
+ataque: RNN, RNN_ALINHADO
 ---
 
 ## leitura: Como a rede lê um arquivo
@@ -79,6 +79,7 @@ Cada item traz a pergunta, a resposta para esta rede e o caminho para os dados n
 
 ### 4. Quais são os limites?
 - RNN | Editar o cabeçalho engana a rede? | Sim. Com 20 tentativas por arquivo, a detecção cai de 94% para 53%. | um-atacante-consegue-escapar-editando-o-cabecalho
+- RNN | Alinhar os bytes protege do ataque? | Pouco. Com 20 tentativas, a detecção vai de 53% para 62%, sem diferença significativa. Análise posterior ao TCC. | alinhar-os-bytes-protege-contra-o-ataque
 - RNN | Há defesa? | Contra esse ataque, sim. Treinada sem os campos editáveis, ela vai de 0,940 para 0,950 na mesma coleta. Contra um atacante que conhece a defesa, não foi testada. | ha-defesa
 - RNN | Treinar com mais dados protege do ataque? | Não. Em 3 divisões, a detecção dos atacados cai de 68% para 43%. | mais-dados-no-treino-protegem-contra-o-ataque
 - RNN | Serviria num antivírus, com pouco alarme falso? | Não. Com a meta de 1% de alarme falso, a detecção cai de 94% para 51%. | quanto-se-detecta-com-poucos-falsos-positivos

@@ -1,0 +1,111 @@
+Conjunto novo: 518 linhas, cópias removidas {'do_original': 1, 'internas': 123}, ficam 394 (124 goodwares, 270 ransomwares)
+familias_42_0: 61 s
+familias_42_1: 51 s
+familias_42_2: 64 s
+familias_42_3: 78 s
+familias_42_4: 88 s
+familias_43_0: 93 s
+familias_43_1: 71 s
+familias_43_2: 67 s
+familias_43_3: 79 s
+familias_43_4: 83 s
+familias_44_0: 76 s
+familias_44_1: 59 s
+familias_44_2: 58 s
+familias_44_3: 74 s
+familias_44_4: 58 s
+familias_45_0: 69 s
+familias_45_1: 84 s
+familias_45_2: 71 s
+familias_45_3: 72 s
+familias_45_4: 58 s
+familias_46_0: 68 s
+familias_46_1: 58 s
+familias_46_2: 60 s
+familias_46_3: 71 s
+familias_46_4: 82 s
+42: 114 s
+43: 109 s
+44: 105 s
+45: 110 s
+46: 109 s
+47: 103 s
+48: 109 s
+49: 116 s
+50: 110 s
+51: 110 s
+52: 122 s
+53: 117 s
+54: 113 s
+55: 119 s
+56: 114 s
+57: 115 s
+58: 113 s
+59: 115 s
+60: 121 s
+61: 120 s
+
+Acurácia balanceada média:
+ teste            mesma_coleta  familias   2024  rands  outras_fontes
+model                                                               
+HGB_ALINHADO            0.985     0.944  0.910  0.901          0.822
+HGB_BYTES               0.964     0.851  0.887  0.720          0.820
+KNN1_ALINHADO           0.969     0.890  0.919  0.718          0.855
+KNN1_BYTES              0.959     0.843  0.876  0.688          0.825
+KNN5_ALINHADO           0.963     0.898  0.890  0.718          0.846
+KNN5_BYTES              0.943     0.858  0.861  0.689          0.830
+LOGREG_ALINHADO         0.954     0.904  0.834  0.680          0.819
+LOGREG_BYTES            0.927     0.814  0.805  0.611          0.791
+MLP255_ALINHADO         0.960     0.901  0.848  0.723          0.831
+MLP255_BYTES            0.936     0.823  0.836  0.630          0.805
+MLP_ALINHADO            0.967     0.917  0.881  0.769          0.827
+MLP_BYTES               0.945     0.859  0.868  0.667          0.809
+MLP_CAMPOS              0.980     0.921  0.934  0.829          0.687
+
+Comparações:
+      conjunto               a            b  diferenca  ic95_low  ic95_high      p  p_holm
+         2024 LOGREG_ALINHADO LOGREG_BYTES     0.0282   -0.0389     0.0887 0.3950  0.9780
+         2024    HGB_ALINHADO    HGB_BYTES     0.0225   -0.0290     0.0626 0.3260  0.9780
+         2024   KNN1_ALINHADO   KNN1_BYTES     0.0424    0.0035     0.0843 0.0240  0.1200
+         2024   KNN5_ALINHADO   KNN5_BYTES     0.0292    0.0017     0.0627 0.0390  0.1560
+         2024    MLP_ALINHADO    MLP_BYTES     0.0129   -0.0307     0.0510 0.5150  0.9780
+         2024      MLP_CAMPOS    MLP_BYTES     0.0668    0.0226     0.1091 0.0040  0.0240
+         2024      MLP_CAMPOS MLP_ALINHADO     0.0538    0.0254     0.0857 0.0005  0.0035
+        rands LOGREG_ALINHADO LOGREG_BYTES     0.0695    0.0498     0.0886 0.0005  0.0035
+        rands    HGB_ALINHADO    HGB_BYTES     0.1804    0.1191     0.2332 0.0005  0.0035
+        rands   KNN1_ALINHADO   KNN1_BYTES     0.0306    0.0142     0.0496 0.0005  0.0035
+        rands   KNN5_ALINHADO   KNN5_BYTES     0.0290    0.0113     0.0570 0.0005  0.0035
+        rands    MLP_ALINHADO    MLP_BYTES     0.1025    0.0287     0.1652 0.0005  0.0035
+        rands      MLP_CAMPOS    MLP_BYTES     0.1622    0.0782     0.2184 0.0005  0.0035
+        rands      MLP_CAMPOS MLP_ALINHADO     0.0597    0.0165     0.0920 0.0080  0.0080
+outras_fontes LOGREG_ALINHADO LOGREG_BYTES     0.0280    0.0121     0.0436 0.0010  0.0040
+outras_fontes    HGB_ALINHADO    HGB_BYTES     0.0019   -0.0168     0.0195 0.7900  0.7900
+outras_fontes   KNN1_ALINHADO   KNN1_BYTES     0.0303    0.0198     0.0411 0.0005  0.0035
+outras_fontes   KNN5_ALINHADO   KNN5_BYTES     0.0154    0.0045     0.0269 0.0040  0.0120
+outras_fontes    MLP_ALINHADO    MLP_BYTES     0.0188    0.0002     0.0384 0.0490  0.0980
+outras_fontes      MLP_CAMPOS    MLP_BYTES    -0.1218   -0.1485    -0.0939 0.0005  0.0035
+outras_fontes      MLP_CAMPOS MLP_ALINHADO    -0.1406   -0.1629    -0.1176 0.0005  0.0035
+ mesma_coleta LOGREG_ALINHADO LOGREG_BYTES     0.0270    0.0135     0.0405 0.0005  0.0035
+ mesma_coleta    HGB_ALINHADO    HGB_BYTES     0.0211    0.0071     0.0350 0.0052  0.0260
+ mesma_coleta   KNN1_ALINHADO   KNN1_BYTES     0.0099   -0.0027     0.0224 0.1161  0.2103
+ mesma_coleta   KNN5_ALINHADO   KNN5_BYTES     0.0200    0.0065     0.0335 0.0058  0.0260
+ mesma_coleta    MLP_ALINHADO    MLP_BYTES     0.0218    0.0024     0.0412 0.0300  0.0899
+ mesma_coleta      MLP_CAMPOS    MLP_BYTES     0.0347    0.0134     0.0560 0.0029  0.0176
+ mesma_coleta      MLP_CAMPOS MLP_ALINHADO     0.0129   -0.0030     0.0287 0.1051  0.2103
+     familias LOGREG_ALINHADO LOGREG_BYTES     0.0904    0.0176     0.1632 0.0171  0.1198
+     familias    HGB_ALINHADO    HGB_BYTES     0.0930    0.0074     0.1785 0.0344  0.2065
+     familias   KNN1_ALINHADO   KNN1_BYTES     0.0469   -0.0250     0.1188 0.1911  0.5733
+     familias   KNN5_ALINHADO   KNN5_BYTES     0.0399   -0.0217     0.1015 0.1941  0.5733
+     familias    MLP_ALINHADO    MLP_BYTES     0.0582    0.0025     0.1140 0.0413  0.2066
+     familias      MLP_CAMPOS    MLP_BYTES     0.0620   -0.0104     0.1345 0.0899  0.3595
+     familias      MLP_CAMPOS MLP_ALINHADO     0.0038   -0.0379     0.0455 0.8533  0.8533
+
+Configurações escolhidas:
+ config            0   1   2   3
+modelo                         
+MLP255_ALINHADO   3  12  10  20
+MLP255_BYTES      6   9  15  15
+MLP_ALINHADO      9   7  11  18
+MLP_BYTES        12   8  13  12
+
+Saídas em experimento\results\analises\alinhamento_restantes

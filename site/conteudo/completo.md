@@ -51,9 +51,10 @@ Ao longo do trabalho foram feitas 50 análises. Aqui elas estão agrupadas pelas
    mesma coleta e a 0,944 em 2024. Trocar a representação rendeu mais que trocar o algoritmo (seção 5).
 4. **Boa parte dessa vantagem é de posição.** Nos bytes crus, o mesmo campo muda de lugar de um arquivo para outro. Alinhar os
    bytes pela assinatura PE fecha a maior parte da distância para os campos nas árvores, mas ajuda pouco as redes recorrentes
-   (seção 6).
+   (seção 6). Em análises posteriores ao TCC, o ganho grande se repetiu em todos os modelos que tratam cada byte como uma coluna,
+   inclusive o TabPFN e o TabICL, e foi pequeno em todas as outras redes (seção 9).
 5. **A desvantagem das redes vinha da entrada.** Uma rede simples (MLP) sobre os campos alcança o Random Forest na maior parte
-   dos testes (seção 7). Ler os campos em sequência, com uma RNN, não acrescenta nada: a ordem dos campos não importa (seção 9).
+   dos testes (seção 7). Com os mesmos bytes crus, a MLP fica no nível da GRU (seção 9). Ler os campos em sequência, com uma RNN, não acrescenta nada: a ordem dos campos não importa (seção 9).
 6. **A vantagem da CNN não vem da imagem.** A mesma CNN em uma dimensão rende o mesmo que em duas; o que a ajuda é a convolução,
    que tolera o deslocamento dos campos (seção 8).
 7. **O cabeçalho basta.** Características do arquivo inteiro (entropia, DLLs importadas, opcodes) não superam os campos do
@@ -71,12 +72,13 @@ Ao longo do trabalho foram feitas 50 análises. Aqui elas estão agrupadas pelas
 11. **Os modelos aprendem também a origem dos programas legítimos.** Quando a ferramenta que compilou os programas legítimos do
     teste também fica fora do treino, o Random Forest com campos cai de 0,962 para 0,641 e os modelos sobre bytes ficam perto do
     acaso. Com mais origens no treino (RanDS), a queda é menor, e variedade de origens vale mais que quantidade de arquivos
-    (seção 13).
+    (seção 13). As CNNs também caem (seção 13).
 
 **Parte IV. Quais são os limites?**
 
 12. **Dá para enganar os modelos editando o cabeçalho.** No pior ataque testado, a GRU passa de 94% para 17% de detecção. Apagar
     os campos editáveis anula esse ataque, mas um atacante que conhece a defesa leva o Random Forest com campos a 69% (seção 15).
+    Alinhar os bytes torna as árvores mais resistentes a esse ataque, mas não a GRU (seção 17).
 13. **Com poucos alarmes falsos, as redes perdem muito.** Exigindo 1% de alarme falso, a RNN detecta cerca de metade dos
     ransomwares, e o Random Forest com campos quase não perde. Com ransomware raro, nenhum modelo seria utilizável com o limiar
     padrão (seção 16).
@@ -132,6 +134,9 @@ os números"). Passe o mouse ou toque num ponto ou numa célula para ver o núme
 - **IC 95%:** a faixa de valores plausíveis para a diferença. Se inclui o zero, os dados não permitem dizer qual modelo é melhor.
 - **"Sem diferença significativa" não quer dizer "iguais".** Quer dizer só que não há evidência para apontar um vencedor.
 - Várias análises registraram a **previsão antes de rodar**; quando isso não aconteceu, o texto avisa.
+- **Análises posteriores ao TCC.** Três subseções, marcadas como posteriores, foram feitas em dezembro de 2026, depois de o texto
+  do TCC estar fechado e de conhecidos os demais resultados, para completar as combinações de modelo e entrada que faltavam. As
+  comparações e as previsões foram fixadas antes de rodar, mas elas não estão no TCC.
 
 ## 1. Dados e protocolo
 
@@ -422,6 +427,7 @@ que as redes recorrentes: (a) a **imagem**, que põe lado a lado bytes que estã
 **convolução**, que aplica o mesmo filtro em todas as posições e por isso tolera que um campo apareça um pouco antes ou depois.
 
 **Como foi testado.** A mesma CNN pequena em duas versões, com o mesmo número de parâmetros: 2D (imagem) e 1D (sequência).
+A 2D é a própria CNN pequena da figura anterior, treinada de novo nesta análise; por isso as médias diferem em até 0,2 ponto.
 Três testes, com 20 divisões:
 - **T1:** CNN 1D contra CNN 2D sobre os bytes crus. Se a imagem importa, a 2D deve ganhar.
 - **T2:** as duas com os bytes alinhados (seção 6). Se a convolução já compensa o deslocamento, alinhar deve ajudar a CNN menos
@@ -629,6 +635,51 @@ pontos de acurácia balanceada (média de 20 divisões; análise descritiva, fei
 
 **O que isso quer dizer.** Zerar os bytes descartados não muda nada (de −0,4 a 0,0 ponto), enquanto alinhar rende de 1,8 a 17
 pontos. O ganho do alinhamento vem de pôr cada campo no mesmo lugar, e não de jogar bytes fora.
+
+:::
+
+:::detalhe
+
+### O alinhamento ajuda os outros modelos?
+
+*Análise posterior ao TCC.*
+
+**O que se quer saber.** Até aqui, os bytes alinhados tinham sido dados só ao Random Forest, ao XGBoost, à RNN, à GRU e às duas
+CNNs pequenas. A explicação para o ganho grande das árvores era que elas tratam cada posição como uma coluna. Se for isso, o ganho
+deveria aparecer nos outros modelos que fazem o mesmo, e ser pequeno nas outras redes. A MLP também nunca tinha recebido bytes
+crus, e por isso a comparação entre a MLP com campos e a GRU com bytes mudava o modelo e a entrada ao mesmo tempo.
+
+**Como foi testado.** Os bytes alinhados em todos os modelos que faltavam, nos cinco testes de sempre, com a configuração de cada
+um sem ajuste. No RanDS, o TabPFN tem 5 divisões, como com os bytes crus. Média de 20 divisões (25 rodadas nas famílias nunca
+vistas), **bytes crus → alinhados**.
+
+**Modelos que tratam cada posição como uma coluna:**
+
+{{tabela:83}}
+
+**Redes:**
+
+{{tabela:84}}
+
+**A MLP com as três entradas, ao lado da GRU com bytes crus:**
+
+{{tabela:85}}
+
+**O que isso quer dizer.**
+- **Nos modelos que leem por coluna, alinhar ajuda sempre.** A média sobe em todos os modelos e testes. No RanDS, o ganho vai de
+  2,9 pontos (5 vizinhos) a 18,0 (HistGradientBoosting); o TabPFN e o TabICL ganham como as árvores, cerca de 13 pontos. Nas
+  análises novas, a significância aparece sobretudo no RanDS e na mesma coleta; com famílias nunca vistas, só no TabICL.
+- **Nas redes, ajuda pouco.** Nas redes testadas agora, o ganho no RanDS vai de 0,6 a 5,4 pontos; é significativo na CNN do grupo,
+  na BiGRU e nas médias da CNN com a RNN e com a LSTM. No MarauderMap + Goodware, é significativo na LSTM, na BiLSTM e na BiGRU. Em
+  algumas redes, a média cai um pouco em um teste, sem significância.
+- **Com os mesmos bytes crus, a MLP fica no nível da GRU** (0,945 e 0,946 na mesma coleta). Com os campos, chega a 0,980, acima
+  dela em quatro testes. A vantagem da MLP sobre a GRU vem da entrada, e não de ela ser outra rede.
+- **Novas maiores médias.** No RanDS, o HistGradientBoosting alinhado (0,901) passa o XGBoost alinhado (0,887). O TabPFN alinhado
+  fica com a segunda maior média em três testes. A maior média de cada teste continua sendo de uma configuração com campos ou com
+  bytes alinhados.
+
+**Em resumo:** o ganho grande do alinhamento é dos modelos que tratam cada byte como uma coluna, e não só das árvores. Nas redes,
+que já toleram em parte o deslocamento dos campos, ele é pequeno.
 
 :::
 
@@ -955,6 +1006,31 @@ e as colunas, quantas versões de *linker* eles cobrem (média de 20 divisões; 
 **Em resumo:** a dependência da origem diminui quando o treino conhece muitas origens. Para um detector estático, a diversidade das
 fontes de programas legítimos no treino pesa mais que o tamanho do treino.
 
+:::detalhe
+
+### As CNNs também dependem da origem?
+
+*Análise posterior ao TCC.*
+
+**O que se quer saber.** As duas análises anteriores testaram árvores e redes recorrentes, mas nenhuma CNN, embora a CNN do grupo
+seja a rede com a maior média sobre bytes.
+
+**Como foi testado.** As mesmas 25 rodadas e as mesmas partes das duas análises anteriores. No dataset original, a CNN do grupo e a
+CNN pequena; no RanDS, só a CNN pequena, porque a CNN do grupo levaria dias. Média de 25 rodadas, **controle → por origem**, ao
+lado dos modelos já testados:
+
+{{tabela:87}}
+
+**O que isso quer dizer.**
+- **No dataset original, as CNNs caem tanto quanto os outros modelos:** 36 pontos na CNN do grupo e 30 na pequena, com diferença
+  significativa também na AUC. Na CNN do grupo, a queda vem quase toda dos programas legítimos: ela passa a acusar 85% dos de
+  origem nova.
+- **No RanDS, a CNN pequena cai 4,1 pontos, sem significância,** menos que a GRU e a RNN.
+
+**Em resumo:** a dependência da origem não é de um tipo de modelo. Ela aparece também nas CNNs.
+
+:::
+
 ## 14. Outras análises da Parte III
 
 Análises de apoio às seções 10 a 13. Na versão em página, cada uma está recolhida; clique no título para abrir.
@@ -1277,8 +1353,37 @@ No teste na mesma coleta, três dos cinco modelos ficam até mais fáceis de eng
 {{tabela:80}}
 
 - **A fragilidade não é só das redes:** o XGBoost sobre bytes cai para perto da RNN.
-- **A GRU continua a mais frágil, e o Random Forest com campos, o mais resistente.** Com XGBoost, os mesmos campos protegem bem menos:
+- **A GRU continua a mais frágil, e o Random Forest com campos, o mais resistente entre esses modelos.** Com XGBoost, os mesmos campos protegem bem menos:
   a resistência vem da combinação Random Forest + campos.
+
+:::
+
+:::detalhe
+
+### Alinhar os bytes protege contra o ataque?
+
+*Análise posterior ao TCC.*
+
+**O que se quer saber.** Nenhum modelo com bytes alinhados e nenhuma MLP tinham sido atacados. Alinhar muda quais bytes o modelo
+usa, e isso pode deixá-lo mais ou menos exposto.
+
+**Como foi testado.** O mesmo ataque da seção 15, com os mesmos programas legítimos sorteados, contra o Random Forest, o XGBoost,
+a RNN e a GRU com bytes alinhados e a MLP com as três entradas. O ataque edita os bytes crus; o alinhamento vem depois, como faria
+um detector. Média de 20 divisões, ao lado dos modelos já atacados:
+
+{{tabela:86}}
+
+**O que isso quer dizer.**
+- **Nas árvores, alinhar protege.** Com 20 tentativas, o Random Forest passa de 63% para 81% de detecção e o XGBoost, de 57% para
+  86%, com diferença significativa. Copiar só o *stub* e o *Rich header*, a parte mais explorável, quase não afeta os modelos
+  alinhados (de 95% a 98%), exceto a GRU (80%).
+- **Nas redes recorrentes, quase não muda.** A GRU alinhada continua a mais frágil: 17%.
+- **A MLP com campos é a que mais resiste:** 90% no pior ataque, 37 pontos acima da MLP com bytes crus. Mas ela e o XGBoost com
+  campos são os únicos em que apagar os campos editáveis, em vez de copiá-los, também funciona como ataque (de 97% para 90%, e de
+  98% para 89%).
+- **Todos perdem** com 20 tentativas, de 8 a 78 pontos.
+
+**Cuidado:** foi repetido só o ataque da seção 15. A defesa e o atacante que a conhece não foram testados com estes modelos.
 
 :::
 

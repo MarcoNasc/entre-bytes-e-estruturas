@@ -4,7 +4,7 @@ subtitulo: Leem o arquivo em blocos e, a cada um, decidem o que guardar e o que 
 modelos: GRU, LSTM
 leitura: GRU, LSTM
 foco: GRU
-ataque: GRU
+ataque: GRU, GRU_ALINHADO
 ---
 
 ## leitura: Como a rede lê um arquivo
@@ -59,6 +59,7 @@ Cada item traz a pergunta, a resposta para esta rede e o caminho para os dados n
 
 ### 2. O que pesa mais: o modelo ou a representação?
 - GRU | Alinhar os bytes pelo cabeçalho PE ajuda? | Pouco. O ganho só é significativo no MarauderMap + Goodware: 2,8 pontos, ou 5,0 se a rede recebe só a parte do cabeçalho PE. | por-que-os-campos-ganham-a-posicao-dos-bytes
+- LSTM | E na LSTM, alinhar ajuda? | Pouco. Só é significativo no MarauderMap + Goodware, onde ela vai de 0,746 a 0,793. Análise posterior ao TCC. | o-alinhamento-ajuda-os-outros-modelos
 - GRU | E entregar os campos já lidos, um por passo? | Ajuda na mesma coleta (+2,8 pontos) e no RanDS (+10,3), mas atrapalha no MarauderMap + Goodware (−7,3). A ordem dos campos quase não importa. | a-ordem-dos-campos-importa-para-uma-rede-recorrente
 - GRU | Uma rede simples, com os campos, a supera? | Sim, em três dos quatro testes, por 3,3 a 11,2 pontos. No MarauderMap + Goodware, a GRU fica 7,9 pontos acima. | uma-rede-neural-sobre-os-campos-alcanca-o-random-forest
 - GRU, LSTM | A CNN do grupo vai melhor? | Em média, sim: 0,967 na mesma coleta, contra 0,946 da GRU e 0,933 da LSTM. | a-cnn-do-grupo-supera-as-redes-recorrentes-e-por-que
@@ -78,6 +79,7 @@ Cada item traz a pergunta, a resposta para esta rede e o caminho para os dados n
 
 ### 4. Quais são os limites?
 - GRU | Editar o cabeçalho engana a rede? | Sim. Com 20 tentativas por arquivo, a detecção cai de 94% para 17%. | um-atacante-consegue-escapar-editando-o-cabecalho
+- GRU | Alinhar os bytes protege do ataque? | Não. Com 20 tentativas, a GRU alinhada detecta 17%, como com bytes crus. Análise posterior ao TCC. | alinhar-os-bytes-protege-contra-o-ataque
 - GRU | Há defesa? | Contra esse ataque, sim. Treinada sem os campos editáveis, a GRU vai de 0,946 para 0,964 na mesma coleta. Contra um atacante que conhece a defesa, ela não foi testada. | ha-defesa
 - GRU | Treinar com mais dados protege do ataque? | Não. Em 3 divisões, ela detecta 27% dos atacados antes e 27% depois. | mais-dados-no-treino-protegem-contra-o-ataque
 - GRU | Serviria num antivírus, com pouco alarme falso? | Com a meta de 1% de alarme falso, a detecção cai de 94% para 76%. | quanto-se-detecta-com-poucos-falsos-positivos

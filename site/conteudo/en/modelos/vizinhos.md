@@ -31,6 +31,7 @@ Each item gives the question, the answer for this algorithm and the way to the d
 - KNN_5 | And outside the collection? | On MarauderMap + Goodware, it beats the Random Forest on bytes by 1.7 points and the GRU by 6.4. On the others, it cannot be told apart from them. | outros-algoritmos-sobre-os-bytes-boosting-e-vizinhos
 - KNN_1, KNN_5 | Does receiving the fields help? | On the same collection, on 2024 and on RanDS, yes. On MarauderMap + Goodware, no: with 1 neighbor, the mean drops from 0.825 to 0.786, and with 5, from 0.830 to 0.762. | outros-algoritmos-sobre-os-campos
 - KNN_1, KNN_5 | With the fields, do they match the Random Forest? | On the same collection, they come close. On RanDS, they lose by 5.2 and 7.9 points, and on MarauderMap + Goodware, by 8.0 and 10.3. | outros-algoritmos-sobre-os-campos
+- KNN_1, KNN_5 | Does aligning the bytes at the PE header help? | Yes, in all tests, but less than in the trees: on RanDS, from 0.688 to 0.718 with 1 neighbor and from 0.689 to 0.718 with 5. Analysis done after the thesis. | o-alinhamento-ajuda-os-outros-modelos
 
 ### 3. Does the result hold outside the collection?
 - KNN_1, KNN_5 | With bytes, do they recognize families they have never seen? | In part: 0.843 with 1 neighbor and 0.858 with 5, without a significant difference from the Random Forest and the GRU. | outros-algoritmos-sobre-os-bytes-boosting-e-vizinhos

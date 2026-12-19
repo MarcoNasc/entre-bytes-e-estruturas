@@ -29,6 +29,7 @@ Each item gives the question, the answer for this model and the way to the data 
 ### 2. What matters more: the model or the representation?
 - LOGREG | Does receiving the fields help? | On the same collection, on 2024 and on RanDS, yes: on RanDS, it goes from 0.611 to 0.772. On MarauderMap + Goodware, it drops from 0.791 to 0.625. | outros-algoritmos-sobre-os-campos
 - LOGREG | With the fields, does it match the Random Forest? | No. It loses by 6.0 points on RanDS and by 24.1 on MarauderMap + Goodware. | outros-algoritmos-sobre-os-campos
+- LOGREG | Does aligning the bytes at the PE header help? | Yes, in all tests: it goes from 0.927 to 0.954 on the same collection and from 0.611 to 0.680 on RanDS. Analysis done after the thesis. | o-alinhamento-ajuda-os-outros-modelos
 
 ### 3. Does the result hold outside the collection?
 - LOGREG | Does it recognize families it has never seen? | In part. With fields, it scores 0.882, versus 0.960 for the Random Forest, without a significant difference. | as-conclusoes-valem-com-familias-nunca-vistas

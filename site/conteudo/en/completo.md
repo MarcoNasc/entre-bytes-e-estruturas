@@ -51,9 +51,10 @@ Over the course of the work, 50 analyses were carried out. Here they are grouped
    test and 0.944 on 2024. Changing the representation paid off more than changing the algorithm (section 5).
 4. **A good part of that advantage is position.** In the raw bytes, the same field moves from one file to another. Aligning
    the bytes at the PE signature closes most of the gap to the fields for the trees but helps the recurrent networks little
-   (section 6).
+   (section 6). In analyses done after the thesis, the large gain repeated in every model that treats each byte as a column,
+   including TabPFN and TabICL, and was small in all the other networks (section 9).
 5. **The networks' disadvantage came from the input.** A simple network (MLP) on the fields matches the Random Forest in most
-   of the tests (section 7). Reading the fields as a sequence, with an RNN, adds nothing: the order of the fields does not
+   of the tests (section 7). With the same raw bytes, the MLP is at the level of the GRU (section 9). Reading the fields as a sequence, with an RNN, adds nothing: the order of the fields does not
    matter (section 9).
 6. **The CNN's advantage does not come from the image.** The same CNN in one dimension performs the same as in two; what helps
    it is the convolution, which tolerates the shifting of the fields (section 8).
@@ -72,13 +73,13 @@ Over the course of the work, 50 analyses were carried out. Here they are grouped
 11. **The models also learn the origin of the legitimate programs.** When the tool that compiled the legitimate programs in
     the test is left out of training too, the Random Forest on fields drops from 0.962 to 0.641 and the models on bytes end up
     close to chance. With more origins in training (RanDS), the drop is smaller, and variety of origins is worth more than
-    number of files (section 13).
+    number of files (section 13). The CNNs drop too (section 13).
 
 **Part IV. What are the limits?**
 
 12. **The models can be fooled by editing the header.** In the worst attack tested, the GRU goes from 94% to 17% detection.
     Blanking the editable fields cancels this attack, but an attacker who knows the defense takes the Random Forest on fields
-    to 69% (section 15).
+    to 69% (section 15). Aligning the bytes makes the trees more resistant to this attack, but not the GRU (section 17).
 13. **With few false alarms allowed, the networks lose a lot.** With the requirement of a 1% false alarm rate, the RNN detects
     about half of the ransomware, and the Random Forest on fields loses almost nothing. With ransomware being rare, no model
     would be usable at the default threshold (section 16).
@@ -138,6 +139,9 @@ numbers"). Hover over or tap a point or a cell to see the exact number. There ar
   model is better.
 - **"No significant difference" does not mean "equal".** It only means that there is no evidence to point to a winner.
 - Several analyses recorded the **prediction before running**; when that did not happen, the text says so.
+- **Analyses done after the thesis.** Three subsections, marked as later, were done in December 2026, after the thesis text was
+  closed and the other results were known, to complete the model and input combinations that were missing. The comparisons and
+  predictions were fixed before running, but they are not in the thesis.
 
 ## 1. Data and protocol
 
@@ -433,6 +437,7 @@ better than the recurrent networks: (a) the **image**, which puts side by side b
 **convolution**, which applies the same filter at every position and so tolerates a field appearing a little earlier or later.
 
 **How it was tested.** The same small CNN in two versions, with the same number of parameters: 2D (image) and 1D (sequence).
+The 2D is the small CNN of the previous figure itself, trained again in this analysis; that is why the means differ by up to 0.2 points.
 Three tests, with 20 splits:
 - **T1:** 1D CNN against 2D CNN on the raw bytes. If the image matters, the 2D should win.
 - **T2:** both with the aligned bytes (section 6). If the convolution already makes up for the shifting, aligning should help the CNN
@@ -645,6 +650,50 @@ points of balanced accuracy (mean of 20 splits; a descriptive analysis, made aft
 
 **What this means.** Zeroing the discarded bytes changes nothing (from −0.4 to 0.0 points), while aligning gains 1.8 to 17 points. The
 gain from alignment comes from putting each field in the same place, not from throwing bytes away.
+
+:::
+
+:::detalhe
+
+### Does alignment help the other models?
+
+*Analysis done after the thesis.*
+
+**What we want to know.** Until here, the aligned bytes had only been given to the Random Forest, XGBoost, the RNN, the GRU and the
+two small CNNs. The explanation for the large gain in the trees was that they treat each position as a column. If so, the gain should
+show up in the other models that do the same, and be small in the other networks. The MLP had never received raw bytes either, so
+the comparison between the MLP on fields and the GRU on bytes changed the model and the input at the same time.
+
+**How it was tested.** The aligned bytes in every model that was missing them, on the usual five tests, with each model's
+configuration untuned. On RanDS, TabPFN has 5 splits, as with the raw bytes. Mean of 20 splits (25 runs for unseen families),
+**raw bytes → aligned**.
+
+**Models that treat each position as a column:**
+
+{{tabela:83}}
+
+**Networks:**
+
+{{tabela:84}}
+
+**The MLP with the three inputs, next to the GRU on raw bytes:**
+
+{{tabela:85}}
+
+**What this means.**
+- **In the models that read by column, aligning always helps.** The mean goes up in every model and test. On RanDS, the gain goes
+  from 2.9 points (5 neighbors) to 18.0 (HistGradientBoosting); TabPFN and TabICL gain like the trees, about 13 points. In the new
+  analyses, significance shows up mostly on RanDS and in the same collection; with unseen families, only for TabICL.
+- **In the networks, it helps little.** In the networks tested now, the gain on RanDS goes from 0.6 to 5.4 points; it is significant for
+  the group's CNN, the BiGRU and the means of the CNN with the RNN and with the LSTM. On MarauderMap + Goodware, it is significant for
+  the LSTM, the BiLSTM and the BiGRU. In some networks, the mean drops slightly on one test, without significance.
+- **With the same raw bytes, the MLP is at the level of the GRU** (0.945 and 0.946 in the same collection). With the fields, it reaches
+  0.980, above the GRU on four tests. The MLP's advantage over the GRU comes from the input, not from it being a different network.
+- **New highest means.** On RanDS, the aligned HistGradientBoosting (0.901) passes the aligned XGBoost (0.887). The aligned TabPFN has
+  the second highest mean on three tests. The highest mean on each test still belongs to a configuration with fields or aligned bytes.
+
+**In short:** the large gain from alignment belongs to the models that treat each byte as a column, not only to the trees. In the
+networks, which already partly tolerate the shifting of the fields, it is small.
 
 :::
 
@@ -973,6 +1022,31 @@ many *linker* versions they cover (mean of 20 splits; empty cells were not run):
 **In short:** the dependence on the origin shrinks when training covers many origins. For a static detector, the diversity of the sources of
 legitimate programs in training matters more than the size of the training set.
 
+:::detalhe
+
+### Do the CNNs depend on the origin too?
+
+*Analysis done after the thesis.*
+
+**What we want to know.** The two previous analyses tested trees and recurrent networks, but no CNN, even though the group's CNN is
+the network with the highest mean on bytes.
+
+**How it was tested.** The same 25 runs and the same folds as the two previous analyses. In the original dataset, the group's CNN and
+the small CNN; on RanDS, only the small CNN, because the group's CNN would take days. Mean of 25 runs, **control → by origin**, next
+to the models already tested:
+
+{{tabela:87}}
+
+**What this means.**
+- **In the original dataset, the CNNs drop as much as the other models:** 36 points for the group's CNN and 30 for the small one, with
+  a significant difference in AUC too. For the group's CNN, the drop comes almost entirely from the legitimate programs: it flags 85% of
+  those from a new origin.
+- **On RanDS, the small CNN drops 4.1 points, without significance,** less than the GRU and the RNN.
+
+**In short:** the dependence on the origin does not belong to one kind of model. It shows up in the CNNs too.
+
+:::
+
 ## 14. Other analyses for Part III
 
 Supporting analyses for sections 10 to 13. Each one is collapsed; click the title to open it.
@@ -1285,8 +1359,37 @@ In the same-collection test, three of the five models even become easier to fool
 {{tabela:80}}
 
 - **The weakness is not only in the networks:** XGBoost on bytes falls close to the RNN.
-- **The GRU is still the most fragile and the Random Forest on fields the most resistant.** With XGBoost, the same fields protect much less: the resistance
+- **The GRU is still the most fragile and the Random Forest on fields the most resistant among these models.** With XGBoost, the same fields protect much less: the resistance
   comes from the Random Forest + fields combination.
+
+:::
+
+:::detalhe
+
+### Does aligning the bytes protect against the attack?
+
+*Analysis done after the thesis.*
+
+**What we want to know.** No model on aligned bytes and no MLP had been attacked. Aligning changes which bytes the model uses, and that
+can leave it more or less exposed.
+
+**How it was tested.** The same attack as in section 15, with the same random draw of legitimate programs, against the Random Forest,
+XGBoost, the RNN and the GRU on aligned bytes and the MLP with the three inputs. The attack edits the raw bytes; alignment comes
+afterwards, as a detector would do it. Mean of 20 splits, next to the models already attacked:
+
+{{tabela:86}}
+
+**What this means.**
+- **In the trees, aligning protects.** With 20 attempts, the Random Forest goes from 63% to 81% detection and XGBoost from 57% to 86%,
+  with a significant difference. Copying only the DOS *stub* and the *Rich header*, the most exploitable part, barely affects the aligned
+  models (95% to 98%), except the GRU (80%).
+- **In the recurrent networks, it hardly changes.** The aligned GRU is still the most fragile: 17%.
+- **The MLP on fields is the most resistant:** 90% in the worst attack, 37 points above the MLP on raw bytes. But it and XGBoost on fields
+  are the only ones for which blanking the editable fields, instead of copying them, also works as an attack (from 97% to 90%, and
+  from 98% to 89%).
+- **All of them lose** with 20 attempts, from 8 to 78 points.
+
+**Caution:** only the attack of section 15 was repeated. The defense and the attacker who knows it were not tested with these models.
 
 :::
 

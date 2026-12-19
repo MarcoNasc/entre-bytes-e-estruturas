@@ -21,5 +21,5 @@ the model receives.
 test gets harder, the positions spread out, and the colors tell more than the names: go to RanDS and see which inputs come out on top.
 
 **Caveats.** The list is ordered by mean, and small differences between neighbors are not significant. The tests on the scale go from the
-highest to the lowest mean over the 42 combinations. The intervals and the statistical tests are in the
+highest to the lowest mean over the combinations of model and input. The intervals and the statistical tests are in the
 [full version](../../completo.html#os-modelos-generalizam).

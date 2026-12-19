@@ -34,5 +34,9 @@ Each item gives the question, the answer for this model and the way to the data 
 - IRNN | Does starting by copying the memory help? | No. It has the lowest mean among the seven networks: 0.895 on the same collection. | outras-arquiteturas-bilstm-bigru-irnn-e-transformer
 - TRANSFORMER, IRNN | And with tuned parameters? | The means rise, but neither significantly beats the network it was compared with. | outras-arquiteturas-bilstm-bigru-irnn-e-transformer
 
+### 2. What matters more: the model or the representation?
+- BILSTM, BIGRU | Does aligning the bytes at the PE header help? | Little. It is significant only on MarauderMap + Goodware: the BiLSTM goes from 0.715 to 0.773 and the BiGRU, from 0.706 to 0.745. Analysis done after the thesis. | o-alinhamento-ajuda-os-outros-modelos
+- TRANSFORMER, IRNN | And in the Transformer and the IRNN? | No difference is significant. On MarauderMap + Goodware, the Transformer drops from 0.728 to 0.691. Analysis done after the thesis. | o-alinhamento-ajuda-os-outros-modelos
+
 ### 3. Does the result hold outside the collection?
 - TRANSFORMER, BILSTM, BIGRU, IRNN | Do they recognize families they have never seen? | In part. The Transformer and the BiGRU drop to 0.830, the BiLSTM to 0.826 and the IRNN to 0.775. The GRU scores 0.864. | outras-arquiteturas-bilstm-bigru-irnn-e-transformer

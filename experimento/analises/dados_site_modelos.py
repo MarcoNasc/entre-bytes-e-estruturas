@@ -55,8 +55,9 @@ PREDICTIONS = [
     ("alinhamento_pe", "{}.npz", "A39", {"RF_ALINHADO": ("RANDOM_FOREST", "alinhados"),
                                          "XGB_ALINHADO": ("XGBOOST", "alinhados")}),
     ("recorrentes_alinhadas", "{}.npz", "A43", {"RNN_ALINHADO": ("RNN", "alinhados"), "GRU_ALINHADO": ("GRU", "alinhados")}),
-    ("cnn_formato", "{}.npz", "A46", {"CNN1D_BYTES": ("CNN_1D", "bytes"), "CNN2D_BYTES": ("CNN_2D", "bytes"),
-                                      "CNN1D_ALINHADO": ("CNN_1D", "alinhados"), "CNN2D_ALINHADO": ("CNN_2D", "alinhados")}),
+    # A CNN 2D da A46 é a CNN pequena da A16, treinada de novo: com bytes crus vale a A16/A21, como na monografia.
+    ("cnn_formato", "{}.npz", "A46", {"CNN1D_BYTES": ("CNN_1D", "bytes"), "CNN1D_ALINHADO": ("CNN_1D", "alinhados"),
+                                      "CNN2D_ALINHADO": ("CNN_PEQUENA", "alinhados")}),
     ("recorrentes_campos", "{}.npz", "A44", {"RNN_CAMPOS": ("RNN", "sequencia"), "GRU_CAMPOS": ("GRU", "sequencia")}),
     ("mlp_campos", "{}.npz", "A40", {"MLP_CAMPOS": ("MLP", "campos")}),
     ("algoritmos_campos", "classicos_{}.npz", "A35", {
@@ -68,14 +69,24 @@ PREDICTIONS = [
 # Nomes usados em familias_restantes (A47) para as mesmas combinações
 FAMILY_NAMES = {"RF_ALINHADO": ("RANDOM_FOREST", "alinhados"), "XGB_ALINHADO": ("XGBOOST", "alinhados"),
                 "RNN_ALINHADO": ("RNN", "alinhados"), "GRU_ALINHADO": ("GRU", "alinhados"),
-                "CNN1D_BYTES": ("CNN_1D", "bytes"), "CNN2D_BYTES": ("CNN_2D", "bytes"),
-                "CNN1D_ALINHADO": ("CNN_1D", "alinhados"), "CNN2D_ALINHADO": ("CNN_2D", "alinhados"),
+                "CNN1D_BYTES": ("CNN_1D", "bytes"), "CNN1D_ALINHADO": ("CNN_1D", "alinhados"),
+                "CNN2D_ALINHADO": ("CNN_PEQUENA", "alinhados"),
                 "RNN_SEQ_CAMPOS": ("RNN", "sequencia"), "GRU_SEQ_CAMPOS": ("GRU", "sequencia"),
                 "MLP_CAMPOS": ("MLP", "campos"), "CAMPOS": ("RANDOM_FOREST", "campos"), "XGB_CAMPOS": ("XGBOOST", "campos"),
                 "HGB_CAMPOS": ("HIST_GB", "campos"), "LOGREG_CAMPOS": ("LOGREG", "campos"), "KNN1_CAMPOS": ("KNN_1", "campos"),
                 "KNN5_CAMPOS": ("KNN_5", "campos"), "TABPFN_CAMPOS": ("TABPFN", "campos"), "TABICL_CAMPOS": ("TABICL", "campos"),
                 "XGBOOST": ("XGBOOST", "bytes"), "HIST_GB": ("HIST_GB", "bytes"), "KNN_1": ("KNN_1", "bytes"),
                 "KNN_5": ("KNN_5", "bytes"), "TABPFN": ("TABPFN", "bytes"), "TABICL": ("TABICL", "bytes")}
+
+# Análises feitas para o site (A51 a A53), que já gravam as métricas por rodada dos cinco testes: pasta -> {nome: (modelo, entrada)}
+SITE_ONLY = {
+    "alinhamento_restantes": ("A51", {"LOGREG_ALINHADO": ("LOGREG", "alinhados"), "HGB_ALINHADO": ("HIST_GB", "alinhados"),
+                                      "KNN1_ALINHADO": ("KNN_1", "alinhados"), "KNN5_ALINHADO": ("KNN_5", "alinhados"),
+                                      "MLP_ALINHADO": ("MLP", "alinhados"), "MLP_BYTES": ("MLP", "bytes")}),
+    "alinhamento_redes": ("A52", {f"{m}_ALINHADO": (m, "alinhados") for m in [
+        "LSTM", "BILSTM", "BIGRU", "IRNN", "TRANSFORMER", "XCEPTION", *HYBRIDS]}),
+    "alinhamento_fundacao": ("A53", {"TABPFN_ALINHADO": ("TABPFN", "alinhados"), "TABICL_ALINHADO": ("TABICL", "alinhados")}),
+}
 
 
 def frame(table, round_column, model, test, analysis, input_name="bytes"):
@@ -138,6 +149,16 @@ def from_predictions(features, labels):
                     values[test] = balanced_accuracy(info.label.to_numpy()[i], external[i])
                 rows += [dict(zip(COLUMNS, (model, input_name, t, str(seed), v, analysis))) for t, v in values.items()]
     return [pd.DataFrame(rows)]
+
+
+def from_site_only():
+    parts = []
+    for folder, (analysis, models) in SITE_ONLY.items():
+        table = pd.read_csv(RESULTS / folder / "metricas_por_rodada.csv", dtype={"rodada": str})
+        for name, (model, input_name) in models.items():
+            for test in TESTS:
+                parts.append(frame(table[(table.model == name) & (table.teste == test)], "rodada", model, test, analysis, input_name))
+    return parts
 
 
 def check(table):
@@ -295,7 +316,7 @@ def save_json(name, content):
 def main():
     OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
     features, labels, _ = load_csv_dataset(DATA_PATH, deduplicate=True)
-    table = pd.concat(from_metrics() + from_predictions(features, labels), ignore_index=True)[COLUMNS]
+    table = pd.concat(from_metrics() + from_predictions(features, labels) + from_site_only(), ignore_index=True)[COLUMNS]
     check(table)
     table["acuracia_balanceada"] = table.acuracia_balanceada.round(6)
     table.to_csv(OUTPUT_DIR / "rodadas.csv", index=False)

@@ -29,6 +29,7 @@ Cada item traz a pergunta, a resposta para este modelo e o caminho para os dados
 ### 2. O que pesa mais: o modelo ou a representação?
 - LOGREG | Receber os campos ajuda? | Na mesma coleta, em 2024 e no RanDS, sim: no RanDS, vai de 0,611 a 0,772. No MarauderMap + Goodware, cai de 0,791 para 0,625. | outros-algoritmos-sobre-os-campos
 - LOGREG | Com os campos, ela alcança o Random Forest? | Não. Perde por 6,0 pontos no RanDS e por 24,1 no MarauderMap + Goodware. | outros-algoritmos-sobre-os-campos
+- LOGREG | Alinhar os bytes pelo cabeçalho PE ajuda? | Sim, em todos os testes: vai de 0,927 a 0,954 na mesma coleta e de 0,611 a 0,680 no RanDS. Análise posterior ao TCC. | o-alinhamento-ajuda-os-outros-modelos
 
 ### 3. O resultado vale fora da coleta?
 - LOGREG | Ela reconhece famílias que nunca viu? | Em parte. Com campos, tem 0,882, contra 0,960 do Random Forest, sem diferença significativa. | as-conclusoes-valem-com-familias-nunca-vistas

@@ -424,9 +424,10 @@
         p.classList.toggle("fora", v === undefined);
         if (v === undefined) return;
         var y = centro + (media ? 0 : ((i * 7) % 5 - 2) * 2.6);   // espalha de leve os pontos que cairiam juntos
-        p.style.setProperty("--x", ((v - MIN) / (1 - MIN)).toFixed(4));
+        var x = Math.max(v, MIN);   // uma rodada abaixo de 0,5 fica na borda; a dica mostra o valor real
+        p.style.setProperty("--x", ((x - MIN) / (1 - MIN)).toFixed(4));
         p.style.top = y + "px";
-        linha.vistos.push({ v: v, y: y, texto: nome(chave) + ": " + num(v, 3) +
+        linha.vistos.push({ v: x, y: y, texto: nome(chave) + ": " + num(v, 3) +
                             (media ? T(", média de {0} rodadas", r.v.length) : T(" em uma rodada")) });
       });
       return r;

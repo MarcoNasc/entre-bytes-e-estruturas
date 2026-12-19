@@ -21,5 +21,5 @@ cor mostra o que o modelo recebe.
 aperta, as posições se espalham, e as cores contam mais que os nomes: vá até o RanDS e veja quais entradas ficam em cima.
 
 **Cuidados.** A lista está em ordem de média, e diferenças pequenas entre vizinhos não são significativas. A ordem dos testes na régua
-vai da maior para a menor média das 42 combinações. Os intervalos e os testes estatísticos estão na
+vai da maior para a menor média das combinações de modelo e entrada. Os intervalos e os testes estatísticos estão na
 [versão completa](../completo.html#os-modelos-generalizam).

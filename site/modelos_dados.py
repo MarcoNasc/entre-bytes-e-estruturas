@@ -17,8 +17,8 @@ TESTES = [("mesma_coleta", "Mesma coleta"), ("familias", "Famílias nunca vistas
           ("rands", "RanDS"), ("outras_fontes", "MarauderMap + Goodware")]
 ENTRADAS = {"bytes": "Bytes crus", "alinhados": "Bytes alinhados", "campos": "41 campos", "sequencia": "Campos em sequência"}
 NOMES = {"RNN": "RNN", "LSTM": "LSTM", "GRU": "GRU", "BILSTM": "BiLSTM", "BIGRU": "BiGRU", "IRNN": "IRNN",
-         "TRANSFORMER": "Transformer", "XCEPTION": "CNN do grupo", "CNN_PEQUENA": "CNN pequena", "CNN_1D": "CNN 1D",
-         "CNN_2D": "CNN 2D", "CONV_RNN": "Convoluções + RNN", "CONV_LSTM": "Convoluções + LSTM",
+         "TRANSFORMER": "Transformer", "XCEPTION": "CNN do grupo", "CNN_PEQUENA": "CNN pequena", "CNN_1D": "CNN pequena 1D",
+         "CONV_RNN": "Convoluções + RNN", "CONV_LSTM": "Convoluções + LSTM",
          "CONV_GRU": "Convoluções + GRU", "CNN+RNN": "Média CNN e RNN", "CNN+LSTM": "Média CNN e LSTM",
          "CNN+GRU": "Média CNN e GRU", "RANDOM_FOREST": "Random Forest", "XGBOOST": "XGBoost",
          "HIST_GB": "HistGradientBoosting", "KNN_1": "1 vizinho", "KNN_5": "5 vizinhos", "LOGREG": "Regressão logística",
@@ -43,8 +43,8 @@ CONFERIR = [
     (14, _CNN, {"CNN do grupo (Xception)": ("XCEPTION", "bytes"), "CNN pequena": ("CNN_PEQUENA", "bytes"),
                 "GRU": ("GRU", "bytes"), "LSTM": ("LSTM", "bytes"), "RNN": ("RNN", "bytes"),
                 "Random Forest (bytes)": ("RANDOM_FOREST", "bytes")}),
-    (15, _QUATRO, {"CNN 2D, bytes crus": ("CNN_2D", "bytes"), "CNN 1D, bytes crus": ("CNN_1D", "bytes"),
-                   "CNN 2D, alinhado": ("CNN_2D", "alinhados"), "CNN 1D, alinhado": ("CNN_1D", "alinhados")}),
+    (15, _QUATRO, {"CNN 1D, bytes crus": ("CNN_1D", "bytes"), "CNN 1D, alinhado": ("CNN_1D", "alinhados"),
+                   "CNN 2D, alinhado": ("CNN_PEQUENA", "alinhados")}),
     (28, _QUATRO, {"RNN, campos na ordem do cabeçalho": ("RNN", "sequencia"),
                    "GRU, campos na ordem do cabeçalho": ("GRU", "sequencia")}),
     (66, {"Acurácia balanceada": "familias"},

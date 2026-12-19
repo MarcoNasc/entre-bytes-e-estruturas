@@ -34,5 +34,9 @@ Cada item traz a pergunta, a resposta para este modelo e o caminho para os dados
 - IRNN | Começar copiando a memória ajuda? | Não. Ela tem a menor média entre as sete redes: 0,895 na mesma coleta. | outras-arquiteturas-bilstm-bigru-irnn-e-transformer
 - TRANSFORMER, IRNN | E com os parâmetros ajustados? | As médias sobem, mas nenhuma supera de forma significativa a rede com que foi comparada. | outras-arquiteturas-bilstm-bigru-irnn-e-transformer
 
+### 2. O que pesa mais: o modelo ou a representação?
+- BILSTM, BIGRU | Alinhar os bytes pelo cabeçalho PE ajuda? | Pouco. Só é significativo no MarauderMap + Goodware: a BiLSTM vai de 0,715 a 0,773 e a BiGRU, de 0,706 a 0,745. Análise posterior ao TCC. | o-alinhamento-ajuda-os-outros-modelos
+- TRANSFORMER, IRNN | E no Transformer e na IRNN? | Nenhuma diferença é significativa. No MarauderMap + Goodware, o Transformer cai de 0,728 para 0,691. Análise posterior ao TCC. | o-alinhamento-ajuda-os-outros-modelos
+
 ### 3. O resultado vale fora da coleta?
 - TRANSFORMER, BILSTM, BIGRU, IRNN | Reconhecem famílias que nunca viram? | Em parte. O Transformer e a BiGRU caem para 0,830, a BiLSTM, para 0,826, e a IRNN, para 0,775. A GRU fica em 0,864. | outras-arquiteturas-bilstm-bigru-irnn-e-transformer

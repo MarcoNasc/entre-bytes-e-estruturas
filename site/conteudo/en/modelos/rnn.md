@@ -4,7 +4,7 @@ subtitulo: Reads the file in blocks, in order, with a short memory of what it ha
 modelos: RNN
 leitura: RNN
 foco: RNN
-ataque: RNN
+ataque: RNN, RNN_ALINHADO
 ---
 
 ## leitura: How the network reads a file
@@ -79,6 +79,7 @@ Each item gives the question, the answer for this network and the way to the dat
 
 ### 4. What are the limits?
 - RNN | Does editing the header fool the network? | Yes. With 20 attempts per file, detection falls from 94% to 53%. | um-atacante-consegue-escapar-editando-o-cabecalho
+- RNN | Does aligning the bytes protect against the attack? | A little. With 20 attempts, detection goes from 53% to 62%, without a significant difference. Analysis done after the thesis. | alinhar-os-bytes-protege-contra-o-ataque
 - RNN | Is there a defense? | Against this attack, yes. Trained without the editable fields, it goes from 0.940 to 0.950 on the same collection. Against an attacker who knows the defense, it was not tested. | ha-defesa
 - RNN | Does training on more data protect against the attack? | No. Over 3 splits, detection of the attacked samples falls from 68% to 43%. | mais-dados-no-treino-protegem-contra-o-ataque
 - RNN | Would it do for an antivirus, with few false alarms? | No. With a target of 1% false alarms, detection falls from 94% to 51%. | quanto-se-detecta-com-poucos-falsos-positivos

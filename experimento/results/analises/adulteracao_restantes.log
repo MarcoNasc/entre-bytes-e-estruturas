@@ -1,0 +1,126 @@
+Conjunto novo: 518 linhas, cópias removidas {'do_original': 1, 'internas': 123}, ficam 394 (124 goodwares, 270 ransomwares)
+seed 42: 193 s
+seed 43: 208 s
+seed 44: 186 s
+seed 45: 199 s
+seed 46: 223 s
+seed 47: 191 s
+seed 48: 194 s
+seed 49: 222 s
+seed 50: 208 s
+seed 51: 206 s
+seed 52: 207 s
+seed 53: 203 s
+seed 54: 171 s
+--- retomada Fri Dec 18 02:45:24 ESAST 2026
+Conjunto novo: 518 linhas, cópias removidas {'do_original': 1, 'internas': 123}, ficam 394 (124 goodwares, 270 ransomwares)
+seed 55: 159 s
+seed 56: 205 s
+seed 57: 178 s
+seed 58: 154 s
+seed 59: 169 s
+seed 60: 140 s
+seed 61: 221 s
+
+Conferência com as previsões salvas:
+               max_gap  ba_salva  ba_nova
+model                                   
+GRU_ALINHADO   0.8343    0.9554   0.9535
+MLP_ALINHADO   0.0000    0.9668   0.9668
+MLP_BYTES      0.0000    0.9450   0.9450
+MLP_CAMPOS     0.0000    0.9797   0.9797
+RF_ALINHADO    0.0000    0.9755   0.9755
+RNN_ALINHADO   0.9966    0.9646   0.9642
+XGB_ALINHADO   0.0000    0.9813   0.9813
+
+Ransomwares detectados:
+ attack                 copiar  melhor_de_20  nenhum  zerar
+set     model                                             
+externo CAMPOS          0.933         0.790   0.995  0.996
+        GRU             0.580         0.181   0.843  0.939
+        GRU_ALINHADO    0.609         0.177   0.890  0.956
+        HIST_GB         0.835         0.656   0.936  0.971
+        MLP_ALINHADO    0.872         0.731   0.931  0.983
+        MLP_BYTES       0.716         0.537   0.900  0.971
+        MLP_CAMPOS      0.914         0.820   0.941  0.864
+        RANDOM_FOREST   0.703         0.498   0.901  0.999
+        RF_ALINHADO     0.909         0.810   0.955  1.000
+        RNN             0.756         0.499   0.842  0.987
+        RNN_ALINHADO    0.782         0.517   0.911  0.992
+        XGBOOST         0.768         0.541   0.934  0.978
+        XGB_ALINHADO    0.861         0.790   0.902  0.921
+        XGB_CAMPOS      0.866         0.683   0.955  0.927
+interno CAMPOS          0.955         0.826   0.987  0.986
+        GRU             0.610         0.167   0.939  0.967
+        GRU_ALINHADO    0.621         0.172   0.949  0.977
+        HIST_GB         0.896         0.743   0.970  0.996
+        MLP_ALINHADO    0.911         0.723   0.972  1.000
+        MLP_BYTES       0.774         0.531   0.938  0.983
+        MLP_CAMPOS      0.973         0.897   0.973  0.903
+        RANDOM_FOREST   0.817         0.625   0.951  0.999
+        RF_ALINHADO     0.945         0.806   0.985  0.999
+        RNN             0.821         0.533   0.940  0.989
+        RNN_ALINHADO    0.860         0.623   0.970  0.997
+        XGBOOST         0.844         0.573   0.968  0.994
+        XGB_ALINHADO    0.948         0.856   0.981  0.978
+        XGB_CAMPOS      0.833         0.623   0.982  0.888
+
+Evasão:
+ attack                 copiar  melhor_de_20  nenhum  zerar
+set     model                                             
+externo CAMPOS          0.063         0.206     0.0  0.004
+        GRU             0.370         0.791     0.0  0.050
+        GRU_ALINHADO    0.354         0.805     0.0  0.029
+        HIST_GB         0.124         0.301     0.0  0.019
+        MLP_ALINHADO    0.071         0.217     0.0  0.002
+        MLP_BYTES       0.219         0.405     0.0  0.018
+        MLP_CAMPOS      0.042         0.129     0.0  0.098
+        RANDOM_FOREST   0.227         0.447     0.0  0.000
+        RF_ALINHADO     0.058         0.152     0.0  0.000
+        RNN             0.141         0.418     0.0  0.003
+        RNN_ALINHADO    0.162         0.440     0.0  0.000
+        XGBOOST         0.190         0.421     0.0  0.016
+        XGB_ALINHADO    0.056         0.124     0.0  0.023
+        XGB_CAMPOS      0.102         0.285     0.0  0.047
+interno CAMPOS          0.035         0.163     0.0  0.008
+        GRU             0.365         0.822     0.0  0.022
+        GRU_ALINHADO    0.363         0.820     0.0  0.016
+        HIST_GB         0.082         0.235     0.0  0.001
+        MLP_ALINHADO    0.068         0.259     0.0  0.000
+        MLP_BYTES       0.185         0.435     0.0  0.010
+        MLP_CAMPOS      0.016         0.084     0.0  0.080
+        RANDOM_FOREST   0.144         0.342     0.0  0.000
+        RF_ALINHADO     0.048         0.182     0.0  0.000
+        RNN             0.139         0.434     0.0  0.007
+        RNN_ALINHADO    0.120         0.358     0.0  0.001
+        XGBOOST         0.134         0.407     0.0  0.001
+        XGB_ALINHADO    0.041         0.128     0.0  0.013
+        XGB_CAMPOS      0.153         0.365     0.0  0.104
+
+Interno, copiar cada grupo:
+ group         cab_dos  checksum   data  linker  secoes  stub_rich   tudo
+model                                                                   
+GRU_ALINHADO    0.948     0.926  0.939   0.928   0.945      0.801  0.621
+MLP_ALINHADO    0.972     0.967  0.972   0.972   0.969      0.946  0.911
+MLP_BYTES       0.937     0.931  0.938   0.938   0.935      0.827  0.774
+MLP_CAMPOS      0.973     0.968  0.974   0.978   0.968      0.982  0.973
+RF_ALINHADO     0.985     0.972  0.985   0.986   0.985      0.978  0.945
+RNN_ALINHADO    0.968     0.935  0.955   0.961   0.967      0.963  0.860
+XGB_ALINHADO    0.981     0.978  0.967   0.980   0.983      0.977  0.948
+
+Comparações, melhor de 20:
+ conjunto            a             b  diferenca  a_melhor  ic95_low  ic95_high      p  p_holm
+ interno  RF_ALINHADO RANDOM_FOREST     0.1807        20    0.1051     0.2564 0.0001  0.0003
+ interno XGB_ALINHADO       XGBOOST     0.2826        20    0.1948     0.3703 0.0000  0.0000
+ interno RNN_ALINHADO           RNN     0.0894        14   -0.1694     0.3483 0.4783  0.9566
+ interno GRU_ALINHADO           GRU     0.0041        14   -0.0814     0.0897 0.9206  0.9566
+ interno MLP_ALINHADO     MLP_BYTES     0.1922        18    0.0390     0.3454 0.0166  0.0499
+ interno   MLP_CAMPOS     MLP_BYTES     0.3656        20    0.2798     0.4514 0.0000  0.0000
+ externo  RF_ALINHADO RANDOM_FOREST     0.3117        20       NaN        NaN    NaN     NaN
+ externo XGB_ALINHADO       XGBOOST     0.2489        20       NaN        NaN    NaN     NaN
+ externo RNN_ALINHADO           RNN     0.0181        11       NaN        NaN    NaN     NaN
+ externo GRU_ALINHADO           GRU    -0.0046         8       NaN        NaN    NaN     NaN
+ externo MLP_ALINHADO     MLP_BYTES     0.1937        18       NaN        NaN    NaN     NaN
+ externo   MLP_CAMPOS     MLP_BYTES     0.2828        20       NaN        NaN    NaN     NaN
+
+Saídas em experimento\results\analises\adulteracao_restantes

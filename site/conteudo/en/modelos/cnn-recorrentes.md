@@ -31,6 +31,8 @@ Each item gives the question, the answer for this combination and the way to the
 - CONV_RNN | Do filters at the input help the RNN? | The mean rises from 0.941 to 0.955 on the same collection, without a significant difference. | a-cnn-do-grupo-supera-as-redes-recorrentes-e-por-que
 - CONV_GRU, CONV_LSTM, CONV_RNN | Do they match the group's CNN? | On average, no. With unseen families, they range from 0.871 to 0.893, and the group's CNN scores 0.909. | a-cnn-do-grupo-supera-as-redes-recorrentes-e-por-que
 - CNN+RNN, CNN+LSTM, CNN+GRU | Does averaging with a recurrent network improve the group's CNN? | Not significantly. The means change little, up in some tests and down in others. | cnn-comparacoes-estatisticas-e-reproducao-do-artigo
+- CONV_GRU, CONV_LSTM, CONV_RNN | Does aligning the bytes at the PE header help? | Little, and no difference is significant. On MarauderMap + Goodware, the Conv + LSTM drops from 0.804 to 0.766. Analysis done after the thesis. | o-alinhamento-ajuda-os-outros-modelos
+- CNN+RNN, CNN+LSTM, CNN+GRU | And in the means with the group's CNN? | It helps a little: on RanDS, the mean with the RNN goes from 0.795 to 0.832 and the mean with the LSTM, from 0.777 to 0.817, with a significant difference. Analysis done after the thesis. | o-alinhamento-ajuda-os-outros-modelos
 
 ### 3. Does the result hold outside the collection?
 - CNN+RNN | Does it work on files from other groups? | Less. On RanDS, it detects 87% of the ransomware and flags 28% of the legitimate programs. | os-modelos-funcionam-em-dados-de-outros-grupos

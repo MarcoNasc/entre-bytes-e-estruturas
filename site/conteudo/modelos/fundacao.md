@@ -34,8 +34,10 @@ Cada item traz a pergunta, a resposta para este modelo e o caminho para os dados
 - TABICL | Receber os campos ajuda? | Sim, em todos os testes: no RanDS, vai de 0,722 a 0,871, e no MarauderMap + Goodware, de 0,802 a 0,850. | outros-algoritmos-sobre-os-campos
 - TABPFN, TABICL | Com os campos, superam o Random Forest? | Só no RanDS, por 4,9 pontos no TabPFN e 3,9 no TabICL. No MarauderMap + Goodware perdem, e em 2024 empatam. | outros-algoritmos-sobre-os-campos
 - TABPFN, TABICL | E sem os campos que marcam a origem do arquivo? | Melhoram no MarauderMap + Goodware: o TabPFN vai de 0,822 a 0,887 e o TabICL, de 0,850 a 0,884. | outros-algoritmos-sobre-os-campos
+- TABPFN, TABICL | Alinhar os bytes pelo cabeçalho PE ajuda? | Sim, como nas árvores: no RanDS, o TabPFN vai de 0,720 a 0,857 e o TabICL, de 0,722 a 0,853. O TabPFN alinhado fica com a segunda maior média em três testes. Análise posterior ao TCC. | o-alinhamento-ajuda-os-outros-modelos
 
 ### 3. O resultado vale fora da coleta?
 - TABPFN | Ele reconhece famílias que nunca viu? | Com campos, tem a maior média do trabalho neste teste, 0,975, sem diferença significativa para o Random Forest. Com bytes, 0,866. | as-conclusoes-valem-com-familias-nunca-vistas
 - TABICL | Ele reconhece famílias que nunca viu? | Com campos, sim: 0,964. Com bytes, 0,816: ele ordena bem os arquivos, mas o limiar de 0,5 deixa passar mais ransomware. | as-conclusoes-valem-com-familias-nunca-vistas
 - TABPFN, TABICL | Treinar com muito mais arquivos resolve? | Não foi testado. O treino ampliado tem 33.922 arquivos, que não cabem no contexto deles. | o-treino-ampliado-ajuda-os-modelos-que-faltavam
+- TABPFN, TABICL | E com bytes alinhados, nas famílias nunca vistas? | Melhoram bastante: o TabPFN vai de 0,866 a 0,944 e o TabICL, de 0,816 a 0,922. Análise posterior ao TCC. | o-alinhamento-ajuda-os-outros-modelos

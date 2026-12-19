@@ -49,7 +49,7 @@ Os caminhos padrão são resolvidos a partir desta pasta:
 experimento/
 ├── main.py            orquestra: dados, seeds, baselines, RNN/LSTM/GRU, resumo
 ├── DECISOES.md        decisões, justificativas, ablações e melhorias propostas
-├── analises/          scripts e notebooks das análises A1 a A50 (índice abaixo)
+├── analises/          scripts e notebooks das análises A1 a A55 (índice abaixo)
 ├── src/
 │   ├── dataset.py     leitura do CSV, deduplicação, divisão estratificada 70/15/15
 │   ├── models.py      redes recorrentes, híbridos com convoluções e Transformer (embedding, blocos, pooling)
@@ -123,6 +123,11 @@ Detalhes, testes e limitações de cada uma em [DECISOES.md](DECISOES.md), seç�
 | A48 | O ganho do alinhamento vem dos bytes que ele descarta? | Não: zerar só esses bytes, sem alinhar, muda de -0,4 a 0,0 ponto | `alinhamento_descarte.py` |
 | A49 | Quanto depende de o modelo já conhecer a origem dos legítimos? | Muito: com famílias e linkers novos, o Random Forest com campos cai de 0,962 para 0,641 e os modelos sobre bytes ficam perto do acaso | `origem_legitimos.py` |
 | A50 | A dependência da origem se repete no RanDS, que tem 89 linkers? | Não pelo critério fixado: 0,2 ponto a mais no Random Forest com bytes e 6,0 a menos no com campos, sem significância; os falsos positivos sobem, bem menos que na A49; no modelo com campos, variedade de linkers pesa mais que quantidade | `origem_rands.py` |
+| A51 | O alinhamento ajuda qualquer modelo que lê por coluna? E a MLP com bytes? | Sim, em todos os 5 modelos e testes (no RanDS, HistGradientBoosting +18,0); a MLP com bytes fica no nível da GRU, e com campos sobe 3,5 pontos (análise posterior à monografia) | `alinhamento_restantes.py` |
+| A52 | O alinhamento ajuda as demais redes? | Pouco: de 0,6 a 5,4 pontos no RanDS, contra 13,5 a 18,0 nas árvores; quase nada significativo (análise posterior à monografia) | `alinhamento_redes.py` |
+| A53 | O alinhamento ajuda o TabPFN e o TabICL? | Sim, como nas árvores: +13 pontos no RanDS e +8 a +11 com famílias nunca vistas (análise posterior à monografia) | `alinhamento_fundacao.py` |
+| A54 | Alinhar os bytes protege contra a adulteração do cabeçalho? | Nas árvores e na MLP, sim (+18 a +28 pontos de detecção sob ataque); na GRU, não (17%); a MLP com campos é a mais resistente (90%) (análise posterior à monografia) | `adulteracao_restantes.py` |
+| A55 | A CNN também depende de conhecer a origem dos legítimos? | Sim: no dataset original cai 30 a 36 pontos, como os demais; no RanDS, 4,1 pontos, sem significância (análise posterior à monografia) | `origem_cnn.py` |
 | — | Resultados reunidos | Resumo, tabelas e figuras | `resultados_TCC_ransomwares.ipynb` |
 
 ## Ordem de execução
@@ -138,11 +143,12 @@ executáveis (ver [data/README.md](data/README.md)).
 | Etapa | Análises | Dependem de |
 |---|---|---|
 | 1 | A1 a A6, A8, A9, A13, A18 a A20, A21 (gera também a A22), A23, A33, A40, A41 | só dos dados |
-| 2 | A7 · A10 · A11 · A12 · A14 · A24 a A28 · A50 | A4 a A6 · A9 · A5, A6 e A9 · A6 · A5 e A9 · A21 · A21 |
+| 2 | A7 · A10 · A11 · A12 · A14 · A24 a A28 · A50 · A53 | A4 a A6 · A9 · A5, A6 e A9 · A6 · A5 e A9 · A21 · A21 · A33 |
 | 3 | A15 e A16 · A17 · A29 a A32 · A45 · A34 · A47 | A14 · A11 · A24 · A24 · A9, A21 e A33 · A11 e A33 |
-| 4 | A35 · A36 · A39 · A49 | A34 · A21 e A34 · A34 · A34 |
-| 5 | A37 e A38 · A42 e A43 · A44 · A46 · A48 | A33 a A35 · A39 · A21, A35 e A40 · A21, A34, A35 e A39 · A34 e A39 |
-| 6 | `resultados_TCC_ransomwares.ipynb` | todas |
+| 4 | A35 · A36 · A39 · A49 · A51 | A34 · A21 e A34 · A34 · A34 · A21, A33, A34, A40 e A47 |
+| 5 | A37 e A38 · A42 e A43 · A44 · A46 · A48 · A55 | A33 a A35 · A39 · A21, A35 e A40 · A21, A34, A35 e A39 · A34 e A39 · A49 e A50 |
+| 6 | A52 · A54 | A15, A21, A43 e A47 · A18, A34, A43 e A51 |
+| 7 | `resultados_TCC_ransomwares.ipynb` | todas |
 
 ## Experimento principal (2026-11-07, 5 seeds, teste, acurácia balanceada)
 

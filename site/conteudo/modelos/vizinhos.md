@@ -30,6 +30,7 @@ Cada item traz a pergunta, a resposta para este algoritmo e o caminho para os da
 - KNN_5 | E fora da coleta? | No MarauderMap + Goodware, ele supera o Random Forest com bytes por 1,7 ponto e a GRU por 6,4. Nos outros, não se distingue deles. | outros-algoritmos-sobre-os-bytes-boosting-e-vizinhos
 - KNN_1, KNN_5 | Receber os campos ajuda? | Na mesma coleta, em 2024 e no RanDS, sim. No MarauderMap + Goodware, não: com 1 vizinho, a média cai de 0,825 para 0,786, e com 5, de 0,830 para 0,762. | outros-algoritmos-sobre-os-campos
 - KNN_1, KNN_5 | Com os campos, eles alcançam o Random Forest? | Na mesma coleta, ficam perto. No RanDS, perdem por 5,2 e 7,9 pontos, e no MarauderMap + Goodware, por 8,0 e 10,3. | outros-algoritmos-sobre-os-campos
+- KNN_1, KNN_5 | Alinhar os bytes pelo cabeçalho PE ajuda? | Sim, em todos os testes, mas menos que nas árvores: no RanDS, de 0,688 a 0,718 com 1 vizinho e de 0,689 a 0,718 com 5. Análise posterior ao TCC. | o-alinhamento-ajuda-os-outros-modelos
 
 ### 3. O resultado vale fora da coleta?
 - KNN_1, KNN_5 | Com bytes, eles reconhecem famílias que nunca viram? | Em parte: 0,843 com 1 vizinho e 0,858 com 5, sem diferença significativa para o Random Forest e a GRU. | outros-algoritmos-sobre-os-bytes-boosting-e-vizinhos

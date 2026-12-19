@@ -31,6 +31,8 @@ Cada item traz a pergunta, a resposta para esta combinação e o caminho para os
 - CONV_RNN | Os filtros na entrada ajudam a RNN? | A média sobe, de 0,941 para 0,955 na mesma coleta, sem diferença significativa. | a-cnn-do-grupo-supera-as-redes-recorrentes-e-por-que
 - CONV_GRU, CONV_LSTM, CONV_RNN | Elas alcançam a CNN do grupo? | Em média, não. Com famílias nunca vistas, vão de 0,871 a 0,893, e a CNN do grupo tem 0,909. | a-cnn-do-grupo-supera-as-redes-recorrentes-e-por-que
 - CNN+RNN, CNN+LSTM, CNN+GRU | Tirar a média com uma recorrente melhora a CNN do grupo? | Não de forma significativa. As médias mudam pouco, para cima em alguns testes e para baixo em outros. | cnn-comparacoes-estatisticas-e-reproducao-do-artigo
+- CONV_GRU, CONV_LSTM, CONV_RNN | Alinhar os bytes pelo cabeçalho PE ajuda? | Pouco, e nenhuma diferença é significativa. No MarauderMap + Goodware, a Conv + LSTM cai de 0,804 para 0,766. Análise posterior ao TCC. | o-alinhamento-ajuda-os-outros-modelos
+- CNN+RNN, CNN+LSTM, CNN+GRU | E nas médias com a CNN do grupo? | Ajuda um pouco: no RanDS, a média com a RNN vai de 0,795 a 0,832 e a média com a LSTM, de 0,777 a 0,817, com diferença significativa. Análise posterior ao TCC. | o-alinhamento-ajuda-os-outros-modelos
 
 ### 3. O resultado vale fora da coleta?
 - CNN+RNN | Funciona em arquivos de outros grupos? | Menos. No RanDS, detecta 87% dos ransomwares e acusa 28% dos programas legítimos. | os-modelos-funcionam-em-dados-de-outros-grupos

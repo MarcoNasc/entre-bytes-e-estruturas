@@ -25,8 +25,7 @@ TEXTOS = {
     # modelos, entradas e testes
     "CNN do grupo": "Group's CNN",
     "CNN pequena": "Small CNN",
-    "CNN 1D": "1D CNN",
-    "CNN 2D": "2D CNN",
+    "CNN pequena 1D": "Small 1D CNN",
     "Convoluções + RNN": "Convolutions + RNN",
     "Convoluções + LSTM": "Convolutions + LSTM",
     "Convoluções + GRU": "Convolutions + GRU",
@@ -51,6 +50,13 @@ TEXTOS = {
     "HistGradientBoosting, bytes crus": "HistGradientBoosting, raw bytes",
     "XGBoost, bytes crus": "XGBoost, raw bytes",
     "XGBoost, 41 campos": "XGBoost, 41 fields",
+    "Random Forest, bytes alinhados": "Random Forest, aligned bytes",
+    "XGBoost, bytes alinhados": "XGBoost, aligned bytes",
+    "RNN, bytes alinhados": "RNN, aligned bytes",
+    "GRU, bytes alinhados": "GRU, aligned bytes",
+    "MLP, 41 campos": "MLP, 41 fields",
+    "MLP, bytes crus": "MLP, raw bytes",
+    "MLP, bytes alinhados": "MLP, aligned bytes",
     # palavras comuns
     "Programa legítimo": "Legitimate program",
     "programa legítimo": "legitimate program",

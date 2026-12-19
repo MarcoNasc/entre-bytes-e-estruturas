@@ -4,7 +4,7 @@ subtitulo: 500 trees ask questions about the header values, and each one casts a
 modelos: RANDOM_FOREST
 leitura: RANDOM_FOREST
 foco: RANDOM_FOREST
-ataque: CAMPOS, RANDOM_FOREST
+ataque: CAMPOS, RF_ALINHADO, RANDOM_FOREST
 campos:
   - e_lfanew | Start of the PE header | num
   - machine | Processor code | num
@@ -86,7 +86,7 @@ still detect?
 
 {{ataque}}
 
-With the 41 fields, it is the model that resists the most, but it loses too. The edits were made only in memory, and nobody checked whether the
+With the 41 fields or with the aligned bytes, it resists much better than with the raw bytes, but it loses too. The edits were made only in memory, and nobody checked whether the
 edited ransomware still works. [The attack and the defense in the full version →](../../completo.html#da-para-enganar-os-modelos-editando-o-cabecalho)
 
 ## experimentos: The experiments with it
@@ -101,6 +101,7 @@ Each item gives the question, the answer for this model and the way to the data 
 - RANDOM_FOREST | Why do the fields win? | Largely because of position. Just aligning the bytes adds 2.4 points on the same collection and 13.5 on RanDS. | por-que-os-campos-ganham-a-posicao-dos-bytes
 - RANDOM_FOREST | Does the gain come from throwing away the bytes that alignment discards? | No. Zeroing those bytes without aligning changes at most 0.2 points. | o-ganho-do-alinhamento-vem-dos-bytes-que-ele-descarta
 - RANDOM_FOREST | Does combining fields and aligned bytes help? | It depends on the test: on MarauderMap + Goodware, it goes from 0.866 to 0.885; on 2024, it drops from 0.944 to 0.922. | campos-e-bytes-alinhados-juntos
+- RANDOM_FOREST | Do the other models that read each position as a column also gain from alignment? | Yes, all of them: on RanDS, from 2.9 points (5 neighbors) to 18.0 (HistGradientBoosting). In the networks, the gain is much smaller. Analysis done after the thesis. | o-alinhamento-ajuda-os-outros-modelos
 - RANDOM_FOREST | Does it depend on neighboring bytes staying together? | No. With the positions shuffled, the result is the same; the networks get worse. | a-vantagem-da-cnn-vem-da-imagem
 - RANDOM_FOREST | Does looking at the whole file help? | No. With features of the whole file, it scores 0.983 on the same collection; with the 41 fields from the start, 0.986. | olhar-o-arquivo-inteiro-ajuda
 - RANDOM_FOREST | Does another algorithm make better use of the fields? | Without pretraining, none. TabPFN and TabICL win on RanDS, by 4.9 and 3.9 points, and lose on MarauderMap + Goodware. | outros-algoritmos-sobre-os-campos
@@ -125,6 +126,7 @@ Each item gives the question, the answer for this model and the way to the data 
 
 ### 4. What are the limits?
 - RANDOM_FOREST | Does editing the header fool the model? | Yes. With 20 attempts per file, detection falls from 99% to 83% with fields, and from 95% to 63% with raw bytes. | um-atacante-consegue-escapar-editando-o-cabecalho
+- RANDOM_FOREST | Does aligning the bytes protect against the attack? | Yes. With 20 attempts, detection goes from 63% with raw bytes to 81% with aligned bytes, close to the 83% with fields. Analysis done after the thesis. | alinhar-os-bytes-protege-contra-o-ataque
 - RANDOM_FOREST | Is there a defense? | Against this attack, yes. Without the editable fields, the version with fields scores 0.985 on the same collection but loses on 2024: from 0.944 to 0.918. | ha-defesa
 - RANDOM_FOREST | What if the attacker knows the defense? | They edit other bytes and bring the version with fields down to 69% detection. The version with raw bytes barely feels it. | um-atacante-que-conhece-a-defesa
 - RANDOM_FOREST | Does training on more data protect against the attack? | No. Over 3 splits, detection of the attacked samples falls from 86% to 53% with fields. | mais-dados-no-treino-protegem-contra-o-ataque
